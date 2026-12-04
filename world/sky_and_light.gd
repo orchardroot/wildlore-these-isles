@@ -489,7 +489,7 @@ func apply_time(minutes: int) -> void:
 	env.background_color = bg
 	env.fog_light_color = bg.lerp(amb, 0.5).darkened(0.25)
 	if not g.is_empty():  # aerial perspective: the distance takes the colour of the air (warm at golden hour)
-		env.fog_light_color = env.fog_light_color.lerp(g[ColourGrade.HAZE_COLOUR], 0.55)
+		env.fog_light_color = bg.lerp(amb, 0.5).lerp(g[ColourGrade.HAZE_COLOUR], 0.65)
 	env.fog_density = fog_d
 	env.fog_enabled = fog_d > 0.0
 	if Meshes.glow:

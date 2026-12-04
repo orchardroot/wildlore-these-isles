@@ -14,22 +14,22 @@ enum { EXPOSURE, SATURATION, CONTRAST, SHADOWS, HIGHLIGHTS, TONE, LIFT, GLOW, GL
 
 const KEYS := [
 	# deep night: cool and a bit flat, the blacks lifted to a navy so paths stay readable; lamps bloom
-	[0, [0.98, 0.78, 1.04, Color("5d74b8"), Color("c8d2ff"), 0.55, Color(0.02, 0.035, 0.075), 0.7, 0.72, 0.004, Color("2a3558"), 0.16, Color("c9d6ff")]],
-	[4 * 60 + 30, [0.98, 0.78, 1.04, Color("5d74b8"), Color("c8d2ff"), 0.55, Color(0.02, 0.035, 0.075), 0.7, 0.72, 0.004, Color("2a3558"), 0.16, Color("c9d6ff")]],
+	[0, [0.98, 0.78, 1.04, Color("5d74b8"), Color("c8d2ff"), 0.55, Color(0.02, 0.035, 0.075), 0.7, 0.72, 0.003, Color("2a3558"), 0.16, Color("c9d6ff")]],
+	[4 * 60 + 30, [0.98, 0.78, 1.04, Color("5d74b8"), Color("c8d2ff"), 0.55, Color(0.02, 0.035, 0.075), 0.7, 0.72, 0.003, Color("2a3558"), 0.16, Color("c9d6ff")]],
 	# morning blue hour: the world comes back in blues and lavender
-	[5 * 60 + 30, [0.96, 0.86, 1.05, Color("6274b0"), Color("f0c8d8"), 0.5, Color(0.025, 0.025, 0.055), 0.55, 0.78, 0.006, Color("b9a8c9"), 0.26, Color("ffd0c0")]],
+	[5 * 60 + 30, [0.96, 0.86, 1.05, Color("6274b0"), Color("f0c8d8"), 0.5, Color(0.025, 0.025, 0.055), 0.55, 0.78, 0.0045, Color("b9a8c9"), 0.22, Color("ffd0c0")]],
 	# sunrise: rose and gold, long violet shadows
-	[6 * 60 + 40, [0.92, 1.1, 1.08, Color("7a66a0"), Color("ffcf9e"), 0.55, Color(0.015, 0.01, 0.025), 0.6, 0.74, 0.0055, Color("f3c6a4"), 0.28, Color("ffd6a8")]],
+	[6 * 60 + 40, [0.92, 1.06, 1.08, Color("7a66a0"), Color("ffd8b0"), 0.42, Color(0.015, 0.01, 0.025), 0.6, 0.74, 0.004, Color("f3c6a4"), 0.22, Color("ffeedd")]],
 	# full day: rich and clean (the old midday grade), the shadows only a touch cool
-	[8 * 60 + 40, [0.84, 1.2, 1.14, Color("7e93b8"), Color("fff1dc"), 0.22, Color(0, 0, 0), 0.32, 0.95, 0.0045, Color("d4e4f0"), 0.2, Color("ffffff")]],
-	[16 * 60 + 30, [0.84, 1.2, 1.14, Color("7e93b8"), Color("fff1dc"), 0.22, Color(0, 0, 0), 0.32, 0.95, 0.0045, Color("d4e4f0"), 0.2, Color("ffffff")]],
+	[8 * 60 + 40, [0.84, 1.2, 1.14, Color("7e93b8"), Color("fff1dc"), 0.22, Color(0, 0, 0), 0.32, 0.95, 0.0035, Color("d4e4f0"), 0.2, Color("ffffff")]],
+	[16 * 60 + 30, [0.84, 1.2, 1.14, Color("7e93b8"), Color("fff1dc"), 0.22, Color(0, 0, 0), 0.32, 0.95, 0.0035, Color("d4e4f0"), 0.2, Color("ffffff")]],
 	# golden hour: honey light that glows, plum shadows
-	[18 * 60 + 20, [0.9, 1.18, 1.1, Color("6c5b92"), Color("ffc27e"), 0.62, Color(0.012, 0.006, 0.016), 0.85, 0.66, 0.0055, Color("ffcf96"), 0.32, Color("ffcc90")]],
+	[18 * 60 + 20, [0.9, 1.1, 1.1, Color("6c5b92"), Color("ffd29a"), 0.4, Color(0.012, 0.006, 0.016), 0.8, 0.68, 0.004, Color("ffd9a8"), 0.22, Color("ffeedd")]],
 	# sunset and afterglow: coral fading off the tops of things
-	[19 * 60 + 50, [0.92, 1.08, 1.08, Color("56609e"), Color("ff9f86"), 0.6, Color(0.015, 0.012, 0.03), 0.75, 0.7, 0.006, Color("e7a08c"), 0.3, Color("ffb090")]],
+	[19 * 60 + 50, [0.92, 1.04, 1.08, Color("56609e"), Color("ffb39a"), 0.45, Color(0.015, 0.012, 0.03), 0.75, 0.7, 0.0045, Color("e7a08c"), 0.22, Color("ffe0d0")]],
 	# evening blue hour: the hour after the sun, cobalt with the first lamps
-	[21 * 60, [0.97, 0.88, 1.06, Color("3f5cb0"), Color("aebcff"), 0.62, Color(0.015, 0.03, 0.07), 0.7, 0.72, 0.005, Color("4a5c96"), 0.22, Color("b4c2ff")]],
-	[22 * 60 + 15, [0.98, 0.78, 1.04, Color("5d74b8"), Color("c8d2ff"), 0.55, Color(0.02, 0.035, 0.075), 0.7, 0.72, 0.004, Color("2a3558"), 0.16, Color("c9d6ff")]],
+	[21 * 60, [0.97, 0.88, 1.06, Color("3f5cb0"), Color("aebcff"), 0.62, Color(0.015, 0.03, 0.07), 0.7, 0.72, 0.0038, Color("4a5c96"), 0.22, Color("b4c2ff")]],
+	[22 * 60 + 15, [0.98, 0.78, 1.04, Color("5d74b8"), Color("c8d2ff"), 0.55, Color(0.02, 0.035, 0.075), 0.7, 0.72, 0.003, Color("2a3558"), 0.16, Color("c9d6ff")]],
 ]
 
 ## What a weather does to the grade: [saturation x, contrast x, tone x, glow x, fog x, haze +, grey (0..1 pull of
