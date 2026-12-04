@@ -60,6 +60,9 @@ var _soft: Texture2D
 var _tex: Array[Texture2D] = []
 var _hit_tint := Color.WHITE  # the type colour of the attack in flight: the hit flash and burst take it
 var _sigs: FXSignatures
+var _types: FXTypes        # each type's own touch on a landing hit
+var _flair_fx: FXFlair     # send-outs, faints and crits
+var _move_type := ""       # the type of the attack in flight: its accent lands with the hit
 var _sparks: Array[MeshInstance3D] = []
 var _mats: Array[StandardMaterial3D] = []
 var _mode := PackedInt32Array()
@@ -302,6 +305,9 @@ func play(cue: Dictionary, battle: Battle) -> void:
 		"faint":
 			Audio.sfx("faint")
 			plates(cue, battle)
+			var who: Creature = battle.current_at(side, pos) if battle != null else null
+			var types: Array = who.types() if who != null else []
+			_flair().faint_motes(side, pos, TypeColours.of(str(types[0])) if not types.is_empty() else Color.WHITE)
 			await _actor(side, pos).faint()
 		"switch":
 			await _switch(side, battle.parties[side][int(cue.index)], pos, cue, battle)
@@ -390,6 +396,7 @@ func _attack(side: int, type_id: String, pos := 0, t_side := -1, t_pos := 0, spr
 	_hit_tint = (pal[1] as Color).lerp(col, 0.4) if type_id != "" else Color.WHITE
 	var actor := _actor(side, pos)
 	var hit_pos := [0, 1] if spread else [t_pos]
+	_move_type = type_id if move.get("category", "") != "status" else ""
 	if tpl == "aura" or shape == "self":
 		dio.swoop_to_target(side, pos)
 	elif tpl == "weather":
@@ -442,10 +449,30 @@ func _impact(other: int, hit_pos: Array, pal: Array, n := 22, delay := 0.0) -> v
 			var at := _chest(other, p)
 			burst(at, pal[0], _n(n), 4.5, 0.2, 0.5, -4.0, Vector3.UP, int(pal[2]))
 			burst(at, pal[1], _n(n / 3), 3.0, 0.14, 0.4, -2.0)
+			accent(_move_type, at, _actor(other, p).global_position, pal)
 	if delay <= 0.0:
 		go.call()
 	else:
 		get_tree().create_timer(delay).timeout.connect(go)
+
+## The type's own touch where a hit lands (see FXTypes): embers, a splash, a gust, a fork of lightning...
+func accent(type_id: String, at: Vector3, feet: Vector3, pal: Array) -> void:
+	if type_id == "":
+		return
+	if _types == null:
+		_types = FXTypes.new()
+		_types.fx = self
+	_types.play(type_id, at, feet, pal)
+
+func _flair() -> FXFlair:
+	if _flair_fx == null:
+		_flair_fx = FXFlair.new()
+		_flair_fx.fx = self
+	return _flair_fx
+
+## A creature arriving on the field: out of a thrown snare, or (`wild`) bounding out of the undergrowth.
+func send_out(side: int, pos: int, wild := false) -> void:
+	await _flair().send_out(side, pos, wild)
 
 ## Dust thrown flat along the ground from a creature's feet.
 func _dust(feet: Vector3, col: Color) -> void:
@@ -523,7 +550,7 @@ func play_shape(shape: String, side: int, pos: int, other: int, hit_pos: Array, 
 		"quake":
 			actor.cast()
 			await _wait(0.12)
-			dio.shake = 0.5 * Settings.flash_scale(0.2)
+			dio.kick(0.5)
 			_dust(actor.global_position, col)
 			for p in hit_pos:
 				var feet := _actor(other, p).global_position
@@ -703,6 +730,7 @@ func _weather_particles(w: String) -> void:
 ## Moves the battle sky to a new weather: blended over 1.5 s (not the overworld's 8 s, which is two turns long)
 ## when it was just called, at once otherwise, and tints the painted sky behind the stage to match.
 func _weather_sky(w: String, called: bool) -> void:
+	dio.set_weather(w)
 	if sky != null:
 		if called and not dio.is_interior():
 			sky.set_weather(w, false, true)
@@ -723,18 +751,20 @@ func _weather_sky(w: String, called: bool) -> void:
 		bm.albedo_color = f.lerp(Color(1.6, 1.6, 1.6), 0.5 * Settings.flash_scale(0.2))
 	back.create_tween().tween_property(bm, "albedo_color", look[1], 1.3).set_trans(Tween.TRANS_SINE)
 
-func _hit(side: int, hp: int, strength: String, pos := 0) -> void:
+func _hit(side: int, hp: int, strength: String, pos := 0, crit := false) -> void:
 	Audio.sfx("hit")
 	dio.swoop_to_target(side, pos)
 	var small := _multi  # one small burst per blow of a multi-hit
-	dio.shake = {"strong": 1.0, "normal": 0.55, "weak": 0.25}.get(strength, 0.5) * Settings.flash_scale(0.25) * (0.5 if small else 1.0)
+	dio.kick({"strong": 1.0, "normal": 0.55, "weak": 0.25}.get(strength, 0.5) * (0.5 if small else 1.0))
 	var a := _actor(side, pos)
 	var n := 12 if strength == "weak" else 24
 	var base := Color("fff2d0") if strength != "strong" else Color("ffd070")
 	burst(_chest(side, pos), base.lerp(_hit_tint, 0.55), _n(n / 2 if small else n), 3.0 if small else 4.0, 0.15 if small else 0.2, 0.4)
 	var drain := hit_time(side, hp, pos)
 	plates({"cue": "hit", "side": side, "hp": hp, "pos": pos}, null)
-	await a.hit(strength, _hit_tint)
+	if crit:
+		_flair().crit(_chest(side, pos), _hit_tint)
+	await a.hit(strength, _hit_tint, crit)
 	await _wait(maxf(0.0, drain - 0.45))
 
 func _switch(side: int, c: Creature, pos: int, cue: Dictionary, battle: Battle) -> void:
@@ -745,8 +775,7 @@ func _switch(side: int, c: Creature, pos: int, cue: Dictionary, battle: Battle) 
 	plates(cue, battle)
 	Audio.sfx("send_out")
 	Audio.cry(c.species)
-	burst(a.global_position + Vector3(0, 1.0, 0), Color("fff2d0"), 20, 3.0, 0.16, 0.6, -1.0)
-	await a.pop_in()
+	await send_out(side, pos)
 
 func _snare_mesh() -> MeshInstance3D:
 	var s := SphereMesh.new()

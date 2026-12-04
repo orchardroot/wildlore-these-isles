@@ -111,7 +111,7 @@ func _stone(side, pos, other, hit_pos, t_pos, pal, col) -> void:
 	var tp := fx._chest(other, t_pos)
 	fx._actor(side, pos).cast()
 	await fx._wait(0.2)
-	fx.dio.shake = 0.6 * Settings.flash_scale(0.2)
+	fx.dio.kick(0.6)
 	fx._ring(tp, col, pal[1], 3)
 	fx.burst(tp, col, fx._n(22), 5.0, 0.26, 0.6, -10.0, Vector3.UP, 3)  # rubble
 	fx._dust(fx._actor(other, t_pos).global_position, col)
@@ -139,7 +139,7 @@ func _iron(side, pos, other, hit_pos, t_pos, pal, col) -> void:
 	for i in 6:  # and comes down
 		fx._spawn(tp + Vector3((i - 2.5) * 0.2, 2.6, 0.2), Vector3(0, -11.0, 0), pal[1], 0.34, 0.2, 0.0, BattleFX.FLY)
 	await fx._wait(0.2)
-	fx.dio.shake = 0.6 * Settings.flash_scale(0.2)
+	fx.dio.kick(0.6)
 	fx.burst(tp, Color("ffb050"), fx._n(26), 6.0, 0.14, 0.5, -8.0, Vector3.UP, 3)  # sparks off the anvil
 	fx._impact(other, hit_pos, pal, 14)
 	await fx._wait(0.25)
@@ -182,7 +182,7 @@ func _brawn(side, pos, other, hit_pos, t_pos, pal, col) -> void:
 	var a := fx._actor(side, pos)
 	a.cast()  # the wind-up everyone can see coming
 	await fx._wait(0.25)
-	fx.dio.shake = 0.8 * Settings.flash_scale(0.2)
+	fx.dio.kick(0.8)
 	fx._impact(other, hit_pos, pal, 34, 0.12)
 	fx._ring(fx._chest(other, t_pos), col, pal[1], 2)
 	await a.lunge(fx._aim(other, t_pos, false))
