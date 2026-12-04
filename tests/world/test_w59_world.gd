@@ -97,3 +97,59 @@ func test_ground_build_draws_on_the_rng_as_before() -> void:
 		for x in z.width:
 			ZoneBuilder._vary(z.tile_at(Vector2i(x, y)), Color.WHITE, x, y, b)
 	assert_eq(a.randi(), b.randi(), "same draws")
+
+func test_trees_come_in_several_shapes() -> void:
+	var sizes := {}
+	for v in Meshes.OAK_SHAPES:
+		sizes[Meshes.oak(v).get_aabb().size.snapped(Vector3.ONE * 0.01)] = true
+	assert_eq(sizes.size(), Meshes.OAK_SHAPES, "every oak shape has its own outline")
+	var pines := {}
+	for v in Meshes.PINE_SHAPES:
+		pines[Meshes.pine(v).get_aabb().size.snapped(Vector3.ONE * 0.01)] = true
+	assert_eq(pines.size(), Meshes.PINE_SHAPES)
+	assert_true(Meshes.oak(11) != null, "any variant number still builds (the battle backdrops ask for more)")
+
+func test_flowers_grow_in_drifts() -> void:
+	var same := 0
+	var kinds := {}
+	for y in 40:
+		for x in 40:
+			var v := ZoneBuilder.drift(x, y, Meshes.FLOWER_DRIFTS)
+			kinds[v] = true
+			if v == ZoneBuilder.drift(x + 1, y, Meshes.FLOWER_DRIFTS):
+				same += 1
+	assert_true(same > 40 * 40 * 0.6, "most neighbours share a drift (%d)" % same)
+	assert_eq(kinds.size(), Meshes.FLOWER_DRIFTS, "every kind of flower turns up somewhere")
+
+func test_turf_covers_open_grass_only() -> void:
+	Meshes.materials()
+	var z := _zone(["...", ".#.", "..."], {}, [{"type": "bench", "x": 0, "y": 0}])
+	var root := ZoneBuilder.build(z)
+	var turf := root.get_node("Turf") as MultiMeshInstance3D
+	assert_eq(turf.multimesh.instance_count, 7 * ZoneBuilder.TURF_PER_TILE, "not on the path or under the bench")
+	assert_true(turf.material_override == Meshes.foliage, "it sways with the rest")
+	assert_eq(turf.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	root.free()
+	var room := ZoneBuilder.build(_zone(["xxx", "x|x", "xxx"], {}, [], "interior"))
+	assert_true(room.get_node_or_null("Turf") == null, "no turf indoors")
+	room.free()
+
+func test_seasonal_birds_and_butterflies() -> void:
+	assert_has(AmbientLife.visitors(6, "clear"), "swallow", "swallows in June")
+	assert_false("swallow" in AmbientLife.visitors(12, "clear"), "gone south by December")
+	assert_has(AmbientLife.visitors(12, "clear"), "goose", "geese over in winter")
+	assert_false("swallow" in AmbientLife.visitors(6, "gale"), "not hawking in a gale")
+	assert_eq(AmbientLife.butterflies_for(7, "day", "sunshine"), AmbientLife.MAX_BUTTERFLIES)
+	assert_eq(AmbientLife.butterflies_for(7, "day", "drizzle"), 0, "not in the rain")
+	assert_eq(AmbientLife.butterflies_for(7, "dusk", "clear"), 0, "not at dusk")
+	assert_eq(AmbientLife.butterflies_for(1, "day", "sunshine"), 0, "not in January")
+
+func test_roofs_differ_and_keep_their_footprint() -> void:
+	var a: Array = Meshes.building(5, 3, "red_brick", 2, 11)
+	var b: Array = Meshes.building(5, 3, "red_brick", 2, 12)
+	assert_true(Meshes.roof_looks(11) != Meshes.roof_looks(12), "each building weathers its own way")
+	var box: AABB = (a[0] as ArrayMesh).get_aabb()
+	assert_true(box.position.x >= -0.25 and box.end.x <= 5.25 and box.position.z >= -0.25 and box.end.z <= 3.25,
+		"inside the footprint and its eaves (%s)" % box)
+	assert_eq((a[2] as PackedVector3Array).size(), 1, "one chimney for the smoke")
+	assert_true(b[0] != null)

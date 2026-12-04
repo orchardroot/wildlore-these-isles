@@ -80,17 +80,41 @@ vec3 seasonal(vec3 c) {
 	}
 	if (winter > 0.0) {
 		vec3 bare = vec3(0.42, 0.36, 0.30) * (0.8 + lum * 0.6);
+		float rime_amount = 0.55;
+		if (gust > 0.0) {
+			// Medium and High: a bare crown seen from afar is a purple-brown haze of twigs, mottled, darker inside,
+			// with the rime only on the topmost twigs (the old pale grey read as crumpled paper)
+			bare = mix(vec3(0.33, 0.26, 0.24), vec3(0.44, 0.35, 0.28), v_face) * (0.75 + lum * 0.7);
+			bare = mix(bare, bare * vec3(1.06, 0.98, 1.04), v_tree);
+			rime_amount = 0.3;
+		}
 		c = mix(c, bare, leafy * broad * winter * 0.75);
 		float rime = smoothstep(0.35, 0.85, v_up) * v_canopy;
-		c = mix(c, vec3(0.86, 0.9, 0.95), rime * winter * 0.55);
+		c = mix(c, vec3(0.86, 0.9, 0.95), rime * winter * rime_amount);
 	}
+	return c;
+}
+
+// Medium and High (`gust` on): no two trees quite the same green, crowns darker underneath and inside, and a warm
+// catch of light on the facets that face the sky.
+vec3 crown_light(vec3 c) {
+	float leafy = clamp((c.g - max(c.r, c.b)) * 7.0, 0.0, 1.0);
+	vec3 shift = mix(vec3(0.94, 1.0, 1.04), vec3(1.07, 1.03, 0.9), v_tree);
+	c = mix(c, c * shift * (0.92 + v_tree * 0.14), leafy);
+	float under = clamp(-v_up, 0.0, 1.0) * v_canopy;
+	c *= 1.0 - under * 0.28;
+	c += vec3(0.03, 0.025, 0.0) * smoothstep(0.55, 0.95, v_up) * v_canopy * leafy;
 	return c;
 }
 
 void fragment() {
 	// like the solid material's vertex_color_is_srgb: convert only when the output is linear (the Compatibility
 	// renderer works in sRGB, so there the colour is used as written)
-	vec3 c = seasonal(COLOR.rgb);
+	vec3 c = COLOR.rgb;
+	if (gust > 0.0) {
+		c = crown_light(c);
+	}
+	c = seasonal(c);
 	ALBEDO = OUTPUT_IS_SRGB ? c : to_linear(c);
 	ROUGHNESS = 1.0;
 }

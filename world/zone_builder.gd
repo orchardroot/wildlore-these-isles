@@ -71,6 +71,9 @@ static func build(z: ZoneData) -> Node3D:
 		deep.name = "DeepWater"
 		root.add_child(deep)
 	_props(z, root, rng)
+	var tufts := turf(z)
+	if tufts:
+		root.add_child(tufts)
 	_buildings(z, root)
 	if z.kind == "interior":
 		root.add_child(_interior_walls(z))
@@ -442,9 +445,9 @@ static func shore_at(z: ZoneData, p: Vector2i, c: Vector2i) -> float:
 
 ## Tile name -> [mesh constructor name, variants, foliage?]
 const TILE_PROPS := {
-	"tree_oak": ["oak", 3, true], "tree_pine": ["pine", 3, true], "hedge": ["hedge_segment", 2, true],
+	"tree_oak": ["oak", Meshes.OAK_SHAPES, true], "tree_pine": ["pine", Meshes.PINE_SHAPES, true], "hedge": ["hedge_segment", 2, true],
 	"drystone_wall": ["wall_segment", 3, false], "fence": ["fence_segment", 1, false], "rock": ["rock", 3, false],
-	"flowers": ["flower_patch", 3, true], "tall_grass": ["tall_grass_tuft", 3, true], "counter": ["counter", 1, false],
+	"flowers": ["flower_patch", Meshes.FLOWER_DRIFTS, true], "tall_grass": ["tall_grass_tuft", 3, true], "counter": ["counter", 1, false],
 	"bramble": ["bramble", 2, true], "scree": ["scree_rubble", 3, false], "rail": ["rail_segment", 1, false],
 	"level_crossing": ["crossing_deck", 1, false],
 	"bog": ["reeds", 3, true],
@@ -513,6 +516,8 @@ static func _props(z: ZoneData, root: Node3D, rng: RandomNumberGenerator) -> voi
 					continue
 				spec = TILE_PROPS[t]
 			var variant := rng.randi() % int(spec[1])
+			if spec[0] in DRIFTING:
+				variant = drift(x, y, int(spec[1]))  # flowers and heather grow in drifts, not dots
 			var basis := Basis()
 			if t in ZoneData.RAIL_TILES:
 				if z.rail_axis(p) == Vector2i(0, 1):
@@ -624,6 +629,50 @@ static func _props(z: ZoneData, root: Node3D, rng: RandomNumberGenerator) -> voi
 			mmi.material_override = Meshes.foliage if foliage else Meshes.solid
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if parts[0] in ["tall_grass_tuft", "flower_patch", "plaque"] else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		root.add_child(mmi)
+
+## Props whose variant follows a slow noise across the zone, so neighbouring tiles share a colour or density.
+const DRIFTING := ["flower_patch", "heather_tuft"]
+
+## Which of `count` variants grows at tile (x, y): broad bands of each, the same from one build to the next.
+static func drift(x: int, y: int, count: int) -> int:
+	if _noise == null:
+		_paint(Color.WHITE, 0.0, 0.0)
+	var n := _noise.get_noise_2d(x * 0.7 + 311.0, y * 0.7 - 157.0)
+	return posmod(int(floor((n + 1.0) * count)), count)
+
+const TURF_PER_TILE := 2
+## Short tufts scattered over the open grass (plain "grass" tiles with nothing on them), one MultiMesh for the lot.
+## Hidden on Low (Turf); none indoors.
+static func turf(z: ZoneData) -> MultiMeshInstance3D:
+	if z.kind == "interior":
+		return null
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(z.id) + 59
+	var list := []
+	for y in z.height:
+		for x in z.width:
+			var p := Vector2i(x, y)
+			if z.tile_at(p) != "grass" or z.blocked.has(p) or z.legend_extra.get(z.char_at(p), {}).has("prop"):
+				continue
+			var gy := ground_y(z, p)
+			for i in TURF_PER_TILE:
+				var s := rng.randf_range(0.75, 1.25)
+				var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s))
+				list.append(Transform3D(b, Vector3(x + rng.randf_range(0.12, 0.88), gy, y + rng.randf_range(0.12, 0.88))))
+	if list.is_empty():
+		return null
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = Meshes.turf_tuft(0)
+	mm.instance_count = list.size()
+	for i in list.size():
+		mm.set_instance_transform(i, list[i])
+	var mmi := Turf.new()
+	mmi.name = "Turf"
+	mmi.multimesh = mm
+	mmi.material_override = Meshes.foliage
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mmi
 
 const POOL_SIZE := 3.4
 ## The pool of light under the lamp post on tile p, a little above the ground so it never z-fights. The pool is
