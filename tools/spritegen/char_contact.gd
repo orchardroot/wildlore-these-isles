@@ -2,6 +2,7 @@ extends SceneTree
 ## Character contact sheets straight from the recipes (nothing in art/ is written), for judging the people art.
 ## Usage: godot --headless --path . -s res://tools/spritegen/char_contact.gd -- <out_dir> [id ...]
 ##   <out_dir>/chars_a.png, chars_b.png: every recipe's standing front frame at 4x, fifty to a sheet.
+##   <out_dir>/zoom.png: with ids, each one's standing front, side and back at 6x.
 ##   <out_dir>/walk.png: whole walk sheets of the ids given (default: the player, Kit and a few others) at 3x.
 
 const Character = preload("res://tools/spritegen/character.gd")
@@ -19,16 +20,21 @@ func _initialize() -> void:
 	for k in sheets.size():
 		var cells: Array = []
 		for id in sheets[k]:
-			var img: Image = Character.render(_load(id))
-			cells.append(img.get_region(Rect2i(32, 0, 32, 48)))
+			cells.append(Character.render_frame(_load(id), "down", 1))
 		_grid(cells, 32, 48, 10, 4).save_png(out.path_join("chars_%s.png" % ["a", "b"][k]))
 	if ids.is_empty():
 		ids = ["player_a", "player_b", "kit", "keeper_maud", "farmer", "fisher"]
+	else:  # close-ups: each id's standing front, side and back at 6x
+		var zc: Array = []
+		for id in ids:
+			for d in ["down", "left", "up"]:
+				zc.append(Character.render_frame(_load(id), d, 1))
+		_grid(zc, 32, 48, 6, 6).save_png(out.path_join("zoom.png"))
 	var walks: Array = []
 	for id in ids:
 		walks.append(Character.render(_load(id)))
 	var w: int = walks[0].get_width()
-	_grid(walks, w, 192, 2 if w > 96 else 3, 3).save_png(out.path_join("walk.png"))
+	_grid(walks, w, 192, 1 if w > 96 else 3, 4).save_png(out.path_join("walk.png"))
 	print("char_contact: %d recipes" % all.size())
 	quit(0)
 

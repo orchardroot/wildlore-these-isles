@@ -1,6 +1,7 @@
 extends RefCounted
-## Character renderer: recipe -> 96x192 walk sheet (3 columns x 4 rows of 32x48).
-## Rows: down, left, right, up. Columns: step-left, stand, step-right. Right row is the left row mirrored.
+## Character renderer: recipe -> 224x192 walk sheet (7 columns x 4 rows of 32x48, see COLS).
+## Rows: down, left, right, up. Columns: contact-left, stand, contact-right, two passing poses, blink, breath.
+## The right row is the left row mirrored.
 ##
 ## Recipe: {"id", "build": "child"|"adult"|"elder",
 ##   "palette": {skin, hair, top, bottom, shoes, accent, accent2},
@@ -30,36 +31,57 @@ const ACCESSORIES := ["labcoat", "glasses", "hoodie", "gilet", "scarf", "backpac
 const VOCAB := {"hair": HAIRS, "hat": HATS, "bottom_style": BOTTOMS, "sleeves": SLEEVES}
 
 const Canvas = preload("res://tools/spritegen/canvas.gd")
+const CharCanvas = preload("res://tools/spritegen/char_canvas.gd")
 
 const FEET_Y := 45
 const SKIN := {"lo": -0.35, "hi": 0.72}
 const DIRS := ["down", "left", "right", "up"]
 const BUILDS := {
 	"child": {"head": [17, 16], "torso": [12, 11], "leg_len": 8, "leg_w": 4, "arm_len": 9, "arm_w": 3, "eye_h": 3},
-	"adult": {"head": [15, 14], "torso": [14, 17], "leg_len": 10, "leg_w": 5, "arm_len": 13, "arm_w": 4, "eye_h": 2},
-	"elder": {"head": [15, 13], "torso": [15, 16], "leg_len": 9, "leg_w": 5, "arm_len": 12, "arm_w": 4, "eye_h": 2},
+	"adult": {"head": [15, 14], "torso": [14, 17], "leg_len": 10, "leg_w": 5, "arm_len": 13, "arm_w": 4, "eye_h": 3},
+	"elder": {"head": [15, 13], "torso": [15, 16], "leg_len": 9, "leg_w": 5, "arm_len": 12, "arm_w": 4, "eye_h": 3},
 }
 
+## The columns of a sheet (wave 59): two contacts and two passing poses make a four-beat walk, and the idle has a
+## blink and a breath. Columns 0-2 are where they always were (step-left, stand, step-right), so anything reading
+## the stand frame at x=32 still works. CharSprite plays the walk as [0, 4, 2, 3].
+const COLS := ["contact_l", "stand", "contact_r", "pass_l", "pass_r", "blink", "breathe"]
+const POSES := [
+	{"step": -1}, {"step": 0}, {"step": 1},
+	{"step": 0, "pass": -1}, {"step": 0, "pass": 1},
+	{"step": 0, "blink": true}, {"step": 0, "breathe": true},
+]
+const FRAME := Vector2i(32, 48)
+const WALK := [0, 4, 2, 3]
+
 static func render(recipe: Dictionary) -> Image:
-	var out := Image.create(96, 192, false, Image.FORMAT_RGBA8)
+	var out := Image.create(FRAME.x * COLS.size(), FRAME.y * 4, false, Image.FORMAT_RGBA8)
 	out.fill(Color(0, 0, 0, 0))
 	for row in 4:
 		var dir: String = DIRS[row]
-		for col in 3:
-			var step := col - 1
-			var cv = _frame("left" if dir == "right" else dir, step, recipe)
+		for col in COLS.size():
+			var cv = _frame("left" if dir == "right" else dir, POSES[col], recipe)
 			var img: Image = cv.img
 			if dir == "right":
 				img.flip_x()
-			out.blit_rect(img, Rect2i(0, 0, 32, 48), Vector2i(col * 32, row * 48))
+			out.blit_rect(img, Rect2i(Vector2i.ZERO, FRAME), Vector2i(col * FRAME.x, row * FRAME.y))
 	return out
+
+## One frame of the sheet (contact sheets and previews): `dir` down|left|right|up, `col` an index into COLS.
+static func render_frame(recipe: Dictionary, dir: String, col: int) -> Image:
+	var img: Image = _frame("left" if dir == "right" else dir, POSES[col], recipe).img
+	if dir == "right":
+		img.flip_x()
+	return img
 
 # ---------- helpers ----------
 
-static func _ctx(r: Dictionary, dir: String, step: int) -> Dictionary:
+static func _ctx(r: Dictionary, dir: String, pose: Dictionary) -> Dictionary:
 	var b: Dictionary = BUILDS[str(r.get("build", "adult"))]
-	var c := {"r": r, "b": b, "dir": dir, "step": step}
-	c["bob"] = -1 if step != 0 else 0
+	var step: int = int(pose.get("step", 0))
+	var pas: int = int(pose.get("pass", 0))
+	var c := {"r": r, "b": b, "dir": dir, "step": step, "pass": pas, "blink": pose.get("blink", false)}
+	c["bob"] = -1 if (pas != 0 or pose.get("breathe", false)) else 0
 	c["hip"] = FEET_Y - int(b.leg_len)
 	c["th"] = float(b.torso[1])
 	c["tw"] = float(b.torso[0]) - (3.0 if dir == "left" else 0.0)
@@ -79,7 +101,10 @@ static func _col(c: Dictionary, key: String) -> Color:
 	return Canvas.parse_colour(p.get(key, def.get(key, "#ff00ff")))
 
 static func _tn(c: Dictionary, key: String, dark := 0.0) -> Array:
-	return Canvas.tones_from("#" + _col(c, key).to_html(false), dark)
+	var t := Canvas.tones_from("#" + _col(c, key).to_html(false), dark)
+	if key == "hair":
+		t.append("hair")  # CharCanvas paints hair with shine and strands
+	return t
 
 static func _has(c: Dictionary, a: String) -> bool:
 	return a in c.acc
@@ -106,13 +131,14 @@ static func _limb(cv, x0: float, y0: float, x1: float, y1: float, w: float, tn: 
 
 # ---------- frame ----------
 
-static func _frame(dir: String, step: int, r: Dictionary):
-	var cv = Canvas.new(32, 48)
-	var c := _ctx(r, dir, step)
+static func _frame(dir: String, pose: Dictionary, r: Dictionary):
+	var cv = CharCanvas.new(FRAME.x, FRAME.y)
+	var c := _ctx(r, dir, pose)
 	_behind(cv, c)
 	_legs(cv, c)
 	_torso(cv, c)
 	_head(cv, c)
+	cv.contours()
 	cv.outline()
 	return cv
 
@@ -164,42 +190,74 @@ static func _behind(cv, c: Dictionary) -> void:
 static func _hair_style(c: Dictionary) -> String:
 	return str(c.r.get("hair", "short"))
 
+## Where each leg goes in this pose: hip, knee and foot points, how much darker it is (the far leg in profile)
+## and whether its heel is up. Front/back views give [left, right]; the side view gives [far, near].
+static func _leg_geo(c: Dictionary) -> Array:
+	var b: Dictionary = c.b
+	var lw := float(b.leg_w)
+	var hip := float(c.hip)
+	var step: int = c.step
+	var pas: int = c.pass
+	var out: Array = []
+	if c.dir == "down" or c.dir == "up":
+		for side in [-1, 1]:
+			var x: float = 16.0 + side * (lw * 0.5 + 0.5)
+			var dy := 0.0
+			var heel := false
+			if step != 0:
+				if side == step:
+					dy = 1.0 if c.dir == "down" else -1.0
+				else:
+					dy = -1.0 if c.dir == "down" else 0.0
+					heel = true
+			elif pas != 0 and side == pas:
+				dy = -2.0
+			var foot := Vector2(x, float(FEET_Y) + dy)
+			out.append({"hip": Vector2(x, hip - 0.5), "knee": Vector2(x, (hip + foot.y) * 0.5), "foot": foot, "dark": 0.0, "heel": heel})
+	else:
+		for k in [1, 0]:
+			var dark := 0.22 if k == 1 else 0.0
+			var hp := Vector2(16.0, hip - 0.5)
+			if step != 0:
+				var dx := 3.5 * float(step) * (1.0 if k == 0 else -1.0)
+				var ft := Vector2(16.0 + dx, float(FEET_Y))
+				out.append({"hip": hp, "knee": hp.lerp(ft, 0.5) + Vector2(-0.5, 0), "foot": ft, "dark": dark, "heel": dx > 0.0})
+			elif pas != 0 and (k == 1) == (pas < 0):
+				var ft2 := Vector2(17.0, float(FEET_Y) - 2.5)
+				out.append({"hip": hp, "knee": Vector2(14.5, hip + (ft2.y - hip) * 0.5), "foot": ft2, "dark": dark, "heel": true})
+			else:
+				var ft3 := Vector2(16.0 + (0.5 if pas != 0 else 0.0), float(FEET_Y))
+				out.append({"hip": hp, "knee": hp.lerp(ft3, 0.5), "foot": ft3, "dark": dark, "heel": false})
+	return out
+
 static func _legs(cv, c: Dictionary) -> void:
 	var dir: String = c.dir
-	var step: int = c.step
 	var b: Dictionary = c.b
 	var lw := float(b.leg_w)
 	var hip: float = c.hip
 	var style := str(c.r.get("bottom_style", "trousers"))
 	var legkey := "bottom" if style == "trousers" else ("accent2" if style == "kilt" else "skin")
-	var shoes := _tn(c, "shoes")
-	if dir == "down" or dir == "up":
-		for side in [-1, 1]:
-			var x: float = 16.0 + side * (lw * 0.5 + 0.5)
-			var lift := 2 if (step != 0 and side == step) else 0
-			var foot := FEET_Y - lift
-			var ln := float(foot) - hip + 1.0
-			_rect(cv, x, hip + ln * 0.5 - 0.5, lw, ln, _tn(c, legkey), 1.5, true)
-			_ell(cv, x, float(foot) - 0.5, lw + 1.5, 4.0 if dir == "down" else 3.0, shoes, true)
-	else:
-		var sw := 3.0 * float(step)
-		for k in [1, 0]:
-			var dx := -sw if k == 1 else sw
-			var dark := 0.22 if k == 1 else 0.0
-			var foot := float(FEET_Y)
-			_limb(cv, 16.0, hip - 0.5, 16.0 + dx, foot - 1.0, lw, _tn(c, legkey, dark))
-			_ell(cv, 16.0 + dx - 1.0, foot - 0.5, lw + 3.0, 4.0, _tn(c, "shoes", dark), true)
-	if _has(c, "wellies"):
-		var wt := _tn(c, "shoes")
-		if dir == "down" or dir == "up":
-			for side in [-1, 1]:
-				var lift2 := 2 if (step != 0 and side == step) else 0
-				_rect(cv, 16.0 + side * (lw * 0.5 + 0.5), float(FEET_Y - lift2) - 3.5, lw + 0.5, 7, wt, 1.5, true, true)
+	var side_view := dir == "left"
+	for g in _leg_geo(c):
+		var dark: float = g.dark
+		var ltn := _tn(c, legkey, dark)
+		var kn: Vector2 = g.knee
+		var ft: Vector2 = g.foot
+		var hp: Vector2 = g.hip
+		if absf(kn.x - hp.lerp(ft, 0.5).x) < 0.3:
+			_limb(cv, hp.x, hp.y, ft.x, ft.y - 1.0, lw, ltn)
 		else:
-			var sw2 := 3.0 * float(step)
-			for k in [1, 0]:
-				var dx2 := -sw2 if k == 1 else sw2
-				_limb(cv, 16.0 + dx2 * 0.8, float(FEET_Y) - 7.0, 16.0 + dx2, float(FEET_Y) - 1.0, lw + 0.5, _tn(c, "shoes", 0.22 if k == 1 else 0.0), true)
+			_limb(cv, hp.x, hp.y, kn.x, kn.y, lw, ltn)
+			_limb(cv, kn.x, kn.y, ft.x, ft.y - 1.0, lw - 0.5, ltn)
+		if style == "trousers" and not side_view and lw >= 5.0:  # a turn-up hem
+			_rect(cv, ft.x, ft.y - 2.5, lw, 1, _tn(c, legkey, dark + 0.18), 0, false)
+		_shoe(cv, c, g)
+	if _has(c, "wellies"):
+		for g in _leg_geo(c):
+			var ft: Vector2 = g.foot
+			var top: Vector2 = Vector2(g.knee).lerp(ft, 0.35)
+			_limb(cv, top.x, top.y, ft.x, ft.y - 1.0, lw + 0.5, _tn(c, "shoes", g.dark))
+			_shoe(cv, c, g)
 	if style == "shorts":
 		_rect(cv, 16, hip + 2.5, lw * 2.0 + 3.0 if dir != "left" else lw + 2.0, 6, _tn(c, "bottom"), 2, true)
 	elif style == "skirt":
@@ -209,6 +267,21 @@ static func _legs(cv, c: Dictionary) -> void:
 		_poly(cv, [Vector2(16 - tw * 0.5, y0), Vector2(16 + tw * 0.5, y0), Vector2(16 + wide, hip + 6), Vector2(16 - wide, hip + 6)], _tn(c, "bottom"), true)
 	elif style == "kilt":
 		_kilt(cv, c, hip)
+
+## A shoe: a toe cap that catches the light and a dark sole. In profile it points forward, heel-up when pushing off.
+static func _shoe(cv, c: Dictionary, g: Dictionary) -> void:
+	var lw := float(c.b.leg_w)
+	var ft: Vector2 = g.foot
+	var tn := _tn(c, "shoes", g.dark)
+	if c.dir == "left":
+		var ang := -22.0 if g.heel else 0.0
+		_rect(cv, ft.x - 1.5, ft.y - 1.0, lw + 2.5, 3.0, tn, 1.2, true, false, ang)
+		cv.px(int(ft.x - 1.5 - (lw + 2.5) * 0.5 + 0.5), int(ft.y) - 1, tn[2])
+	else:
+		var hgt := 2.5 if g.heel else 3.0
+		_rect(cv, ft.x, ft.y - hgt * 0.5, lw + 1.0, hgt, tn, 1.2, true)
+		if c.dir == "down":
+			cv.px(int(ft.x) - 1, int(ft.y - hgt), tn[2])
 
 static func _kilt(cv, c: Dictionary, hip: float) -> void:
 	var tw: float = c.tw
@@ -237,9 +310,11 @@ static func _torso(cv, c: Dictionary) -> void:
 		var sx := 16.0
 		var sy: float = ttop + 3 + bob
 		var sw := -3.0 * float(step)
-		_limb(cv, sx, sy, sx - sw * 0.8, sy + alen - 1, aw, _tn(c, "top", 0.22), false)
+		_limb(cv, sx, sy, sx - sw * 0.8, sy + alen - 1, aw, _tn(c, _sleeve_key(c), 0.22), false)
 		_ell(cv, sx - sw * 0.8, sy + alen - 0.5, aw, aw - 0.5, _tn(c, "skin", 0.2), true)
-	_rect(cv, 16.0 + (0.0 if dir != "left" else 0.5), tcy, tw, th, top, 3, true, false)
+	_rect(cv, c.hcx + (1.0 if dir == "left" else 0.0), ttop + bob, 4, 4, _tn(c, "skin", 0.18), 1, false)  # the neck
+	_poly(cv, _torso_pts(c), top, true, false)
+	_tailoring(cv, c)
 	if _has(c, "aran"):
 		_rect(cv, 16.0 + (0.0 if dir != "left" else 0.5), tcy, tw, th, top, 3, true, false, 0.0, _aran_extra(c))
 		_rect(cv, 16.0 + (0.0 if dir != "left" else 0.5), tcy + th * 0.5 - 1.0, tw, 2, _tn(c, "top", 0.2), 1, true, false)
@@ -394,29 +469,30 @@ static func _torso(cv, c: Dictionary) -> void:
 	# arms in front
 	if dir == "down" or dir == "up":
 		for side in [-1, 1]:
-			var x: float = 16.0 + side * (tw * 0.5 + aw * 0.5 - 0.5)
-			var sy: float = ttop + 2 + bob + float(side * step)
-			var sleeve_len := alen * (0.55 if sleeves == "short" else 0.82)
-			var armtone := _tn(c, "top") if not (_has(c, "labcoat") or _has(c, "oilskin") or _has(c, "waxed_jacket")) else _tn(c, "accent")
-			if _has(c, "gilet") or _has(c, "apron"):
-				armtone = _tn(c, "top")
-			_rect(cv, x, sy + (alen - 1) * 0.5, aw, alen - 1, _tn(c, "skin"), 1.5, true, false)
-			_rect(cv, x, sy + sleeve_len * 0.5, aw, sleeve_len, armtone, 1.5, true, true, 0.0, _aran_extra(c))
-			_ell(cv, x, sy + alen - 1, aw, aw - 0.5, _tn(c, "skin"), true)
+			var sh := _shoulder(c, side)
+			var hd := _hand_at(c, side)
+			var sleeve_len := (0.55 if sleeves == "short" else 0.85)
+			var armtone := _tn(c, _sleeve_key(c))
+			_limb(cv, sh.x, sh.y, hd.x, hd.y - 1.0, aw, _tn(c, "skin"), false)
+			var se := sh.lerp(hd, sleeve_len)
+			cv.paint(cv.rect_mask((sh.x + se.x) * 0.5, (sh.y + se.y) * 0.5 - 0.5, aw + 0.3, sh.distance_to(se) + 1.0, -rad_to_deg(atan2(se.x - sh.x, se.y - sh.y)), minf(aw * 0.4, 2.0)), armtone, _aran_extra(c))
+			if sleeves != "short":  # a cuff
+				cv.paint(cv.rect_mask(se.x, se.y, aw + 0.3, 1.0, -rad_to_deg(atan2(se.x - sh.x, se.y - sh.y))), _tn(c, _sleeve_key(c), 0.2), {"shade": false})
+			_ell(cv, hd.x, hd.y - 0.5, aw - 0.5, aw - 0.5, _tn(c, "skin"), true)
 			if _has(c, "phone") and dir == "down" and side == -1:
-				_rect(cv, x - 1, sy + alen - 3, 3, 5, Canvas.tones(Color("#2a2a34")), 0, false)
-				_rect(cv, x - 1, sy + alen - 3, 2, 3, Canvas.tones(Color("#9ad8f8")), 0, false)
+				_rect(cv, hd.x - 1, hd.y - 2, 3, 5, Canvas.tones(Color("#2a2a34")), 0, false)
+				_rect(cv, hd.x - 1, hd.y - 2, 2, 3, Canvas.tones(Color("#9ad8f8")), 0, false)
 	else:
 		var sx := 16.0
 		var sy: float = ttop + 3 + bob
 		var sw := 3.0 * float(step)
-		var ex: float = sx - sw * 0.8
+		var ex: float = sx - sw * 0.8 - (0.5 if c.pass != 0 else 0.0)
 		var ey: float = sy + alen - 1
-		var sleeve_len := alen * (0.55 if sleeves == "short" else 0.82)
+		var sleeve_len := alen * (0.55 if sleeves == "short" else 0.85)
 		var sl := sleeve_len / alen
 		_limb(cv, sx, sy, ex, ey, aw, _tn(c, "skin"), false)
-		_limb(cv, sx, sy, sx + (ex - sx) * sl, sy + (ey - sy) * sl, aw, _tn(c, "accent") if (_has(c, "labcoat") or _has(c, "oilskin") or _has(c, "waxed_jacket")) else _tn(c, "top"), true)
-		_ell(cv, ex, ey + 0.5, aw, aw - 0.5, _tn(c, "skin"), true)
+		_limb(cv, sx, sy, sx + (ex - sx) * sl, sy + (ey - sy) * sl, aw + 0.3, _tn(c, _sleeve_key(c)), false)
+		_ell(cv, ex, ey + 0.5, aw - 0.5, aw - 0.5, _tn(c, "skin"), true)
 		if _has(c, "phone"):
 			_rect(cv, ex - 2, ey - 1, 3, 4, Canvas.tones(Color("#2a2a34")), 0, false)
 	_props(cv, c)
@@ -426,17 +502,89 @@ static func _aran_extra(c: Dictionary) -> Dictionary:
 		return {}
 	return {"pattern": "stripes", "pcol": _tn(c, "accent"), "period": 3, "angle": 0}
 
+## The colour key of the sleeves: a long coat's, else the top's.
+static func _sleeve_key(c: Dictionary) -> String:
+	if _has(c, "gilet") or _has(c, "apron"):
+		return "top"
+	return "accent" if (_has(c, "labcoat") or _has(c, "oilskin") or _has(c, "waxed_jacket")) else "top"
+
+## Front/back views: the shoulder of the arm on `side` (-1 viewer's left), and its hand, swinging against the legs.
+static func _shoulder(c: Dictionary, side: int) -> Vector2:
+	var tw: float = c.tw
+	return Vector2(16.0 + side * (tw * 0.5 - 0.5), float(c.ttop) + 2.0 + c.bob)
+
+static func _hand_at(c: Dictionary, side: int) -> Vector2:
+	var tw: float = c.tw
+	var alen := float(c.b.arm_len)
+	var swing := 0.0
+	if c.step != 0:
+		swing = (1.0 if side != c.step else -1.0) * (1.0 if c.dir == "down" else -1.0)
+	return Vector2(16.0 + side * (tw * 0.5 + 1.0), float(c.ttop) + 1.0 + c.bob + alen + swing)
+
 ## Hand position of the carrying arm (viewer's left in front/back views).
 static func _hand(c: Dictionary) -> Vector2:
 	var b: Dictionary = c.b
 	var alen := float(b.arm_len)
 	var bob: int = c.bob
 	if c.dir == "left":
-		return Vector2(16.0 + 2.4 * float(c.step), float(c.ttop) + 3 + bob + alen - 0.5)
-	var side := -1
+		return Vector2(16.0 + 2.4 * float(c.step) - (0.5 if c.pass != 0 else 0.0), float(c.ttop) + 3 + bob + alen - 0.5)
+	return _hand_at(c, -1) + Vector2(0, -0.5)
+
+## The body of a top: rounded shoulders, in at the waist, out a touch at the hips; in profile the chest leads.
+static func _torso_pts(c: Dictionary) -> Array:
 	var tw: float = c.tw
-	var aw := float(b.arm_w)
-	return Vector2(16.0 + side * (tw * 0.5 + aw * 0.5 - 0.5), float(c.ttop) + 2 + bob + float(side * c.step) + alen - 1)
+	var th: float = c.th
+	var t: float = c.ttop + c.bob
+	var b := t + th
+	var hx := tw * 0.5
+	if c.dir == "left":
+		var x0 := 16.5 - hx
+		var x1 := 16.5 + hx
+		return [Vector2(x0 + 1.5, t), Vector2(x1 - 1.0, t), Vector2(x1, t + 2.0), Vector2(x1 - 0.5, b),
+			Vector2(x0 + 0.5, b), Vector2(x0 + 0.5, t + th * 0.6), Vector2(x0, t + th * 0.3), Vector2(x0 + 0.2, t + 2.0)]
+	var waist := t + th * 0.62
+	return [Vector2(16 - hx + 2.0, t), Vector2(16 + hx - 2.0, t), Vector2(16 + hx, t + 2.5), Vector2(16 + hx - 1.0, waist),
+		Vector2(16 + hx - 0.5, b), Vector2(16 - hx + 0.5, b), Vector2(16 - hx + 1.0, waist), Vector2(16 - hx, t + 2.5)]
+
+## Cut and folds on a plain top: a neckline, a shadow under the chest, creases at the waist, a belt over trousers.
+static func _tailoring(cv, c: Dictionary) -> void:
+	var dir: String = c.dir
+	var tw: float = c.tw
+	var th: float = c.th
+	var ttop: float = c.ttop + c.bob
+	var hip: float = c.hip
+	var sh: Color = _tn(c, "top", 0.0)[1]
+	var x0 := int(round(16.0 - tw * 0.5))
+	if dir == "down":
+		var skin := _tn(c, "skin", 0.1)
+		cv.px(15, int(ttop) + 1, skin[0])
+		cv.px(16, int(ttop) + 1, skin[0])
+		cv.px(15, int(ttop) + 2, skin[1])
+		cv.px(16, int(ttop) + 2, skin[1])
+		cv.px(14, int(ttop) + 1, sh)
+		cv.px(17, int(ttop) + 1, sh)
+		cv.px(15, int(ttop) + 3, sh)
+		cv.px(16, int(ttop) + 3, sh)
+		# creases running in to the waist
+		cv.px(x0 + 3, int(ttop + th * 0.55), sh)
+		cv.px(x0 + 4, int(ttop + th * 0.55) + 1, sh)
+		cv.px(x0 + int(tw) - 4, int(ttop + th * 0.55), sh)
+		cv.px(x0 + int(tw) - 5, int(ttop + th * 0.55) + 1, sh)
+	elif dir == "up":
+		for k in 3:
+			cv.px(16, int(ttop + th * 0.3) + k * 2, sh)  # the spine seam, faintly
+	if str(c.r.get("bottom_style", "trousers")) in ["trousers", "shorts"] and not _long_coat(c):
+		var belt := _tn(c, "bottom", 0.3)
+		_rect(cv, 16.0 + (0.5 if dir == "left" else 0.0), hip - 0.5, tw - 0.5, 2, belt, 0, false)
+		if dir == "down":
+			cv.px(15, int(hip) - 1, Color("#c8a860"))
+			cv.px(16, int(hip) - 1, Color("#c8a860"))
+
+static func _long_coat(c: Dictionary) -> bool:
+	for a in ["labcoat", "oilskin", "waxed_jacket", "tweed_jacket", "smock", "cape", "apron", "overalls", "hi_vis", "gilet"]:
+		if _has(c, a):
+			return true
+	return false
 
 static func _line(cv, pts: Array, w: float, col: Color) -> void:
 	cv.paint(cv.line_mask(pts, w), Canvas.tones(col), {"shade": false})
@@ -647,8 +795,8 @@ static func _head(cv, c: Dictionary) -> void:
 			_ell(cv, cx + hw * 0.12, cy + 2.5, 2.5, 3.5, _tn(c, "skin", 0.12), true)
 	if style == "bun":
 		_ell(cv, cx + (hw * 0.15 if dir == "left" else 0.0), cy - hh * 0.5 - 1.5, 6, 6, hair, true, false)
-	_face(cv, c, cx, cy, hw, hh)
 	_facial(cv, c, cx, cy, hw, hh)
+	_face(cv, c, cx, cy, hw, hh)
 	_hat(cv, c, cx, cy, hw, hh, hat)
 	if _has(c, "glitter") and dir != "up":
 		var gc := [Color("#f8e060"), Color("#f080f0"), Color("#80e8f8")]
@@ -661,8 +809,8 @@ static func _facial(cv, c: Dictionary, cx: float, cy: float, hw: float, hh: floa
 	if dir == "up":
 		return
 	var eh := int(c.b.eye_h)
-	var ey := int(round(cy + hh * 0.12))
-	var my := ey + eh + 2
+	var ey := _eye_y(c, cy, hh)
+	var my := _mouth_y(c, cy, hh)
 	var bc := Canvas.parse_colour(c.pal.get("beard", c.pal.get("hair", "#4a3426")))
 	var btn := Canvas.tones(bc)
 	if _has(c, "grin"):
@@ -682,11 +830,11 @@ static func _facial(cv, c: Dictionary, cx: float, cy: float, hw: float, hh: floa
 			cv.px(gx + 1, my, Color("#fffaf0"))
 	if _has(c, "beard"):
 		if dir == "down":
-			_ell(cv, cx, cy + hh * 0.5 - 1.5, hw - 1, 8, btn, true)
+			_ell(cv, cx, cy + hh * 0.5, hw - 1, 7, btn, true)
 			cv.px(int(round(cx)) - 1, my, bc.darkened(0.5))
 			cv.px(int(round(cx)), my, bc.darkened(0.5))
 		else:
-			_ell(cv, cx - hw * 0.15, cy + hh * 0.5 - 1.5, hw * 0.65, 8, btn, true)
+			_ell(cv, cx - hw * 0.12, cy + hh * 0.5, hw * 0.65, 7, btn, true)
 			cv.px(int(round(cx - hw * 0.28)) - 1, my, bc.darkened(0.5))
 	if _has(c, "moustache"):
 		if dir == "down":
@@ -696,44 +844,140 @@ static func _facial(cv, c: Dictionary, cx: float, cy: float, hw: float, hh: floa
 		else:
 			_rect(cv, cx - hw * 0.28 + 0.5, float(my) - 0.5, 4, 2, btn, 1, false)
 
+## Faces vary by person (wave 59): eyes, brows and mouth are picked from the id (or a recipe "face" dictionary,
+## {"eyes": dot|lidded|bright|lashes, "brows": flat|arched|stern|soft, "mouth": line|smile|small}).
+const EYES := ["dot", "lidded", "bright", "lashes"]
+const BROWS := ["flat", "arched", "soft", "flat"]  # "stern" only by recipe
+const MOUTHS := ["line", "smile", "small", "smile"]
+
+## The rows of the eyes and the mouth on a head centred at `cy`.
+static func _eye_y(c: Dictionary, cy: float, hh: float) -> int:
+	return int(round(cy + hh * 0.12)) if c.r.get("build", "adult") == "child" else int(round(cy + 1.0))
+
+static func _mouth_y(c: Dictionary, cy: float, hh: float) -> int:
+	return _eye_y(c, cy, hh) + int(c.b.eye_h) + (2 if c.r.get("build", "adult") == "child" else 1)
+
+static func _feature(c: Dictionary, key: String, opts: Array, salt: int) -> String:
+	var f: Dictionary = c.r.get("face", {})
+	if f.has(key):
+		return str(f[key])
+	var h := 0
+	for ch in str(c.r.get("id", "")).to_utf8_buffer():
+		h = (h * 31 + ch + salt) % 10007
+	return opts[h % opts.size()]
+
 static func _face(cv, c: Dictionary, cx: float, cy: float, hw: float, hh: float) -> void:
 	var dir: String = c.dir
 	if dir == "up":
 		return
 	var eh := int(c.b.eye_h)
-	var ink := Color("#2a2230")
-	var ey := int(round(cy + hh * 0.12))
+	var child: bool = c.r.get("build", "adult") == "child"
+	var elder: bool = c.r.get("build", "adult") == "elder"
+	var ink := Canvas.parse_colour(c.pal.get("eyes", "#2a2230"))
+	var ey := _eye_y(c, cy, hh)
 	var skin := _col(c, "skin")
-	var blush := skin.lerp(Color("#f08a8a"), 0.55)
+	var sk := _tn(c, "skin")
+	var blush := skin.lerp(Color("#f07a7a"), 0.45)
+	var lip := skin.darkened(0.32).lerp(Color("#a8343a"), 0.3)
+	var brow := Canvas.parse_colour(c.pal.get("beard", c.pal.get("hair", "#4a3426"))).darkened(0.25)
+	if _hair_style(c) == "bald" or elder:
+		brow = brow.lerp(Color("#d8d4cc"), 0.5) if elder else brow
+	var eyes := "bright" if child else _feature(c, "eyes", EYES, 7)
+	var brows := _feature(c, "brows", BROWS, 13)
+	var mouth := _feature(c, "mouth", MOUTHS, 29)
+	var blink: bool = c.blink
+	var my := _mouth_y(c, cy, hh)
 	if dir == "down":
-		var gap := 2
-		var lx := int(round(cx)) - gap - 2
-		var rx := int(round(cx)) + gap
-		for ex in [lx, rx]:
-			for yy in eh:
-				cv.px(ex, ey + yy, ink)
-				cv.px(ex + 1, ey + yy, ink)
-			if eh >= 3:
-				cv.px(ex, ey, Color("#ffffff"))
-		cv.px(lx - 1, ey + eh, blush)
-		cv.px(lx, ey + eh, blush)
-		cv.px(rx + 1, ey + eh, blush)
-		cv.px(rx + 2, ey + eh, blush)
-		var my := ey + eh + 2
-		cv.px(int(round(cx)) - 1, my, skin.darkened(0.35))
-		cv.px(int(round(cx)), my, skin.darkened(0.35))
+		var lx := int(round(cx)) - 4
+		var rx := int(round(cx)) + 2
+		for k in 2:
+			var ex: int = [lx, rx][k]
+			var outer: int = ex if k == 0 else ex + 1
+			var inner: int = ex + 1 if k == 0 else ex
+			if blink:
+				cv.px(ex, ey + eh - 1, ink)
+				cv.px(ex + 1, ey + eh - 1, ink)
+			else:
+				var white := Color("#f4f0ea")
+				match eyes:
+					"dot":
+						for yy in eh:
+							cv.px(inner, ey + yy, ink)
+					"lidded", "lashes":
+						cv.px(inner, ey, ink)
+						cv.px(outer, ey, ink)
+						for yy in range(1, eh):
+							cv.px(inner, ey + yy, ink)
+							cv.px(outer, ey + yy, white)
+						if eyes == "lashes":
+							cv.px(outer + (-1 if k == 0 else 1), ey, ink)
+					_:
+						var top := 0 if eh <= 2 or child else 1
+						for yy in range(top, eh):
+							cv.px(ex, ey + yy, ink)
+							cv.px(ex + 1, ey + yy, ink)
+						cv.px(outer, ey + top, Color("#ffffff"))
+			# brows, a row clear of the eye
+			var by := ey - 2
+			match brows:
+				"arched":
+					cv.px(outer, by, brow)
+					cv.px(inner, by - 1, brow)
+				"stern":
+					cv.px(outer, by - 1, brow)
+					cv.px(inner, by, brow)
+				"soft":
+					cv.px(inner, by, brow.lerp(skin, 0.4))
+					cv.px(outer, by, brow.lerp(skin, 0.4))
+				_:
+					cv.px(inner, by, brow)
+					cv.px(outer, by, brow)
+		if child or _feature(c, "blush", ["no", "no", "yes"], 3) == "yes":
+			cv.px(lx - 1, ey + eh, blush)
+			cv.px(rx + 2, ey + eh, blush)
+		if not child:
+			cv.px(int(round(cx)), ey + eh, sk[1])  # the nose's shadow
+		if elder:
+			cv.px(lx, ey + eh, sk[1])
+			cv.px(rx + 1, ey + eh, sk[1])
+		var mx := int(round(cx))
+		if _has(c, "beard") or _has(c, "moustache") or _has(c, "grin"):
+			mouth = "none"
+		match mouth:
+			"none":
+				pass
+			"smile":
+				cv.px(mx - 2, my - 1, lip)
+				cv.px(mx - 1, my, lip)
+				cv.px(mx, my, lip)
+				cv.px(mx + 1, my - 1, lip)
+			"small":
+				cv.px(mx - 1, my, lip)
+			_:
+				cv.px(mx - 1, my, lip)
+				cv.px(mx, my, lip)
 		if _has(c, "glasses"):
 			_glasses(cv, c, lx, ey, eh, rx)
 	else:
 		var ex := int(round(cx - hw * 0.28)) - 1
-		for yy in eh:
-			cv.px(ex, ey + yy, ink)
-			cv.px(ex + 1, ey + yy, ink)
-		if eh >= 3:
-			cv.px(ex, ey, Color("#ffffff"))
-		cv.px(ex + 2, ey + eh, blush)
-		cv.px(ex - 1, ey + eh + 2, skin.darkened(0.35))
-		cv.px(ex, ey + eh + 2, skin.darkened(0.35))
+		if blink:
+			cv.px(ex, ey + eh - 1, ink)
+			cv.px(ex + 1, ey + eh - 1, ink)
+		else:
+			for yy in eh:
+				cv.px(ex, ey + yy, ink)
+				if child or eyes == "bright":
+					cv.px(ex + 1, ey + yy, ink)
+				elif yy > 0:
+					cv.px(ex + 1, ey + yy, Color("#f4f0ea"))
+			if child or eyes == "bright":
+				cv.px(ex, ey, Color("#ffffff"))
+		cv.px(ex, ey - 2, brow)
+		cv.px(ex + 1, ey - 2 - (1 if brows == "arched" else 0), brow)
+		if child:
+			cv.px(ex + 2, ey + eh, blush)
+		if elder:
+			cv.px(ex + 2, ey + eh, sk[1])
 		if _has(c, "glasses"):
 			var fc := _col(c, "glasses")
 			for yy in range(-1, eh + 1):
