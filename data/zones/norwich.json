@@ -682,6 +682,17 @@
  },
  "npcs": [
   {
+   "id": "finds_hunstanton",
+   "sprite": "student",
+   "x": 3,
+   "y": 45,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_hunstanton",
+   "script_file": "finds",
+   "name": "Fossil Hunter"
+  },
+  {
    "id": "rail_guard",
    "sprite": "rail_guard",
    "x": 70,

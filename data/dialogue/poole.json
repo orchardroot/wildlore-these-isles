@@ -74,29 +74,53 @@
  ],
  "landsky_anning": [
   {
-   "do": "say",
-   "who": "Fossil Hunter",
-   "text": "{greeting} Off to Lyme Regis on the first bus tomorrow, hammer in the bag. Low tide after a storm is best: the cliffs come down and the sea does your digging for you."
-  },
-  {
-   "do": "say",
-   "who": "Fossil Hunter",
-   "text": "Mary Anning worked that beach two hundred years ago. In 1811 her brother Joseph found a skull in the cliff, and the next year Mary, aged twelve, dug out the rest: the first complete ichthyosaur anyone had seen. In 1823 she found the first complete plesiosaur, and in 1828 the first flying reptile found outside Germany."
-  },
-  {
-   "do": "say",
-   "who": "Fossil Hunter",
-   "text": "She sold what she found to pay the rent, and the gentlemen of science wrote her up without her name. The Geological Society wouldn't let women in until 1919. She died in 1847. The rhyme about selling sea shells on the sea shore may be about her. I choose to believe it."
-  },
-  {
-   "do": "say",
-   "who": "Fossil Hunter",
-   "text": "This whole coast is a page of the Earth's diary, 95 miles of it, from the red Triassic deserts at Exmouth to the chalk at Old Harry across the harbour there. Walk it east and every cliff is younger than the last. If you find an ammonite, that's a Jurassic sea you're holding."
-  },
-  {
-   "do": "set",
+   "do": "if",
    "flag": "landsky_anning",
-   "value": true
+   "then": [
+    {
+     "do": "fossil",
+     "sites": [
+      "charmouth",
+      "wight"
+     ],
+     "who": "Fossil Hunter"
+    }
+   ],
+   "else": [
+    {
+     "do": "say",
+     "who": "Fossil Hunter",
+     "text": "{greeting} Off to Lyme Regis on the first bus tomorrow, hammer in the bag. Low tide after a storm is best: the cliffs come down and the sea does your digging for you."
+    },
+    {
+     "do": "say",
+     "who": "Fossil Hunter",
+     "text": "Mary Anning worked that beach two hundred years ago. In 1811 her brother Joseph found a skull in the cliff, and the next year Mary, aged twelve, dug out the rest: the first complete ichthyosaur anyone had seen. In 1823 she found the first complete plesiosaur, and in 1828 the first flying reptile found outside Germany."
+    },
+    {
+     "do": "say",
+     "who": "Fossil Hunter",
+     "text": "She sold what she found to pay the rent, and the gentlemen of science wrote her up without her name. The Geological Society wouldn't let women in until 1919. She died in 1847. The rhyme about selling sea shells on the sea shore may be about her. I choose to believe it."
+    },
+    {
+     "do": "say",
+     "who": "Fossil Hunter",
+     "text": "This whole coast is a page of the Earth's diary, 95 miles of it, from the red Triassic deserts at Exmouth to the chalk at Old Harry across the harbour there. Walk it east and every cliff is younger than the last. If you find an ammonite, that's a Jurassic sea you're holding."
+    },
+    {
+     "do": "set",
+     "flag": "landsky_anning",
+     "value": true
+    },
+    {
+     "do": "fossil",
+     "sites": [
+      "charmouth",
+      "wight"
+     ],
+     "who": "Fossil Hunter"
+    }
+   ]
   }
  ]
 }

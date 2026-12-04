@@ -3,7 +3,7 @@ extends RefCounted
 ## Checks dialogue scripts, trainers and the NPCs that use them against the rest of the data.
 
 const COMMANDS := ["say", "choice", "if", "set", "give_item", "give_creature", "heal", "battle", "move", "face",
-	"face_player", "wait", "warp", "shop", "starter", "fade_out", "fade_in", "music", "sfx", "badge", "end", "whiteout", "ark", "rail", "ferry", "legend", "gauntlet", "credits", "daily", "when", "relearn", "sachet_worn", "quiz", "craft", "recipe", "fieldbook_news", "rewild", "standing", "overseas", "overseas_home", "tournament", "bureau", "exchange", "market", "crypto", "casino", "society", "deed", "lease", "regular", "darts", "bowls", "skim", "crab_comp", "breed", "evidence", "casebook", "guild", "ring", "wall", "crossword", "games", "sing", "conkers", "lesson", "say_it", "science", "forecast", "wardrobe", "arcade", "fete", "curling", "wrestling", "sheepdog", "worms", "cheese", "pancake", "snorkel", "coracle", "road_bowl", "poohsticks", "gurn", "wang", "league", "contract", "family_cat", "rchamp"]
+	"face_player", "wait", "warp", "shop", "starter", "fade_out", "fade_in", "music", "sfx", "badge", "end", "whiteout", "ark", "rail", "ferry", "legend", "gauntlet", "credits", "daily", "when", "relearn", "sachet_worn", "quiz", "craft", "recipe", "fieldbook_news", "rewild", "standing", "overseas", "overseas_home", "tournament", "bureau", "exchange", "market", "crypto", "casino", "society", "deed", "lease", "regular", "darts", "bowls", "skim", "crab_comp", "breed", "evidence", "casebook", "guild", "ring", "wall", "crossword", "games", "sing", "conkers", "lesson", "say_it", "science", "forecast", "wardrobe", "arcade", "fete", "curling", "wrestling", "sheepdog", "worms", "cheese", "pancake", "snorkel", "coracle", "road_bowl", "poohsticks", "gurn", "wang", "league", "contract", "family_cat", "rchamp", "detect", "fossil", "museum"]
 const CONDITIONS := ["dawn", "day", "dusk", "night", "rain", "fog", "gale", "frost", "sunshine", "caught_all", "cat_tired",
 	"caught_25", "caught_50", "caught_100", "caught_150", "caught_200",
 	"spring", "summer", "autumn", "winter", "halloween", "bonfire_night", "christmas", "st_patricks", "st_davids", "burns_night"]
@@ -48,7 +48,7 @@ static func validate(dex: Dex, moves: MoveDB, items: ItemDB, zones: Dictionary) 
 			if str(n.get("facing", "down")) not in DIRS:
 				errors.append(tag + "unknown facing")
 			var sc := str(n.get("script", ""))
-			if sc != "" and StoryData.script(zid, sc).is_empty():
+			if sc != "" and StoryData.script(str(n.get("script_file", zid)), sc).is_empty():  # w59: a shared file, as world/npc.gd reads it
 				errors.append(tag + "script '%s' does not exist for this zone" % sc)
 			var tr := str(n.get("trainer", ""))
 			if tr != "" and not StoryData.trainer_exists(tr):
@@ -252,6 +252,11 @@ static func validate_commands(cmds: Array, tag: String, dex: Dex, items: ItemDB,
 			"wrestling":
 				if Wrestling.venue(str(c.get("venue", ""))).is_empty():
 					errors.append("%s: wrestling with no venue '%s'" % [tag, c.get("venue", "")])
+			"detect", "fossil":  # w59: a finds site's local (data/finds.json)
+				var fs: Array = c.get("sites", [c.get("site", "")])
+				for sid in fs:
+					if str(Finds.site(str(sid)).get("kind", "")) != str(c.get("do", "")):
+						errors.append("%s: %s at '%s', which is not a %s site" % [tag, c.get("do", ""), sid, c.get("do", "")])
 			"crab_comp":
 				if not Crabbing.is_spot(str(c.get("harbour", ""))):
 					errors.append("%s: crab_comp at '%s', which is not a crabbing spot" % [tag, c.get("harbour", "")])

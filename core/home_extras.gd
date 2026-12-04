@@ -64,6 +64,7 @@ static func _build() -> Array:
 				"col": Color(str(k.col)), "col2": Color(str(k.col2)), "line": str(k.line)})
 	out.append_array(RouteChampions.keepsakes())  # w57: each Walkers' League title leaves a keepsake too
 	out.append_array(Summits.keepsakes())  # w59: each hill-bagging title leaves a keepsake too
+	out.append_array(Finds.keepsakes())  # w59: hoards reported and museum gifts leave keepsakes too
 	return out
 
 static func souvenir(id: String) -> Dictionary:
@@ -82,7 +83,8 @@ static func unlocked(d: GameStateData, plaques: Array = []) -> Array:
 		if Gazetteer.is_read(d, str(p.id)):
 			towns[str(p.town)] = true
 	return SOUVENIRS.filter(func(s): return towns.has(s.town) or (s.has("project") and TownProjects.is_done(d, str(s.project))) or (s.has("league") and RouteChampions.beaten_count(d) >= int(s.league)) \
-		or (s.has("summits") and Summits.bagged_count(d) >= int(s.summits))).map(func(s): return s.id)
+		or (s.has("summits") and Summits.bagged_count(d) >= int(s.summits)) \
+		or (s.has("finds") and Finds.keepsake_earned(d, str(s.finds)))).map(func(s): return s.id)
 
 static func slot(d: GameStateData, n: int) -> String:
 	var v: Variant = d.flag(SLOT_PREFIX + str(n))

@@ -26,7 +26,7 @@ func test_souvenir_table_is_sound() -> void:
 		towns[str(p.town)] = true
 	var seen := {}
 	for s in HomeExtras.SOUVENIRS:
-		assert_true(towns.has(s.town) or s.has("project") or s.has("league") or s.has("summits"), "%s: a town with plaques, a town project, a League title or a hill-bagging title" % s.id)
+		assert_true(towns.has(s.town) or s.has("project") or s.has("league") or s.has("summits") or s.has("finds"), "%s: a town with plaques, a town project, a League title, a hill-bagging title or a find" % s.id)
 		assert_false(seen.has(s.id), "%s unique" % s.id)
 		seen[s.id] = true
 		assert_true(str(s.name) != "" and str(s.line) != "", "%s has text" % s.id)
