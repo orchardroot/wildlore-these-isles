@@ -1,7 +1,8 @@
 class_name AmbientLife
 extends Node3D
 ## Life in the background of an outdoor zone: birds crossing the sky (gulls on the coast and at the docks,
-## rooks and songbirds inland, bats at dusk and night) and smoke from chimneys. Cheap on purpose: a handful of
+## rooks and songbirds inland, swallows in summer, skeins of geese in winter, bats at dusk and night), butterflies
+## about the player's feet on fine summer days, and smoke from chimneys. Cheap on purpose: a handful of
 ## flat flapping meshes and one particle emitter, all off on Low quality, none indoors or in dark caves.
 
 const MAX_BIRDS := 6
@@ -14,7 +15,19 @@ const KINDS := {
 	"rook": [Color("1e1f24"), Color("2a2b31"), 0.85, 6.5, 0.4, 0.2, 2.8, 3.8],
 	"songbird": [Color("6b4e36"), Color("8a6a4a"), 0.45, 15.0, 0.5, 0.0, 3.4, 4.6],
 	"bat": [Color("2a2224"), Color("3a3034"), 0.55, 14.0, 0.6, 0.0, 2.6, 3.6],
+	"swallow": [Color("1f2a44"), Color("2a3555"), 0.42, 9.0, 0.45, 0.35, 5.0, 6.5],
+	"goose": [Color("8a8478"), Color("6f6a60"), 0.7, 3.5, 0.08, 0.0, 3.0, 3.6],
 }
+## Summer visitors and winter ones, by the month as the zone's region feels it (Calendar.local_month): swallows
+## are here from April to September, the pink-footed and greylag geese from October to March.
+const SWALLOW_MONTHS := [4, 5, 6, 7, 8, 9]
+const GOOSE_MONTHS := [10, 11, 12, 1, 2, 3]
+## Butterflies on a fine day from April to September, a few at a time about the player: small tortoiseshell,
+## peacock, red admiral, brimstone and small white. [wing, wing tip]
+const BUTTERFLY_MONTHS := [4, 5, 6, 7, 8, 9]
+const MAX_BUTTERFLIES := 3
+const BUTTERFLIES := [[Color("d9772f"), Color("2a2224")], [Color("8a2a2a"), Color("3a4a7a")], [Color("2a2224"), Color("c9402f")],
+	[Color("e6d84a"), Color("d8c83a")], [Color("eeece4"), Color("3a3a3a")]]
 const COAST := ["coast", "docks"]
 
 var sky: SkyAndLight
@@ -25,6 +38,7 @@ var _meshes := {}
 var _smoke: CPUParticles3D
 var _chimneys := PackedVector3Array()
 var _tick := 0
+var _flutters: Array = []        # of Dictionary {node, vel, turn, alive}
 
 func _ready() -> void:
 	_smoke = CPUParticles3D.new()
@@ -77,10 +91,23 @@ func _refresh() -> void:
 	var on := _active()
 	if not on:
 		_smoke.emitting = false
-		for b in _birds:
+		for b in _birds + _flutters:
 			b.node.queue_free()
 		_birds.clear()
+		_flutters.clear()
 		return
+	while _flutters.size() < MAX_BUTTERFLIES:
+		var fly := MeshInstance3D.new()
+		fly.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		fly.visible = false
+		add_child(fly)
+		var fm := ShaderMaterial.new()
+		fm.shader = preload("res://art/shaders/bird.gdshader")
+		fm.set_shader_parameter("phase", _rng.randf() * TAU)
+		fm.set_shader_parameter("rate", 16.0)
+		fm.set_shader_parameter("amp", 1.6)
+		fly.material_override = fm
+		_flutters.append({"node": fly, "vel": Vector3.ZERO, "turn": 0.0, "alive": false})
 	while _birds.size() < MAX_BIRDS:
 		var mi := MeshInstance3D.new()
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -108,9 +135,30 @@ func _wanted() -> Array:
 	if w == "gale":
 		n = 3 if coast else 0  # only gulls ride a gale
 	var wild := RewildScene.bird_bonus(_zone)  # a rewilded site brings the songbirds back
+	var kinds: Array = ["gull"] if coast else ["rook", "rook", "songbird"]
 	if wild > 0 and n > 0:
-		return [mini(MAX_BIRDS, n + wild), ["gull", "songbird"] if coast else ["rook", "songbird", "songbird"]]
-	return [n, ["gull"] if coast else ["rook", "rook", "songbird"]]
+		n = mini(MAX_BIRDS, n + wild)
+		kinds = ["gull", "songbird"] if coast else ["rook", "songbird", "songbird"]
+	return [n, kinds + visitors(month(), w)]
+
+## The month as the zone's region feels it.
+func month() -> int:
+	return Calendar.local_month(_zone.region if _zone else "", Calendar.today().x)
+
+## Seasonal birds added to the day's mix: swallows hawking over in summer (not in a gale), a skein of geese in winter.
+static func visitors(m: int, weather: String) -> Array:
+	var out := []
+	if m in SWALLOW_MONTHS and weather != "gale":
+		out.append_array(["swallow", "swallow"])
+	if m in GOOSE_MONTHS:
+		out.append("goose")
+	return out
+
+## How many butterflies may be out: only on a fine day in the summer months.
+static func butterflies_for(m: int, ph: String, weather: String) -> int:
+	if m not in BUTTERFLY_MONTHS or ph != "day" or weather not in ["clear", "sunshine"]:
+		return 0
+	return MAX_BUTTERFLIES if weather == "sunshine" else 2
 
 func _process(delta: float) -> void:
 	if not _active() or sky == null or sky.follow == null:
@@ -143,6 +191,37 @@ func _process(delta: float) -> void:
 			b.alive = false
 			node.visible = false
 			b.wait = _rng.randf_range(2.0, 9.0)
+	_flutter(delta, centre)
+
+## Butterflies: each jinks about at knee height a few tiles from the player, changing its mind every second or so.
+func _flutter(delta: float, centre: Vector3) -> void:
+	var want := butterflies_for(month(), Game.phase(), sky.weather)
+	for i in _flutters.size():
+		var f: Dictionary = _flutters[i]
+		var node: MeshInstance3D = f.node
+		if i >= want:
+			if f.alive:
+				f.alive = false
+				node.visible = false
+			continue
+		if not f.alive:
+			node.mesh = _butterfly_mesh(_rng.randi() % BUTTERFLIES.size())
+			node.global_position = centre + Vector3(_rng.randf_range(-5.0, 5.0), _rng.randf_range(0.5, 1.1), _rng.randf_range(-3.0, 2.0))
+			f.alive = true
+			node.visible = true
+		f.turn -= delta
+		if f.turn <= 0.0:
+			f.turn = _rng.randf_range(0.4, 1.4)
+			var home: Vector3 = (centre - node.global_position) * 0.12
+			f.vel = Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(-0.3, 0.3), _rng.randf_range(-0.8, 0.8)) + Vector3(home.x, 0, home.z)
+		var vel: Vector3 = f.vel
+		var p := node.global_position + vel * delta
+		p.y = clampf(p.y, centre.y + 0.35, centre.y + 1.4) + sin(Time.get_ticks_msec() * 0.009 + i) * 0.004
+		node.global_position = p
+		if Vector2(vel.x, vel.z).length() > 0.05:
+			node.basis = Basis.looking_at(Vector3(vel.x, 0, vel.z).normalized(), Vector3.UP)
+		if _flat_d2(p, centre) > 64.0:
+			f.alive = false  # wandered off: another turns up next frame
 
 func _launch(b: Dictionary, kinds: Array, centre: Vector3) -> void:
 	var kind: String = kinds[_rng.randi() % kinds.size()]
@@ -167,9 +246,57 @@ func _launch(b: Dictionary, kinds: Array, centre: Vector3) -> void:
 	b.alive = true
 	node.visible = true
 
+## A butterfly in the xz plane like the birds: two pairs of rounded wings (fore and hind), darker at the tips.
+func _butterfly_mesh(i: int) -> ArrayMesh:
+	var key := "butterfly%d" % i
+	if _meshes.has(key):
+		return _meshes[key]
+	var wing: Color = BUTTERFLIES[i][0]
+	var tip: Color = BUTTERFLIES[i][1]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var s := 0.11
+	for sx in [1.0, -1.0]:
+		var tris := [
+			[Vector3(0, 0, -0.05 * s), Vector3(sx * 0.9 * s, 0, -0.75 * s), Vector3(sx * 1.0 * s, 0, 0.05 * s)],
+			[Vector3(0, 0, 0.0), Vector3(sx * 0.75 * s, 0, 0.1 * s), Vector3(sx * 0.4 * s, 0, 0.75 * s)],
+		]
+		for t in tris:
+			for k in 3:
+				st.set_color(tip if k == 1 else wing)
+				st.set_normal(Vector3.UP)
+				st.add_vertex(t[k])  # the bird shader draws both faces, so either winding shows
+	var mesh := st.commit()
+	_meshes[key] = mesh
+	return mesh
+
+## A skein of geese: a loose V of seven, flying head first (-z), one mesh so it costs one bird.
+func _skein_mesh(spec: Array) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var s: float = spec[2] * 0.5
+	for k in 7:
+		var row := (k + 1) / 2
+		var side := 0.0 if k == 0 else (1.0 if k % 2 == 1 else -1.0)
+		var o := Vector3(side * row * 0.55, 0, row * 0.5)
+		var tris := [
+			[o + Vector3(0, 0, -0.35 * s), o + Vector3(0.06 * s, 0, 0.3 * s), o + Vector3(-0.06 * s, 0, 0.3 * s), spec[0]],
+			[o + Vector3(0.05 * s, 0, -0.05 * s), o + Vector3(0.5 * s, 0, 0.1 * s), o + Vector3(0.05 * s, 0, 0.12 * s), spec[1]],
+			[o + Vector3(-0.05 * s, 0, -0.05 * s), o + Vector3(-0.05 * s, 0, 0.12 * s), o + Vector3(-0.5 * s, 0, 0.1 * s), spec[1]],
+		]
+		for t in tris:
+			for i in 3:
+				st.set_color(t[3])
+				st.set_normal(Vector3.UP)
+				st.add_vertex(t[i])
+	return st.commit()
+
 ## A flat bird in the xz plane, head towards -z, wings along x (the shader lifts the wingtips).
 func _bird_mesh(kind: String) -> ArrayMesh:
 	if _meshes.has(kind):
+		return _meshes[kind]
+	if kind == "goose":
+		_meshes[kind] = _skein_mesh(KINDS[kind])
 		return _meshes[kind]
 	var spec: Array = KINDS[kind]
 	var body: Color = spec[0]

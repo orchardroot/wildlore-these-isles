@@ -71,6 +71,9 @@ static func build(z: ZoneData) -> Node3D:
 		deep.name = "DeepWater"
 		root.add_child(deep)
 	_props(z, root, rng)
+	var tufts := turf(z)
+	if tufts:
+		root.add_child(tufts)
 	_buildings(z, root)
 	if z.kind == "interior":
 		root.add_child(_interior_walls(z))
@@ -82,6 +85,8 @@ static func _ground(z: ZoneData, rng: RandomNumberGenerator) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var occ := occluders(z)
+	var base := base_colours(z, rng)
+	var outdoors := z.kind != "interior"
 	for y in z.height:
 		for x in z.width:
 			var p := Vector2i(x, y)
@@ -89,20 +94,28 @@ static func _ground(z: ZoneData, rng: RandomNumberGenerator) -> MeshInstance3D:
 			if t == "void":
 				continue
 			var gy := ground_y(z, p)
-			var col: Color = GROUND_COLOURS.get(t, Color("ff00ff"))
+			var col: Color = base[y * z.width + x]
 			var ex: Dictionary = z.legend_extra.get(z.char_at(p), {})
-			if ex.has("colour"):
-				col = Color(str(ex.colour))
-			col = _vary(t, col, x, y, rng)
 			var x0 := float(x)
 			var z0 := float(y)
 			var a := 0.0 if t in HARD else 1.0
 			var soft := 0.0 if z.kind == "interior" else float(SOFT_GROUND.get(t, 0.0))
-			_ground_quad(st, Vector3(x0, gy, z0), Vector3(x0 + 1, gy, z0), Vector3(x0 + 1, gy, z0 + 1), Vector3(x0, gy, z0 + 1),
-				[_paint(col, x0, z0, a), _paint(col, x0 + 1, z0, a), _paint(col, x0 + 1, z0 + 1, a), _paint(col, x0, z0 + 1, a)],
+			var cols := []
+			var wears := []
+			var other := wear_partner(z, base, p) if outdoors else 0.0
+			var mask := float(wear_mask(z, p)) if outdoors else 0.0
+			for c in CORNERS:
+				var cc := corner_colour(z, base, p, c) if outdoors else col
+				var ca := a
+				if a > 0.0 and outdoors and not ex.has("deck") and shore_at_land(z, p, c):
+					ca = 0.5  # damp ground at the water's edge (ground.gdshader)
+				cols.append(_paint(cc, x0 + c.x, z0 + c.y, ca))
+				wears.append(Vector2(mask, other))
+			_ground_quad(st, Vector3(x0, gy, z0), Vector3(x0 + 1, gy, z0), Vector3(x0 + 1, gy, z0 + 1), Vector3(x0, gy, z0 + 1), cols,
 				[corner_ao(occ, z.width, p, Vector2i(0, 0), gy), corner_ao(occ, z.width, p, Vector2i(1, 0), gy),
-				corner_ao(occ, z.width, p, Vector2i(1, 1), gy), corner_ao(occ, z.width, p, Vector2i(0, 1), gy)], soft)
+				corner_ao(occ, z.width, p, Vector2i(1, 1), gy), corner_ao(occ, z.width, p, Vector2i(0, 1), gy)], soft, wears)
 			st.set_uv(Vector2.ZERO)  # sides, lines and ledges: no shade baked, no mottling
+			st.set_uv2(Vector2.ZERO)
 			if ex.get("bridge", false):
 				continue  # a bridge deck: no earth under it, the bridge prop draws its own sides
 			# side faces wherever the neighbour is lower (or missing: the diorama skirt)
@@ -192,15 +205,134 @@ static func corner_ao(occ: PackedFloat32Array, width: int, p: Vector2i, c: Vecto
 			sum += w
 	return clampf(sum * 0.5, 0.0, 1.0)
 
-## A ground quad like Meshes.quad4, with the baked shade per corner in UV.x and the soft-ground mark in UV.y.
-static func _ground_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, cols: Array, aos: Array, soft: float) -> void:
+## A ground quad like Meshes.quad4, with the baked shade per corner in UV.x and the soft-ground mark in UV.y, and in
+## UV2 the worn-edge sides and the packed colour of the ground across the edge (see wear_mask and wear_partner).
+static func _ground_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, cols: Array, aos: Array, soft: float, wears := []) -> void:
 	var n := (c - a).cross(b - a).normalized()
 	var v := [a, b, c, d]
 	for i in [0, 1, 2, 0, 2, 3]:
 		st.set_color(cols[i])
 		st.set_normal(n)
 		st.set_uv(Vector2(aos[i], soft))
+		st.set_uv2(wears[i] if not wears.is_empty() else Vector2.ZERO)
 		st.add_vertex(v[i])
+
+## A tile's corners in the order the ground quad takes them.
+const CORNERS := [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]
+
+## Each tile's painted colour (the legend's own colour, then _vary), row by row. Draws on `rng` exactly as the old
+## single pass did, so props further on still pick the same variants.
+static func base_colours(z: ZoneData, rng: RandomNumberGenerator) -> PackedColorArray:
+	var out := PackedColorArray()
+	out.resize(z.width * z.height)
+	for y in z.height:
+		for x in z.width:
+			var p := Vector2i(x, y)
+			var t := z.tile_at(p)
+			if t == "void":
+				continue
+			var col: Color = GROUND_COLOURS.get(t, Color("ff00ff"))
+			var ex: Dictionary = z.legend_extra.get(z.char_at(p), {})
+			if ex.has("colour"):
+				col = Color(str(ex.colour))
+			out[y * z.width + x] = _vary(t, col, x, y, rng)
+	return out
+
+## Ground that shares its colour across tile edges (#163): every kind of grassland is one sward, and paths, roads,
+## sand, scree and bog each run into their own kind. Paving and floors keep their tile-by-tile pattern ("").
+static func blend_group(t: String) -> String:
+	if float(SOFT_GROUND.get(t, 0.0)) >= 1.0:
+		return "sward"
+	return t if t in ["path", "road", "sand", "scree", "bog"] else ""
+
+## The colour at corner `c` of tile p: the mean of the tiles meeting there that are the same kind of ground at the
+## same height, so the moor's patches and the grass's tile-to-tile drift melt into each other instead of making a grid.
+static func corner_colour(z: ZoneData, base: PackedColorArray, p: Vector2i, c: Vector2i) -> Color:
+	var own := base[p.y * z.width + p.x]
+	var group := blend_group(z.tile_at(p))
+	if group == "":
+		return own
+	var gy := ground_y(z, p)
+	var sum := Color(0, 0, 0, 0)
+	var n := 0
+	for dy in [-1, 0]:
+		for dx in [-1, 0]:
+			var q := Vector2i(p.x + c.x + dx, p.y + c.y + dy)
+			if not z.in_bounds(q) or blend_group(z.tile_at(q)) != group or absf(ground_y(z, q) - gy) > 0.05:
+				continue
+			var k := base[q.y * z.width + q.x]
+			sum += Color(k.r, k.g, k.b, 1.0)
+			n += 1
+	if n == 0:
+		return own
+	return Color(sum.r / n, sum.g / n, sum.b / n, own.a)
+
+## Worn ground: paths and sand that grass meets with a ragged edge rather than a ruled line.
+const WORN := ["path", "sand"]
+
+const SIDES := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]  # north, east, south, west
+
+## Which sides of tile p meet the other kind across a grass-and-path edge, as bits (1 north, 2 east, 4 south,
+## 8 west), for the ground shader: a path lets the grass fray in along those sides, and grass is trodden a little
+## darker beside it. 0 for everything else, or a tile with no such edge.
+static func wear_mask(z: ZoneData, p: Vector2i) -> int:
+	var t := z.tile_at(p)
+	var worn := t in WORN
+	if not worn and blend_group(t) != "sward":
+		return 0
+	var gy := ground_y(z, p)
+	var mask := 0
+	for i in SIDES.size():
+		var q: Vector2i = p + SIDES[i]
+		if not z.in_bounds(q) or absf(ground_y(z, q) - gy) > 0.3:
+			continue
+		var u := z.tile_at(q)
+		var across: bool = blend_group(u) == "sward" if worn else u in WORN
+		if across:
+			mask |= 1 << i
+	return mask
+
+## The colour of the ground across a grass-and-path edge, packed into one float (6 bits a channel, exact in UV2): the
+## mean of the neighbours of the other kind. 0 when there are none (the shader then leaves the tile alone).
+static func wear_partner(z: ZoneData, base: PackedColorArray, p: Vector2i) -> float:
+	var t := z.tile_at(p)
+	var worn := t in WORN
+	if not worn and blend_group(t) != "sward":
+		return 0.0
+	var sum := Color(0, 0, 0, 0)
+	var n := 0
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var q := p + Vector2i(dx, dy)
+			if (dx == 0 and dy == 0) or not z.in_bounds(q):
+				continue
+			var u := z.tile_at(q)
+			var across: bool = blend_group(u) == "sward" if worn else u in WORN
+			if across:
+				var k := base[q.y * z.width + q.x]
+				sum += Color(k.r, k.g, k.b, 1.0)
+				n += 1
+	if n == 0:
+		return 0.0
+	return pack_colour(Color(sum.r / n, sum.g / n, sum.b / n))
+
+## A colour as one float the ground shader unpacks: 6 bits a channel, plus one so black is not "none".
+static func pack_colour(c: Color) -> float:
+	var r := clampi(roundi(c.r * 63.0), 0, 63)
+	var g := clampi(roundi(c.g * 63.0), 0, 63)
+	var b := clampi(roundi(c.b * 63.0), 0, 63)
+	return float(r * 4096 + g * 64 + b + 1)
+
+## True when corner `c` of a dry tile p touches water (the ground there is damp, darker on Medium and High).
+static func shore_at_land(z: ZoneData, p: Vector2i, c: Vector2i) -> bool:
+	if z.tile_at(p) in WATERY:
+		return false
+	for dy in [-1, 0]:
+		for dx in [-1, 0]:
+			var q := Vector2i(p.x + c.x + dx, p.y + c.y + dy)
+			if z.in_bounds(q) and z.tile_at(q) in WATERY:
+				return true
+	return false
 
 static func _side(st: SurfaceTool, x0: float, z0: float, d: Vector2i, top: float, bottom: float, col: Color, lip: Color) -> void:
 	var a: Vector3
@@ -219,7 +351,9 @@ static func _side(st: SurfaceTool, x0: float, z0: float, d: Vector2i, top: float
 			a = Vector3(x0, 0, z0)
 			b = Vector3(x0, 0, z0 + 1)
 	var mid := maxf(bottom, top - 0.12)
-	Meshes._quad(st, Vector3(a.x, top, a.z), Vector3(b.x, top, b.z), Vector3(b.x, mid, b.z), Vector3(a.x, mid, a.z), lip)
+	# the lip catches the light along its top edge, a soft bevel rather than a ruled line
+	var hi := lip.lightened(0.1)
+	Meshes.quad4(st, Vector3(a.x, top, a.z), Vector3(b.x, top, b.z), Vector3(b.x, mid, b.z), Vector3(a.x, mid, a.z), hi, hi, lip, lip)
 	Meshes._quad(st, Vector3(a.x, mid, a.z), Vector3(b.x, mid, b.z), Vector3(b.x, bottom, b.z), Vector3(a.x, bottom, a.z), col)
 
 static var _noise: FastNoiseLite
@@ -310,9 +444,9 @@ static func shore_at(z: ZoneData, p: Vector2i, c: Vector2i) -> float:
 
 ## Tile name -> [mesh constructor name, variants, foliage?]
 const TILE_PROPS := {
-	"tree_oak": ["oak", 3, true], "tree_pine": ["pine", 3, true], "hedge": ["hedge_segment", 2, true],
+	"tree_oak": ["oak", Meshes.OAK_SHAPES, true], "tree_pine": ["pine", Meshes.PINE_SHAPES, true], "hedge": ["hedge_segment", 2, true],
 	"drystone_wall": ["wall_segment", 3, false], "fence": ["fence_segment", 1, false], "rock": ["rock", 3, false],
-	"flowers": ["flower_patch", 3, true], "tall_grass": ["tall_grass_tuft", 3, true], "counter": ["counter", 1, false],
+	"flowers": ["flower_patch", Meshes.FLOWER_DRIFTS, true], "tall_grass": ["tall_grass_tuft", 3, true], "counter": ["counter", 1, false],
 	"bramble": ["bramble", 2, true], "scree": ["scree_rubble", 3, false], "rail": ["rail_segment", 1, false],
 	"level_crossing": ["crossing_deck", 1, false],
 	"bog": ["reeds", 3, true],
@@ -381,6 +515,8 @@ static func _props(z: ZoneData, root: Node3D, rng: RandomNumberGenerator) -> voi
 					continue
 				spec = TILE_PROPS[t]
 			var variant := rng.randi() % int(spec[1])
+			if spec[0] in DRIFTING:
+				variant = drift(x, y, int(spec[1]))  # flowers and heather grow in drifts, not dots
 			var basis := Basis()
 			if t in ZoneData.RAIL_TILES:
 				if z.rail_axis(p) == Vector2i(0, 1):
@@ -492,6 +628,50 @@ static func _props(z: ZoneData, root: Node3D, rng: RandomNumberGenerator) -> voi
 			mmi.material_override = Meshes.foliage if foliage else Meshes.solid
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if parts[0] in ["tall_grass_tuft", "flower_patch", "plaque"] else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		root.add_child(mmi)
+
+## Props whose variant follows a slow noise across the zone, so neighbouring tiles share a colour or density.
+const DRIFTING := ["flower_patch", "heather_tuft"]
+
+## Which of `count` variants grows at tile (x, y): broad bands of each, the same from one build to the next.
+static func drift(x: int, y: int, count: int) -> int:
+	if _noise == null:
+		_paint(Color.WHITE, 0.0, 0.0)
+	var n := _noise.get_noise_2d(x * 0.7 + 311.0, y * 0.7 - 157.0)
+	return posmod(int(floor((n + 1.0) * count)), count)
+
+const TURF_PER_TILE := 2
+## Short tufts scattered over the open grass (plain "grass" tiles with nothing on them), one MultiMesh for the lot.
+## Hidden on Low (Turf); none indoors.
+static func turf(z: ZoneData) -> MultiMeshInstance3D:
+	if z.kind == "interior":
+		return null
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(z.id) + 59
+	var list := []
+	for y in z.height:
+		for x in z.width:
+			var p := Vector2i(x, y)
+			if z.tile_at(p) != "grass" or z.blocked.has(p) or z.legend_extra.get(z.char_at(p), {}).has("prop"):
+				continue
+			var gy := ground_y(z, p)
+			for i in TURF_PER_TILE:
+				var s := rng.randf_range(0.75, 1.25)
+				var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s))
+				list.append(Transform3D(b, Vector3(x + rng.randf_range(0.12, 0.88), gy, y + rng.randf_range(0.12, 0.88))))
+	if list.is_empty():
+		return null
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = Meshes.turf_tuft(0)
+	mm.instance_count = list.size()
+	for i in list.size():
+		mm.set_instance_transform(i, list[i])
+	var mmi := Turf.new()
+	mmi.name = "Turf"
+	mmi.multimesh = mm
+	mmi.material_override = Meshes.foliage
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mmi
 
 const POOL_SIZE := 3.4
 ## The pool of light under the lamp post on tile p, a little above the ground so it never z-fights. The pool is
