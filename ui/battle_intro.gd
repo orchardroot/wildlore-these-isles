@@ -324,7 +324,7 @@ func _portrait(node_name: String, sprite_id: Variant, facing: String, k: float) 
 		var sheet: Texture2D = load(path)
 		var a := AtlasTexture.new()
 		a.atlas = sheet
-		var fw := sheet.get_width() / 3.0
+		var fw := 32.0  # a frame is 32x48 whatever the sheet's width (7 columns since wave 59)
 		var fh := sheet.get_height() / 4.0
 		a.region = Rect2(0, CharSprite.ROWS.get(facing, 0) * fh, fw, fh)
 		tr.texture = a

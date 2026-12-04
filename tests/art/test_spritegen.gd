@@ -75,10 +75,11 @@ func test_creature_deterministic() -> void:
 func test_character_sheet() -> void:
 	var a := Character.render(TINY_CHAR)
 	var b := Character.render(TINY_CHAR)
-	assert_eq(a.get_size(), Vector2i(96, 192), "sheet size")
+	assert_eq(a.get_size(), Vector2i(32 * Character.COLS.size(), 192), "sheet size")
+	assert_eq(Character.COLS.size(), 7, "seven columns: two contacts, stand, two passing poses, blink, breath")
 	assert_true(a.get_data() == b.get_data(), "character deterministic")
 	for row in 4:
-		for col in 3:
+		for col in Character.COLS.size():
 			var frame := a.get_region(Rect2i(col * 32, row * 48, 32, 48))
 			var opaque := 0
 			for y in 48:
@@ -99,7 +100,37 @@ func test_every_recipe_has_sprites() -> void:
 		assert_true(icon != null and icon.get_size() == Vector2i(32, 32), "%s_icon.png is 32x32" % id)
 	for id in _recipe_ids("res://art/recipes/chars"):
 		var img := Image.load_from_file(ProjectSettings.globalize_path("res://art/sprites/chars/%s.png" % id))
-		assert_true(img != null and img.get_size() == Vector2i(96, 192), "%s.png is 96x192" % id)
+		assert_true(img != null and img.get_size() == Vector2i(224, 192), "%s.png is 224x192" % id)
+
+func _frame_of(sheet: Image, col: int, row := 0) -> Image:
+	return sheet.get_region(Rect2i(col * 32, row * 48, 32, 48))
+
+func test_walk_frames_differ_and_old_columns_stay() -> void:
+	var a := Character.render(TINY_CHAR)
+	for row in 4:
+		var seen := {}
+		for col in Character.WALK:
+			seen[_frame_of(a, col, row).get_data()] = true
+		assert_eq(seen.size(), 4, "row %d: four distinct walk poses" % row)
+		assert_true(_frame_of(a, 1, row).get_data() == Character.render_frame(TINY_CHAR, Character.DIRS[row], 1).get_data(), "stand is column 1")
+	assert_true(_frame_of(a, 5).get_data() != _frame_of(a, 1).get_data(), "the blink frame closes the eyes")
+	assert_true(_frame_of(a, 5, 3).get_data() == _frame_of(a, 1, 3).get_data(), "no face from behind: blink = stand")
+	assert_true(_frame_of(a, 6).get_data() != _frame_of(a, 1).get_data(), "the breath frame moves")
+
+func test_feet_stay_on_the_line() -> void:
+	# whatever the pose, the lowest opaque pixel is within a pixel of the stand frame's, so nobody floats
+	var a := Character.render(TINY_CHAR)
+	for row in 4:
+		var base := _lowest(_frame_of(a, 1, row))
+		for col in Character.COLS.size():
+			assert_true(absi(_lowest(_frame_of(a, col, row)) - base) <= 1, "row %d col %d feet" % [row, col])
+
+func _lowest(img: Image) -> int:
+	for y in range(img.get_height() - 1, -1, -1):
+		for x in img.get_width():
+			if img.get_pixel(x, y).a > 0.0:
+				return y
+	return -1
 
 func test_placeholders_exist() -> void:
 	for p in ["res://art/sprites/creatures/_placeholder_front.png", "res://art/sprites/creatures/_placeholder_back.png", "res://art/sprites/creatures/_placeholder_icon.png", "res://art/sprites/chars/_placeholder.png"]:

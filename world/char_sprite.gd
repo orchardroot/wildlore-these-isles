@@ -1,7 +1,8 @@
 class_name CharSprite
 extends Sprite3D
-## A pixel-art character billboard. Sheet: 3 columns x 4 rows of 32x48 (rows down, left, right, up;
-## columns step-left, stand, step-right). Falls back to a placeholder when the art is missing.
+## A pixel-art character billboard. Sheet: 4 rows of 32x48 (rows down, left, right, up). Columns step-left, stand,
+## step-right; since wave 59 also two passing poses, a blink and a breath (7 columns, see spritegen/character.gd),
+## and an older 3-column sheet still plays as it did. Falls back to a placeholder when the art is missing.
 ## Standing still for a few seconds, a character breathes: a one-pixel rise and fall. `walk_rate` is the walk
 ## cycle's speed (the player's run sets it faster).
 
@@ -11,6 +12,12 @@ const BREATHE_AFTER := 3.0   # seconds standing before the breathing starts
 const BREATHE_PERIOD := 2.6  # seconds per breath
 
 const ROWS := {"down": 0, "left": 1, "right": 2, "up": 3}
+const WALK_FULL := [0, 4, 2, 3]  # contact, passing, contact, passing (7-column sheets)
+const WALK_OLD := [0, 1, 2, 1]
+const BLINK_COL := 5
+const BREATHE_COL := 6
+const BLINK_EVERY := 3.7     # seconds between blinks while standing
+const BLINK_FOR := 0.13
 const GROUP := "char_sprite"
 
 ## Medium and High graphics: characters drawn with char_sprite.gdshader (never lost in shadow, a faint rim) and a
@@ -32,8 +39,7 @@ func setup(sprite_id: String) -> void:
 	if not ResourceLoader.exists(path):
 		path = "res://art/sprites/chars/_placeholder.png"
 	texture = load(path) if ResourceLoader.exists(path) else _fallback()
-	hframes = 3
-	vframes = 4
+	_fit_frames()
 	if sprite_id.begins_with("creature:"):
 		var cpath := "res://art/sprites/creatures/%s_icon.png" % sprite_id.substr(9)
 		if ResourceLoader.exists(cpath):
@@ -74,6 +80,8 @@ func setup(sprite_id: String) -> void:
 func setup_recipe(recipe: Dictionary) -> void:
 	setup("_placeholder")
 	texture = LookArt.texture(recipe)
+	_fit_frames()
+	_apply()
 	set_crisp(crisp)  # the readable-look shader keeps its own copy of the texture
 
 ## Every character in the tree switches to (or from) the readable look at once: the quality setting changed.
@@ -119,7 +127,19 @@ func _process(delta: float) -> void:
 		_walk_t = 0.0
 		_idle_t += delta
 	_apply()
-	offset.y = _base_offset.y + breath(_idle_t)
+	offset.y = _base_offset.y + (0.0 if _full() else breath(_idle_t))
+
+## Columns from the sheet's width: 32 px a frame, 3 for an old sheet.
+func _fit_frames() -> void:
+	hframes = maxi(3, texture.get_width() / 32) if texture else 3
+	vframes = 4
+
+func _full() -> bool:
+	return not _single and hframes > BREATHE_COL
+
+## Standing for `idle_t` seconds: is this the moment of a blink? Not straight away, then briefly every few seconds.
+static func blinking(idle_t: float) -> bool:
+	return idle_t > 1.0 and fmod(idle_t, BLINK_EVERY) < BLINK_FOR
 
 ## Pixels to lift a character who has stood still for `idle_t` seconds: 0 or 1, rising on the in-breath.
 static func breath(idle_t: float) -> float:
@@ -132,10 +152,16 @@ func _apply() -> void:
 		frame = (int(_walk_t * 3.0) % hframes) if walking else 0
 		return
 	var col := 1
+	var full := _full()
 	if walking:
 		var phase := int(_walk_t * walk_rate) % 4
-		col = [0, 1, 2, 1][phase]
-	frame = ROWS.get(facing, 0) * 3 + col
+		col = WALK_FULL[phase] if full else WALK_OLD[phase]
+	elif full:
+		if breath(_idle_t) > 0.0:
+			col = BREATHE_COL
+		elif blinking(_idle_t):
+			col = BLINK_COL
+	frame = ROWS.get(facing, 0) * hframes + col
 
 static func _fallback() -> Texture2D:
 	var img := Image.create(96, 192, false, Image.FORMAT_RGBA8)
