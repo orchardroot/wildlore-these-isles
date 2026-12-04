@@ -491,7 +491,7 @@ func _maybe_rail(dest_zone: String) -> void:
 	var best_from := ""
 	var best_to := ""
 	for a in _rail_guards:
-		if not dh.has(a) or Game.data.flag(Travel.station_flag(a)) != true:
+		if not dh.has(a) or not Travel.station_known(Game.data, a):
 			continue
 		for t in Travel.rail_destinations(Game.data, a):
 			var cost := int(dh[a]) + int(dd.get(t, 999)) + 2
