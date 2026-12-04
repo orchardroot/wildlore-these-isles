@@ -1,4 +1,4 @@
-{"id": "bradan",
+{"id": "bradan", "finish": {"coat": "scale", "types": ["brook", "fae"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[40, 74], [48, 98], [56, 74]], "colour": "#6a82a0"},
   {"shape": "poly", "points": [[36, 88], [20, 96], [44, 92], [52, 92], [76, 96], [60, 88]], "colour": "#5a7290"},

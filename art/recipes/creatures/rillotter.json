@@ -1,4 +1,4 @@
-{"id": "rillotter",
+{"id": "rillotter", "finish": {"coat": "fur", "types": ["brook", "night"], "mood": "bold"},
  "palette": {"fur": "#46302c", "fur2": "#2e1e20", "cream": "#e8d4b8", "nose": "#1c1418", "whisk": "#fff4e0", "water": "#58aedc", "water2": "#a8e0f4", "rill": "#7fd0ee", "fish": "#bcc8d4", "fish2": "#7a8a9c", "pad": "#2a1c1e"},
  "layers": [
   {"shape": "poly", "points": [[54, 84], [68, 90], [82, 86], [90, 74], [92, 58], [88, 44], [84, 56], [82, 68], [74, 76], [60, 74]], "colour": "fur", "front_only": true},

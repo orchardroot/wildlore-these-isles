@@ -1,4 +1,4 @@
-{"id": "herne",
+{"id": "herne", "finish": {"coat": "fur", "types": ["hedgerow", "spirit"], "mood": "fierce"},
  "palette": {"cloak": "#2c4a30", "cloak2": "#1a3020", "cloak3": "#4a7a44", "fur": "#8a6a42", "fur2": "#5a4228", "fur3": "#b89464", "face": "#ece4d2", "face2": "#b8ae98", "ant": "#a8865a", "ant2": "#5a4228", "ant3": "#d0b27c", "glow": "#9aff8a", "glow2": "#e0ffc8", "horn": "#efe2c0", "horn2": "#a89870", "brass": "#e0b040", "leaf": "#6a9a48", "leaf2": "#d08a30", "hoof": "#2a2018", "mist": "#a8c0a8", "ink": "#12201a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [96, 12], "colour": "mist", "rim": false, "shade": false},

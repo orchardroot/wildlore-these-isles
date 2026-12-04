@@ -1,4 +1,4 @@
-{"id": "mustardrake",
+{"id": "mustardrake", "finish": {"coat": "plant", "types": ["hearth", "brawn"], "mood": "fierce"},
  "palette": {"y": "#eab414", "y2": "#b8820c", "belly": "#f8e08a", "red": "#c83a1c", "flame": "#f47a1c", "glow": "#ffd84a", "horn": "#5a3a14", "ink": "#2a1206", "eye": "#fff0b0", "seed": "#7a4a18"},
  "layers": [
   {"shape": "line", "points": [[66, 80], [86, 76], [92, 58], [84, 50]], "width": 10, "colour": "y", "pattern": "stripes", "pcolour": "y2", "period": 6, "pangle": 30},

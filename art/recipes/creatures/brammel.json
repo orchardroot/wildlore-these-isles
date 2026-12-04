@@ -1,4 +1,4 @@
-{"id": "brammel",
+{"id": "brammel", "finish": {"coat": "plant", "types": ["hedgerow", "spirit"], "mood": "gentle"},
  "palette": {"cane": "#5e2a44", "cane2": "#8a4660", "berry": "#2a1048", "berry2": "#5a2a8c", "thorn": "#e6d8b0", "leaf": "#4c8a34", "gap": "#12081c"},
  "layers": [
   {"shape": "line", "points": [[28, 90], [10, 62], [14, 34], [34, 14]], "width": 5, "colour": "cane", "mirror": true},

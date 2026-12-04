@@ -1,4 +1,4 @@
-{"id": "pollanet",
+{"id": "pollanet", "finish": {"coat": "scale", "types": ["brook"], "mood": "bold"},
  "palette": {"back": "#5a86a8", "back2": "#46688a", "belly": "#f4f6f8", "silver": "#cfdae4", "fin": "#7eaed0", "water": "#6cb0d8", "water2": "#a6d6ee", "foam": "#eaf6fa", "blush": "#f4a0a0", "ink": "#1e2a3a", "gold": "#e8d070"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [80, 10], "colour": "water", "rim": false},

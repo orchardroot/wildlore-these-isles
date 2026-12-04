@@ -1,4 +1,4 @@
-{"id": "pipkin",
+{"id": "pipkin", "finish": {"coat": "feather", "types": ["kin", "gale"], "mood": "gentle"},
  "palette": {"down": "#a68c6a", "down2": "#7c6448", "belly": "#efdcb8", "breast": "#f4b878", "beak": "#f6c04a", "mouth": "#d6483a", "leg": "#e49a6a"},
  "layers": [
   {"shape": "line", "points": [[40, 80], [38, 90]], "width": 2, "colour": "leg", "shade": false, "mirror": true},

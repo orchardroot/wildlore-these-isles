@@ -1,4 +1,4 @@
-{"id": "rooklet",
+{"id": "rooklet", "finish": {"coat": "feather", "types": ["kin", "night"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [40, 92], "size": [12, 5], "colour": "#1a1820", "mirror": true, "rim": false},
   {"shape": "ellipse", "at": [48, 66], "size": [50, 44], "colour": "#2c283a"},

@@ -1,4 +1,4 @@
-{"id": "cutlet",
+{"id": "cutlet", "finish": {"coat": "metal", "types": ["iron", "hearth"], "mood": "gentle"},
  "palette": {"s": "#aab4c2", "s2": "#6e7888", "s3": "#dce4ee", "ember": "#ff8a28", "ember2": "#ffd04a", "ink": "#16181e", "coal": "#4a4048", "pink": "#f0a090", "hot": "#fff2b0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [64, 10], "colour": "coal"},

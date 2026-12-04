@@ -1,5 +1,5 @@
 {
- "id": "bathrock",
+ "id": "bathrock", "finish": {"coat": "stone", "types": ["stone", "tide"], "mood": "bold"},
  "palette": {
   "g": "#a8a094",
   "g2": "#c8c0b2",

@@ -1,4 +1,4 @@
-{"id": "rockape",
+{"id": "rockape", "finish": {"coat": "fur", "types": ["urban", "brawn"], "mood": "bold"},
  "palette": {"fur": "#8d5733", "fur2": "#a87147", "belly": "#ccab7d", "face": "#d7a68f", "dark": "#3d2316", "ink": "#1d1009", "hand": "#bc8767", "wall": "#aca28c"},
  "layers": [
   {"shape": "ellipse", "at": [48, 42.6], "size": [48, 38], "colour": "#b58558", "rim": true, "pattern": "speckle", "pcolour": "#82603f", "density": 8},

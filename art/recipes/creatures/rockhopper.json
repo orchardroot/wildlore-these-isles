@@ -1,5 +1,5 @@
 {
- "id": "rockhopper",
+ "id": "rockhopper", "finish": {"coat": "feather", "types": ["frost", "brawn"], "mood": "fierce"},
  "palette": {
   "black": "#2c3040",
   "black2": "#464c62",

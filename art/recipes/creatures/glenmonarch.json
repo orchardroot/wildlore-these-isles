@@ -1,4 +1,4 @@
-{"id": "glenmonarch",
+{"id": "glenmonarch", "finish": {"coat": "fur", "types": ["kin", "brawn"], "mood": "fierce"},
  "layers": [
   {"shape": "ellipse", "at": [48, 42.6], "size": [48, 38], "colour": "#7a4a2a", "rim": true, "pattern": "speckle", "pcolour": "#472b18", "density": 8},
   {"shape": "line", "points": [[39.5, 21.9], [31.0, 11.3], [22.6, 5.0], [12.0, 2]], "width": 3.71, "colour": "#bb995d", "mirror": true, "rim": false},

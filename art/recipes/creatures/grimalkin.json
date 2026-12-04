@@ -1,4 +1,4 @@
-{"id": "grimalkin",
+{"id": "grimalkin", "finish": {"coat": "fur", "types": ["night", "fae"], "mood": "sly"},
  "palette": {"blk": "#2a2938", "blk2": "#1b1a26", "pink": "#c98494", "inner": "#6c4658", "eye": "#a8f060", "ink": "#10101a", "wh": "#ece8f6", "soot": "#46445e", "mote": "#c8b4f4", "mist": "#8f7cc8"},
  "layers": [
   {"shape": "line", "points": [[60, 88], [84, 90], [92, 72], [82, 52], [86, 38]], "width": 7, "colour": "blk", "pattern": "stripes", "pcolour": "blk2", "period": 6, "pangle": 30},

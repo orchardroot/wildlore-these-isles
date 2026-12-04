@@ -1,5 +1,5 @@
 {
- "id": "tesserite",
+ "id": "tesserite", "finish": {"coat": "stone", "types": ["stone", "fae"], "mood": "bold"},
  "palette": {
   "base": "#d6c6a4",
   "base2": "#bfae8a",

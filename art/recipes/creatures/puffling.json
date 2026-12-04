@@ -1,4 +1,4 @@
-{"id": "puffling",
+{"id": "puffling", "finish": {"coat": "feather", "types": ["tide", "gale"], "mood": "gentle"},
  "palette": {"black": "#26263a", "black2": "#3e3e56", "white": "#f6f4f0", "grey": "#c4c8d2", "bill": "#f08a30", "bill2": "#f2c040", "blue": "#7ea4c4", "foot": "#f27a28", "eye": "#14101a", "blush": "#f2a8a0"},
  "layers": [
   {"shape": "ellipse", "at": [37, 91], "size": [17, 7], "colour": "foot", "mirror": true, "rim": false},

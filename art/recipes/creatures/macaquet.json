@@ -1,5 +1,5 @@
 {
- "id": "macaquet",
+ "id": "macaquet", "finish": {"coat": "fur", "types": ["urban", "spirit"], "mood": "gentle"},
  "palette": {
   "fur": "#9a6a42",
   "fur2": "#b58558",

@@ -1,4 +1,4 @@
-{"id": "chronophage",
+{"id": "chronophage", "finish": {"coat": "metal", "types": ["iron", "spirit"], "mood": "bold"},
  "palette": {"gold": "#d6a22a", "gold2": "#9a6a16", "shine": "#f8e080", "blue": "#48b8f0", "blue2": "#1c4e9a", "disc": "#c89428", "ink": "#24140a", "eye": "#fff4d0", "red": "#d8402a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 82], "size": [92, 26], "colour": "disc", "pattern": "stripes", "pcolour": "gold2", "period": 5, "pangle": 0},

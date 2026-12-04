@@ -1,4 +1,4 @@
-{"id": "choughtain",
+{"id": "choughtain", "finish": {"coat": "feather", "types": ["gale", "spirit"], "mood": "bold"},
  "palette": {"black": "#191927", "black2": "#31314b", "sheen": "#3e5085", "bill": "#e31f0d", "bill2": "#a31002", "leg": "#e31f0d", "rock": "#85858b", "rock2": "#575761", "moss": "#5f8b2c", "eye": "#0f0c15", "wind": "#d3e3ef"},
  "layers": [
   {"shape": "line", "points": [[2.6, 24.9], [17.8, 22.7]], "width": 1.08, "colour": "wind", "shade": false},

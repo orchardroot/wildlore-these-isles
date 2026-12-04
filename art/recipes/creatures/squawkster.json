@@ -1,4 +1,4 @@
-{"id": "squawkster",
+{"id": "squawkster", "finish": {"coat": "feather", "types": ["gale", "urban"], "mood": "sly"},
  "palette": {"g": "#44b82c", "g2": "#2a8a24", "g3": "#7ada48", "beak": "#e8302a", "beak2": "#a01c1c", "ink": "#1a1a14", "ring": "#e8508a", "ring2": "#2a2a30", "blue": "#58a8d8", "twig": "#8a6a3c", "pink": "#f0a0a0", "yellow": "#f0e060"},
  "layers": [
   {"shape": "poly", "points": [[40, 70], [56, 70], [64, 98], [48, 92], [32, 98]], "colour": "g2", "back_only": true},

@@ -1,4 +1,4 @@
-{"id": "dishwight",
+{"id": "dishwight", "finish": {"coat": "wood", "types": ["spirit", "hearth"], "mood": "gentle"},
  "palette": {"wood": "#7ab4bc", "wood2": "#4e8892", "back": "#3a6a74", "plate": "#f6f2e6", "blue": "#2c58a8", "dark": "#1a1218", "gold": "#e8c858", "cup": "#f0d26a"},
  "layers": [
   {"shape": "rect", "at": [30, 90], "size": [8, 12], "colour": "wood2", "mirror": true},

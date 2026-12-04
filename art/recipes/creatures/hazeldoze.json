@@ -1,4 +1,4 @@
-{"id": "hazeldoze",
+{"id": "hazeldoze", "finish": {"coat": "fur", "types": ["hedgerow", "kin"], "mood": "sleepy"},
  "layers": [
   {"shape": "ellipse", "at": [76, 52], "size": [20, 50], "colour": "#d8943c", "angle": 18},
   {"shape": "ellipse", "at": [80, 30], "size": [12, 16], "colour": "#f0c070", "angle": 18},

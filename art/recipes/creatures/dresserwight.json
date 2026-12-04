@@ -1,4 +1,4 @@
-{"id": "dresserwight",
+{"id": "dresserwight", "finish": {"coat": "wood", "types": ["spirit", "hearth"], "mood": "bold"},
  "palette": {"wood": "#34507a", "wood2": "#22385a", "back": "#a8b8d8", "plate": "#f6f2e6", "blue": "#2c58a8", "dark": "#120e18", "gold": "#e8c858", "cup": "#f0d26a", "arm": "#88a070", "arm2": "#a8bc8a"},
  "layers": [
   {"shape": "line", "points": [[22, 74], [8, 64], [2, 46]], "width": 6, "colour": "arm"},

@@ -1,4 +1,4 @@
-{"id": "finnmacool",
+{"id": "finnmacool", "finish": {"coat": "skin", "types": ["brawn", "stone"], "mood": "fierce"},
  "palette": {"skin": "#eeb894", "skin2": "#c88e6c", "hair": "#d8b45a", "hair2": "#9a7a3a", "cloak": "#2e5a74", "cloak2": "#1e3e54", "fur": "#e8dcc0", "stone": "#7a7c86", "stone2": "#555862", "blush": "#e4807a", "ink": "#2a1a18", "gold": "#f0c850", "belt": "#6a4428", "tunic": "#a8873c", "teeth": "#fbf6ea", "wave": "#4f8fb4"},
  "layers": [
   {"shape": "rect", "at": [20, 86.0], "size": [14, 12], "colour": "stone2"},

@@ -1,4 +1,4 @@
-{"id": "graftling",
+{"id": "graftling", "finish": {"coat": "fur", "types": ["urban", "hedgerow"], "mood": "gentle"},
  "palette": {"gold": "#f0b428", "gold2": "#c8861c", "black": "#2a2226", "wing": "#d8ecf4", "wing2": "#a8c8dc", "cap": "#7a6a58", "cap2": "#5a4c40", "ink": "#1a1418", "eye": "#2a2226", "blush": "#e88a6a"},
  "anim": "shift",
  "bob": 2,

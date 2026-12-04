@@ -1,4 +1,4 @@
-{"id": "squibbet",
+{"id": "squibbet", "finish": {"coat": "shell", "types": ["bog"], "mood": "gentle"},
  "palette": {"shell": "#2e5a48", "shell2": "#1c3a30", "sheen": "#7ac8a0", "belly": "#c8a048", "leg": "#1a2420", "ink": "#101410", "spray": "#f4e468", "spray2": "#d8c040", "log": "#7a5a3a", "log2": "#5a4028", "moss": "#6a9a48"},
  "layers": [
   {"shape": "rect", "at": [48, 88], "size": [86, 12], "round": 4, "colour": "log", "pattern": "stripes", "pcolour": "log2", "period": 5, "pangle": 0},

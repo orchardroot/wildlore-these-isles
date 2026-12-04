@@ -1,5 +1,5 @@
 {
- "id": "conchling",
+ "id": "conchling", "finish": {"coat": "shell", "types": ["tide", "stone"], "mood": "gentle"},
  "palette": {
   "sh": "#f0b4a0",
   "sh2": "#fbd8c8",

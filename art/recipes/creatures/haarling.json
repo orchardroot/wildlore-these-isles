@@ -1,4 +1,4 @@
-{"id": "haarling",
+{"id": "haarling", "finish": {"coat": "ghost", "types": ["frost", "tide"], "mood": "gentle"},
  "palette": {"c": "#e4eaf0", "c2": "#c0ccd8", "c3": "#9aaabc", "w": "#f8fbfd", "ice": "#b8e0f8", "blush": "#f4b8c4", "ink": "#2a3448", "drop": "#a8d4f0"},
  "layers": [
   {"shape": "ellipse", "at": [30, 90], "size": [26, 7], "colour": "c3", "rim": false, "shade": false},

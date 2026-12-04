@@ -1,4 +1,4 @@
-{"id": "kingwalker",
+{"id": "kingwalker", "finish": {"coat": "feather", "types": ["frost", "tide"], "mood": "bold"},
  "palette": {"slate": "#4a566a", "slate2": "#6b7a92", "black": "#232430", "white": "#f4f2ee", "grey": "#c9ccd6", "gold": "#f2a428", "gold2": "#f8d05a", "bill": "#2a2a34", "billo": "#f08a30", "foot": "#2a2630", "eye": "#14101a"},
  "layers": [
   {"shape": "ellipse", "at": [36, 91], "size": [18, 7], "colour": "foot", "mirror": true, "rim": false},

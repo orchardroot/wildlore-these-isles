@@ -1,4 +1,4 @@
-{"id": "tubemole",
+{"id": "tubemole", "finish": {"coat": "stone", "types": ["urban", "stone"], "mood": "bold"},
  "palette": {"v": "#3e384e", "v2": "#262232", "v3": "#5e5872", "pink": "#f4a0ae", "pink2": "#d0707e", "claw": "#fff0dc", "cap": "#1c2a5c", "cap2": "#101a40", "band": "#e8e4d8", "red": "#e2202c", "blue": "#1c3a9a", "plat": "#6a6a72", "plat2": "#4a4a52", "yellow": "#f0d020", "ink": "#0c0a12", "gold": "#f4d048"},
  "layers": [
   {"shape": "rect", "at": [48, 92], "size": [96, 10], "colour": "plat", "round": 1},

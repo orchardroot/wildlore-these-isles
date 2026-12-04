@@ -1,4 +1,4 @@
-{"id": "pooka",
+{"id": "pooka", "finish": {"coat": "fur", "types": ["night", "fae"], "mood": "sly"},
  "layers": [
   {"shape": "rect", "at": [34, 82], "size": [12, 24], "colour": "#1e1620", "mirror": true},
   {"shape": "ellipse", "at": [34, 94], "size": [14, 7], "colour": "#c8b898", "mirror": true, "rim": false},

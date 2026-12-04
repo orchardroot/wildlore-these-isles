@@ -1,4 +1,4 @@
-{"id": "gwyllgi",
+{"id": "gwyllgi", "finish": {"coat": "fur", "types": ["night", "spirit"], "mood": "gentle"},
  "palette": {"fur": "#201a2c", "fur2": "#120e1c", "hi": "#40386a", "mist": "#4a3e6a", "mist2": "#7a68a8", "glow": "#ff5030", "glow2": "#ffb060", "fang": "#f4eef4", "nose": "#08060c", "chain": "#6a6478"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [92, 10], "colour": "mist", "rim": false, "shade": false},

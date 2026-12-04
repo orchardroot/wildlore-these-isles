@@ -1,4 +1,4 @@
-{"id": "dolphlet",
+{"id": "dolphlet", "finish": {"coat": "skin", "types": ["tide"], "mood": "gentle"},
  "anim": "shift", "bob": 2,
  "palette": {"back": "#6a8cb0", "back2": "#4e6e96", "belly": "#d8e6f2", "fin": "#4a6a90", "wave": "#4aa0d0", "wave2": "#9cdcf0", "foam": "#f4fcff", "ink": "#16202c", "blush": "#f4a8b0"},
  "layers": [

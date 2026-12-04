@@ -1,4 +1,4 @@
-{"id": "volet",
+{"id": "volet", "finish": {"coat": "fur", "types": ["brook", "kin"], "mood": "gentle"},
  "palette": {"f": "#9a6a3c", "f2": "#6e4a28", "f3": "#c08c58", "cream": "#e8d8b4", "pink": "#e8a0a0", "nose": "#2a1a18", "wave": "#3a8aa0", "wave2": "#6ab8c4", "foam": "#e8f6f2", "reed": "#7a9a4a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [84, 12], "colour": "wave", "rim": false},

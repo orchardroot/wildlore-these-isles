@@ -1,4 +1,4 @@
-{"id": "dipling",
+{"id": "dipling", "finish": {"coat": "feather", "types": ["brook", "gale"], "mood": "gentle"},
  "palette": {"body": "#54403a", "body2": "#3e2e2c", "belly": "#7a4a2e", "bib": "#f8f4ec", "stone": "#9c9ea4", "stone2": "#7a7c86", "moss": "#6c9a4a", "water": "#7ec6e6", "water2": "#cdeefa", "beak": "#2c2420", "leg": "#b89c8c"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [90, 10], "colour": "water2", "rim": false, "shade": false},

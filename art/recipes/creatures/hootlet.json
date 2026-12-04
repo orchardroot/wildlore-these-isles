@@ -1,4 +1,4 @@
-{"id": "hootlet",
+{"id": "hootlet", "finish": {"coat": "feather", "types": ["night", "gale"], "mood": "gentle"},
  "palette": {"tawny": "#a8764a", "streak": "#74482a", "pale": "#ead4aa", "disc": "#8b5c3a", "beak": "#e9c250", "talon": "#d8b86a", "wing": "#8f5f3a", "spot": "#f4ead0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 86], "size": [40, 12], "colour": "streak", "back_only": true},

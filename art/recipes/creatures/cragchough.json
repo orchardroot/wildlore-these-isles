@@ -1,4 +1,4 @@
-{"id": "cragchough",
+{"id": "cragchough", "finish": {"coat": "feather", "types": ["gale", "stone"], "mood": "gentle"},
  "palette": {"black": "#1e1e2c", "black2": "#383850", "sheen": "#4a5a8a", "bill": "#e83a2a", "bill2": "#a82418", "leg": "#e83a2a", "rock": "#8a8a90", "rock2": "#5c5c66", "moss": "#68903a", "eye": "#14101a", "wind": "#d8e8f4"},
  "layers": [
   {"shape": "line", "points": [[6, 30], [20, 28]], "width": 1, "colour": "wind", "shade": false},

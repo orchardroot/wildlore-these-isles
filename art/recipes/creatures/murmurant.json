@@ -1,4 +1,4 @@
-{"id": "murmurant",
+{"id": "murmurant", "finish": {"coat": "feather", "types": ["gale", "kin"], "mood": "bold"},
  "palette": {"dark": "#2e3252", "sheen": "#48b8a0", "sheen2": "#b060d8", "spot": "#f2eedc", "bill": "#f2c830", "foot": "#d86a50", "belly": "#6a6aa8", "flock": "#3a3a52"},
  "layers": [
   {"shape": "poly", "points": [[8, 18], [13, 14], [18, 18], [13, 16]], "colour": "flock", "shade": false, "rim": false},

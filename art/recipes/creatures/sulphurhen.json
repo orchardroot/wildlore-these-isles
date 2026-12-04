@@ -1,4 +1,4 @@
-{"id": "sulphurhen",
+{"id": "sulphurhen", "finish": {"coat": "plant", "types": ["hedgerow", "kin"], "mood": "bold"},
  "palette": {"orange": "#ee8a24", "orange2": "#d26c1a", "yellow": "#f6cc3a", "lemon": "#fce678", "bark": "#6e5638", "bark2": "#4e3a26", "wood": "#c8aa78", "comb": "#d8342c", "ink": "#2a1608", "blush": "#f4a070", "beak": "#fce070", "moss": "#5a8a34", "moss2": "#86b050"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [76, 9], "colour": "moss", "rim": false, "pattern": "speckle", "pcolour": "moss2", "density": 40},

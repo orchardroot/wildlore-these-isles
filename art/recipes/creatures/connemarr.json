@@ -1,4 +1,4 @@
-{"id": "connemarr",
+{"id": "connemarr", "finish": {"coat": "fur", "types": ["kin", "tide"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[40, 74], [34, 96], [48, 90], [60, 96], [56, 74]], "colour": "#e4eef6", "back_only": true},
   {"shape": "rect", "at": [35, 82], "size": [11, 26], "colour": "#a4a8b2", "mirror": true},

@@ -1,4 +1,4 @@
-{"id": "abyssjaw",
+{"id": "abyssjaw", "finish": {"coat": "skin", "types": ["tide", "spirit"], "mood": "fierce"},
  "palette": {"b": "#202040", "b2": "#101024", "b3": "#383860", "belly": "#4f3f60", "fin": "#2f2f58", "tooth": "#e4e6dc", "gum": "#500d25", "lure": "#85e4f5", "lure2": "#e1f5f5", "stalk": "#3e3e68", "ink": "#020204", "eye": "#eae58d", "dot": "#62caf5", "sea": "#0c2640"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 89.7], "size": [79.9, 9.7], "colour": "sea", "rim": false, "shade": false},

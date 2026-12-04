@@ -1,5 +1,5 @@
 {
- "id": "swelkie",
+ "id": "swelkie", "finish": {"coat": "water", "types": ["tide", "storm"], "mood": "bold"},
  "palette": {
   "sea": "#2c5a70",
   "sea2": "#4a8aa0",

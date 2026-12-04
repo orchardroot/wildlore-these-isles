@@ -1,4 +1,4 @@
-{"id": "swiftlet",
+{"id": "swiftlet", "finish": {"coat": "feather", "types": ["storm", "gale"], "mood": "gentle"},
  "palette": {"dark": "#3a3a4e", "dark2": "#262636", "pale": "#d8d4de", "hi": "#5a5a78", "beak": "#2a2630", "bolt": "#f4d83a", "wind": "#d0e0f4", "blush": "#f0a8b0"},
  "layers": [
   {"shape": "line", "points": [[2, 28], [18, 26]], "width": 1, "colour": "wind", "shade": false},

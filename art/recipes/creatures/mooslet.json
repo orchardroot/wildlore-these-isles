@@ -1,5 +1,5 @@
 {
- "id": "mooslet",
+ "id": "mooslet", "finish": {"coat": "fur", "types": ["kin", "frost"], "mood": "gentle"},
  "palette": {
   "br": "#5a4030",
   "br2": "#3e2c20",

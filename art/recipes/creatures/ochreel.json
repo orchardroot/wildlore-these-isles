@@ -1,4 +1,4 @@
-{"id": "ochreel",
+{"id": "ochreel", "finish": {"coat": "stone", "types": ["iron", "bog"], "mood": "bold"},
  "anim": "shift", "bob": 2,
  "palette": {"rust": "#b85a26", "rust2": "#8a3e18", "belly": "#e8b478", "plate": "#4c525c", "plate2": "#6e7682", "fin": "#d07a3a", "ink": "#1e0e06", "water": "#9a5426", "water2": "#c88446", "foam": "#e8c890", "eye": "#ffd24a", "weed": "#6a7a34"},
  "layers": [

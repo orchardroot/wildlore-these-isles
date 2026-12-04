@@ -1,4 +1,4 @@
-{"id": "natterjack",
+{"id": "natterjack", "finish": {"coat": "skin", "types": ["bog", "storm"], "mood": "gentle"},
  "palette": {"skin": "#8c7c4a", "skin2": "#5e4e2c", "wart": "#b0623c", "belly": "#e0d4a4", "gold": "#e8d230", "stripe": "#f4e040", "mouth": "#3a2a20", "foot": "#9a8650", "bolt": "#ffe84a", "bolt2": "#fff8b0", "sand": "#d8c890"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [80, 8], "colour": "sand", "rim": false, "shade": false},

@@ -1,4 +1,4 @@
-{"id": "heilan",
+{"id": "heilan", "finish": {"coat": "fur", "types": ["kin", "frost"], "mood": "bold"},
  "palette": {"o": "#cc7a30", "o2": "#9a4e1c", "o3": "#e8a050", "horn": "#f4ecd0", "horn2": "#c8b888", "nose": "#4a3028", "ink": "#1c1210", "ice": "#d4ecfa", "eye": "#2a1810", "hoof": "#3a2a24"},
  "layers": [
   {"shape": "line", "points": [[72, 80], [86, 88], [90, 68]], "width": 6, "colour": "o2"},

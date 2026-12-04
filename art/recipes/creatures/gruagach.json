@@ -1,4 +1,4 @@
-{"id": "gruagach",
+{"id": "gruagach", "finish": {"coat": "fur", "types": ["fae", "kin"], "mood": "bold"},
  "palette": {"sk": "#d3af67", "sk2": "#a38041", "br": "#755626", "br2": "#533b14", "hair": "#65481a", "hair2": "#45300f", "straw": "#e3d84a", "straw2": "#b3a81b", "rope": "#a38741", "blush": "#e39279", "ink": "#25170b", "patch": "#b39238"},
  "layers": [
   {"shape": "ellipse", "at": [48, 50.2], "size": [48, 38], "colour": "#d8b060", "rim": true, "pattern": "speckle", "pcolour": "#a58649", "density": 8},

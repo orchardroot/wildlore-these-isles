@@ -1,4 +1,4 @@
-{"id": "brewlet",
+{"id": "brewlet", "finish": {"coat": "ceramic", "types": ["hearth", "stone"], "mood": "gentle"},
  "palette": {"china": "#f2f0e6", "blue": "#3a64b4", "blue2": "#8aa8dc", "steam": "#e8f0f4"},
  "layers": [
   {"shape": "ellipse", "at": [32, 90], "size": [16, 8], "colour": "china", "mirror": true, "rim": false},

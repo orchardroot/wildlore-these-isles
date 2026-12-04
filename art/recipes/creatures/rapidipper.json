@@ -1,4 +1,4 @@
-{"id": "rapidipper",
+{"id": "rapidipper", "finish": {"coat": "feather", "types": ["brook", "gale"], "mood": "bold"},
  "palette": {"body": "#4c3a2f", "body2": "#362823", "belly": "#72461a", "bib": "#f0eee5", "stone": "#95969c", "stone2": "#73737e", "moss": "#509234", "water": "#62a7de", "water2": "#bcddf2", "beak": "#241e18", "leg": "#b0967c"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 89.7], "size": [97.2, 10.8], "colour": "water2", "rim": false, "shade": false},

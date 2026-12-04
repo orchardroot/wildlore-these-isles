@@ -1,4 +1,4 @@
-{"id": "starlet",
+{"id": "starlet", "finish": {"coat": "feather", "types": ["gale", "kin"], "mood": "gentle"},
  "palette": {"dark": "#2c2c40", "sheen": "#3e8a8a", "sheen2": "#8a5ab0", "spot": "#f2eedc", "bill": "#f0c030", "foot": "#d86a50", "belly": "#454460"},
  "layers": [
   {"shape": "ellipse", "at": [39, 91], "size": [13, 6], "colour": "foot", "mirror": true, "rim": false},

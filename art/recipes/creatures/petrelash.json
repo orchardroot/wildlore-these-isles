@@ -1,4 +1,4 @@
-{"id": "petrelash",
+{"id": "petrelash", "finish": {"coat": "feather", "types": ["storm", "tide"], "mood": "gentle"},
  "anim": "shift", "bob": 2,
  "palette": {"sooty": "#3a4668", "sooty2": "#222c48", "hi": "#7890c0", "white": "#f6f6f8", "beak": "#1c1820", "leg": "#2a2630", "bolt": "#ffe040", "wave": "#3a78b0", "wave2": "#a0d0e8", "foam": "#f4fcff", "cloud": "#6a6a82", "blush": "#f0a8b0"},
  "layers": [

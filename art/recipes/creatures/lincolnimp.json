@@ -1,4 +1,4 @@
-{"id": "lincolnimp",
+{"id": "lincolnimp", "finish": {"coat": "fur", "types": ["fae", "night"], "mood": "sly"},
  "palette": {"st": "#b8a47e", "st2": "#8e7a58", "st3": "#d8c8a0", "st4": "#6a5a40", "moss": "#7a8a4a", "cap": "#a8987a", "cap2": "#857558", "eye": "#ffb43c", "ink": "#241a10", "tooth": "#f0e8d0", "gum": "#7a3a2a", "glint": "#fff2c0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [70, 8], "colour": "cap2", "rim": false, "shade": false},

@@ -1,4 +1,4 @@
-{"id": "connie",
+{"id": "connie", "finish": {"coat": "fur", "types": ["kin", "tide"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [37, 86], "size": [12, 18], "colour": "#aab0bc", "mirror": true},
   {"shape": "ellipse", "at": [37, 91], "size": [13, 8], "colour": "#f6f2ea", "mirror": true, "rim": false},

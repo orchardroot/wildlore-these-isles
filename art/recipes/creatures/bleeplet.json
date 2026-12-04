@@ -1,4 +1,4 @@
-{"id": "bleeplet",
+{"id": "bleeplet", "finish": {"coat": "metal", "types": ["storm", "iron"], "mood": "gentle"},
  "palette": {"dish": "#eef0f2", "dish2": "#b8c0cc", "steel": "#6a7484", "steel2": "#4a5262", "feed": "#3a3e4a", "bolt": "#ffe040", "sky": "#9ac8f0", "ink": "#1a1c24", "eye": "#3a6ad0"},
  "layers": [
   {"shape": "line", "points": [[34, 76], [28, 90]], "width": 3, "colour": "steel2", "shade": false, "mirror": true},

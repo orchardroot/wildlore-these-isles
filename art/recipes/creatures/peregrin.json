@@ -1,4 +1,4 @@
-{"id": "peregrin",
+{"id": "peregrin", "finish": {"coat": "feather", "types": ["gale", "urban"], "mood": "gentle"},
  "palette": {"f": "#9aa4b0", "f2": "#6a7684", "f3": "#d8dce2", "hood": "#3a4252", "cream": "#f2ecdc", "beak": "#f0c850", "beak2": "#a07818", "ink": "#16161c", "stone": "#a8a29a", "stone2": "#7a766e", "bar": "#5a6676"},
  "layers": [
   {"shape": "rect", "at": [48, 90], "size": [64, 12], "colour": "stone", "round": 2},

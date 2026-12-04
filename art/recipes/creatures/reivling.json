@@ -1,4 +1,4 @@
-{"id": "reivling",
+{"id": "reivling", "finish": {"coat": "metal", "types": ["night", "brawn"], "mood": "gentle"},
  "palette": {"fur": "#5d5a63", "fur2": "#454350", "belly": "#8d8780", "steel": "#8f98a6", "steel2": "#5d6572", "rust": "#a9613a", "scarf": "#b8352c", "ink": "#1d1822", "eye": "#f2c838", "tooth": "#f6efdc"},
  "layers": [
   {"shape": "ellipse", "at": [36, 89], "size": [16, 9], "colour": "fur2", "mirror": true},

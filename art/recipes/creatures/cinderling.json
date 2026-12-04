@@ -1,5 +1,5 @@
 {
- "id": "cinderling",
+ "id": "cinderling", "finish": {"coat": "stone", "types": ["hearth", "stone"], "mood": "gentle"},
  "palette": {
   "a": "#5a504c",
   "a2": "#7a6c64",

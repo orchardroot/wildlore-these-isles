@@ -1,4 +1,4 @@
-{"id": "churrjar",
+{"id": "churrjar", "finish": {"coat": "feather", "types": ["night", "gale"], "mood": "gentle"},
  "palette": {"f": "#8a7a64", "f2": "#4e4234", "f3": "#b8a88a", "buff": "#d8c49a", "wing": "#6a5c48", "gape": "#e86a6a", "gape2": "#a83a4a", "bristle": "#2a221a", "ink": "#100c08", "eye": "#f0e0a0", "bark": "#6a4a30", "bark2": "#4a3220", "moss": "#7a8a4a", "white": "#f4f0e4"},
  "layers": [
   {"shape": "rect", "at": [48, 88], "size": [92, 10], "colour": "bark", "round": 4, "pattern": "stripes", "pcolour": "bark2", "period": 5, "pangle": 90},

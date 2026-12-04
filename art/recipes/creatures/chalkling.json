@@ -1,4 +1,4 @@
-{"id": "chalkling",
+{"id": "chalkling", "finish": {"coat": "stone", "types": ["spirit", "hedgerow"], "mood": "gentle"},
  "palette": {"turf": "#6a9a40", "turf2": "#4a7a2c", "turf3": "#8cbc58", "c": "#f4f2ea", "c2": "#d4d0c2", "c3": "#ffffff", "flint": "#3a3c44", "ink": "#2a2e38", "blush": "#e8b8b0", "blue": "#7a9ad8", "blue2": "#a8c0f0", "staff": "#e6e2d4"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [84, 16], "colour": "turf", "pattern": "speckle", "pcolour": "turf2", "density": 20},

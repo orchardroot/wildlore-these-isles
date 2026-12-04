@@ -1,4 +1,4 @@
-{"id": "nessie",
+{"id": "nessie", "finish": {"coat": "skin", "types": ["brook", "spirit"], "mood": "fierce"},
  "palette": {"g": "#4a6a48", "g2": "#344e36", "g3": "#6a8a5a", "br": "#7a6a48", "belly": "#c8c096", "wave": "#2a6a7c", "wave2": "#4a9aa4", "wave3": "#1c4a62", "foam": "#e0f2ee", "eye": "#fff6c8", "ink": "#14201a", "blush": "#e8a890", "horn": "#d8c898"},
  "layers": [
   {"shape": "ellipse", "at": [48, 86], "size": [96, 20], "colour": "wave3", "rim": false},

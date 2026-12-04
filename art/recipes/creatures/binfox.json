@@ -1,4 +1,4 @@
-{"id": "binfox",
+{"id": "binfox", "finish": {"coat": "fur", "types": ["urban"], "mood": "sly"},
  "palette": {"fur": "#d0682c", "fur2": "#a14a1e", "cream": "#f5ecdc", "sock": "#2c2226", "nose": "#1c1418", "amber": "#e6b030", "foil": "#e8c030", "foil2": "#d03a2a", "silver": "#cfd6de", "grub": "#b8b0a0"},
  "layers": [
   {"shape": "ellipse", "at": [76, 68], "size": [28, 46], "colour": "fur", "angle": 18, "front_only": true, "pattern": "speckle", "pcolour": "fur2", "density": 14},

@@ -1,4 +1,4 @@
-{"id": "bulbkin",
+{"id": "bulbkin", "finish": {"coat": "metal", "types": ["storm", "urban"], "mood": "gentle"},
  "palette": {"glass": "#ffd448", "glass2": "#ffb030", "shine": "#fffbe0", "brass": "#bf9a40", "brass2": "#8a6a24", "fil": "#ff7a1a", "wire": "#33343c", "ink": "#3a2410", "blush": "#ff9a70", "sp": "#fff2a0", "pink": "#ff7ad8", "blue": "#7ad0ff"},
  "layers": [
   {"shape": "line", "points": [[48, 16], [42, 9], [30, 6], [14, 10]], "width": 1.8, "colour": "wire", "shade": false},

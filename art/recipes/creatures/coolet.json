@@ -1,4 +1,4 @@
-{"id": "coolet",
+{"id": "coolet", "finish": {"coat": "fur", "types": ["kin", "frost"], "mood": "gentle"},
  "palette": {"o": "#d8863a", "o2": "#a85a22", "cr": "#f0c888", "horn": "#f2e8cc", "nose": "#e8a0a0", "ink": "#2a1a14", "blush": "#f4a090", "ice": "#c8e4f6"},
  "layers": [
   {"shape": "line", "points": [[64, 84], [76, 88], [80, 76]], "width": 5, "colour": "o2"},

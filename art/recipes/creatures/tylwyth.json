@@ -1,4 +1,4 @@
-{"id": "tylwyth",
+{"id": "tylwyth", "finish": {"coat": "skin", "types": ["fae"], "mood": "bold"},
  "anim": "shift", "bob": 3,
  "palette": {"glow": "#fff0fa", "glow2": "#f8d8f4", "wing": "#bfeaf8", "wing2": "#e8c8f8", "dress": "#c8a0f0", "dress2": "#f4a8d8", "skin": "#fce0d0", "hair": "#f8a0d0", "hair2": "#ff78b8", "spark": "#fffbd0", "ink": "#3a2848", "blush": "#ff9ab8"},
  "layers": [

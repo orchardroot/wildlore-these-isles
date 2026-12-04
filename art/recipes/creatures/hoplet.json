@@ -1,4 +1,4 @@
-{"id": "hoplet",
+{"id": "hoplet", "finish": {"coat": "plant", "types": ["hedgerow", "hearth"], "mood": "gentle"},
  "palette": {"h": "#b8d468", "h2": "#8aae40", "h3": "#e0f0a0", "bine": "#5a7a2a", "leaf": "#4e8a30", "leaf2": "#6aa840", "ember": "#f08a3a", "glow": "#ffd070", "ink": "#22301a", "soil": "#7a5a3a", "soil2": "#5a4028", "blush": "#f0a070"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [70, 10], "colour": "soil", "rim": false, "pattern": "speckle", "pcolour": "soil2", "density": 20},

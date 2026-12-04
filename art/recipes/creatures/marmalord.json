@@ -1,4 +1,4 @@
-{"id": "marmalord",
+{"id": "marmalord", "finish": {"coat": "ceramic", "types": ["hearth", "urban"], "mood": "bold"},
  "palette": {"crock": "#f1ece0", "crock2": "#d8cfbc", "glaze": "#b9ad94", "ink": "#2a2420", "marm": "#e8761c", "marm2": "#b4500e", "peel": "#f7b04a", "gold": "#e8c040", "gold2": "#b8902a", "floor": "#9a7a56", "blush": "#f0a080"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [80, 9], "colour": "floor", "rim": false},

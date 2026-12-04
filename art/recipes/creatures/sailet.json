@@ -1,4 +1,4 @@
-{"id": "sailet",
+{"id": "sailet", "finish": {"coat": "wood", "types": ["gale", "iron"], "mood": "gentle"},
  "palette": {"wall": "#f4eee2", "tar": "#2e2822", "sail": "#e6d8b4", "sail2": "#a8946c", "roof": "#9a4a30", "brass": "#d8a838"},
  "layers": [
   {"shape": "poly", "points": [[52.2, 35.8], [77.7, 10.3], [84.1, 16.7], [58.6, 42.1]], "colour": "sail", "pattern": "stripes", "pcolour": "sail2", "period": 4, "pangle": 45},

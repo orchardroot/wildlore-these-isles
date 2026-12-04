@@ -1,5 +1,5 @@
 {
- "id": "cluricaun",
+ "id": "cluricaun", "finish": {"coat": "fur", "types": ["fae", "urban"], "mood": "sly"},
  "layers": [
   {
    "shape": "ellipse",

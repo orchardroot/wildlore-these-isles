@@ -1,4 +1,4 @@
-{"id": "jetling",
+{"id": "jetling", "finish": {"coat": "stone", "types": ["stone", "night"], "mood": "gentle"},
  "palette": {"j": "#1c1a24", "j2": "#0a0a10", "j3": "#3a3848", "shine": "#a8b0d0", "amber": "#f0a838", "ink": "#06060a", "sand": "#c8b48c", "sand2": "#a08c64", "pink": "#e0808c"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [88, 12], "colour": "sand"},

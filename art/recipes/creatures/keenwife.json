@@ -1,4 +1,4 @@
-{"id": "keenwife",
+{"id": "keenwife", "finish": {"coat": "ghost", "types": ["spirit", "gale"], "mood": "bold"},
  "layers": [
   {"shape": "ellipse", "at": [48, 43.7], "size": [48, 38], "colour": "#e8e8f4", "rim": true, "pattern": "speckle", "pcolour": "#b8b8c1", "density": 8},
   {"shape": "line", "points": [[15.6, 89.7], [2, 85.4]], "width": 2.16, "colour": "#eaefff", "shade": false, "rim": false},

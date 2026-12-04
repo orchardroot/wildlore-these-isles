@@ -1,4 +1,4 @@
-{"id": "reindeer",
+{"id": "reindeer", "finish": {"coat": "fur", "types": ["frost", "brawn"], "mood": "bold"},
  "palette": {"br": "#7a6450", "br2": "#524030", "w": "#f4f0ea", "w2": "#d0c8be", "vel": "#d0b894", "vel2": "#a89068", "nose": "#2e2420", "ink": "#1c1410", "ice": "#d4ecfa", "hoof": "#2e2420"},
  "layers": [
   {"shape": "ellipse", "at": [34, 92], "size": [18, 7], "colour": "hoof", "mirror": true},

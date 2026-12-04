@@ -1,4 +1,4 @@
-{"id": "pixiedell",
+{"id": "pixiedell", "finish": {"coat": "plant", "types": ["fae", "hedgerow"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[44, 52], [10, 12], [4, 34], [40, 62]], "colour": "#d4f0e6", "mirror": true, "pattern": "stripes", "pcolour": "#b0e0d4", "period": 6, "pangle": 50},
   {"shape": "poly", "points": [[44, 62], [14, 64], [14, 82], [44, 72]], "colour": "#c8eadc", "mirror": true},

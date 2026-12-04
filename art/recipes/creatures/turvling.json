@@ -1,4 +1,4 @@
-{"id": "turvling",
+{"id": "turvling", "finish": {"coat": "plant", "types": ["bog"], "mood": "gentle"},
  "palette": {"b": "#7a5034", "b2": "#5a3822", "cream": "#d8b890", "peat": "#3e2a1c", "peat2": "#2a1c12", "spade": "#c8a46a", "spade2": "#8a6a3c", "nose": "#e89a90", "ink": "#1e120a", "reed": "#a89850", "water": "#5a8aa0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [80, 9], "colour": "water", "rim": false},

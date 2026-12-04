@@ -1,4 +1,4 @@
-{"id": "kerryspot",
+{"id": "kerryspot", "finish": {"coat": "skin", "types": ["bog", "brook"], "mood": "bold"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [80, 9], "colour": "#8cd4bc", "rim": false, "shade": false},
   {"shape": "ellipse", "at": [48, 90], "size": [60, 5], "colour": "#c4f0e0", "rim": false, "shade": false},

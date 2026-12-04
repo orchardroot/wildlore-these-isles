@@ -1,4 +1,4 @@
-{"id": "capercaillie",
+{"id": "capercaillie", "finish": {"coat": "feather", "types": ["hedgerow", "gale"], "mood": "bold"},
  "palette": {"d": "#4a4a52", "d2": "#2e2e36", "grn": "#2c8a6e", "grn2": "#4cc0a0", "red": "#e02a3c", "bill": "#f0e6cc", "ink": "#16161a", "fth": "#7a7a84", "wht": "#f6f2ea", "brn": "#6a4a38"},
  "layers": [
   {"shape": "poly", "points": [[43, 66], [-7.970759696916595, 60.255025164874944], [8.029240303083405, 60.255025164874944]], "colour": "d"},

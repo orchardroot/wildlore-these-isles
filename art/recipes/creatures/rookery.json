@@ -1,4 +1,4 @@
-{"id": "rookery",
+{"id": "rookery", "finish": {"coat": "feather", "types": ["kin", "night"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[42, 76], [34, 96], [48, 90], [62, 96], [54, 76]], "colour": "#26223a"},
   {"shape": "poly", "points": [[38, 50], [6, 22], [2, 44], [8, 62], [18, 58], [22, 76], [32, 68], [36, 80]], "colour": "#2e2a46", "mirror": true, "pattern": "stripes", "pcolour": "#3e3a5e", "period": 6, "pangle": 65},

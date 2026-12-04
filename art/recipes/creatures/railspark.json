@@ -1,4 +1,4 @@
-{"id": "railspark",
+{"id": "railspark", "finish": {"coat": "metal", "types": ["iron", "storm"], "mood": "bold"},
  "palette": {"r": "#c82a22", "r2": "#8a1814", "r3": "#e85a44", "st": "#7a7c86", "st2": "#52545e", "sp": "#fff2a0", "sp2": "#ffd23a", "ink": "#1c1214", "glow": "#ffe86a", "blue": "#8ad0ff"},
  "layers": [
   {"shape": "rect", "at": [48, 93], "size": [92, 5], "colour": "st2", "rim": false},

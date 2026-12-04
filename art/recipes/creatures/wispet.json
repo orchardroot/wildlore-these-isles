@@ -1,4 +1,4 @@
-{"id": "wispet", "anim": "shift", "bob": 3,
+{"id": "wispet", "finish": {"coat": "ghost", "types": ["fae", "spirit"], "mood": "gentle"}, "anim": "shift", "bob": 3,
  "palette": {"halo2": "#d8fff0", "halo": "#b4f6dc", "outer": "#36c8a0", "mid": "#8af0c6", "core": "#f2fffa", "ink": "#0e3a30", "blush": "#ffb0c8", "spark": "#e8fff6", "tongue": "#ff8aa8"},
  "layers": [
   {"shape": "circle", "at": [48, 62], "r": 40, "colour": "halo2", "shade": false, "rim": false},

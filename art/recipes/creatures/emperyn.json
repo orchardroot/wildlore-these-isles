@@ -1,4 +1,4 @@
-{"id": "emperyn",
+{"id": "emperyn", "finish": {"coat": "feather", "types": ["frost", "hearth"], "mood": "bold"},
  "palette": {"black": "#22232e", "slate": "#454c60", "white": "#f6f3ee", "gold": "#f4b830", "gold2": "#f9dc78", "lilac": "#c8b0d0", "bill": "#2a2630", "pink": "#e89a98", "foot": "#2a2630", "eye": "#14101a", "ember": "#f08a34"},
  "layers": [
   {"shape": "ellipse", "at": [36, 92], "size": [20, 7], "colour": "foot", "mirror": true, "rim": false},

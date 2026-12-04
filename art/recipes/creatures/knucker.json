@@ -1,4 +1,4 @@
-{"id": "knucker",
+{"id": "knucker", "finish": {"coat": "scale", "types": ["brook", "bog"], "mood": "fierce"},
  "palette": {"pool": "#2e5a5c", "pool2": "#4a8a88", "ripple": "#a8d8d0", "reed": "#6a8a3a", "reed2": "#8aaa48", "s": "#2f6a5a", "s2": "#1c4840", "s3": "#4f9a7a", "belly": "#c8d8a0", "belly2": "#98b078", "fin": "#7ac0a8", "fin2": "#3a8a78", "horn": "#e0d8b8", "ink": "#0e1a16", "eye": "#f0d040", "drip": "#bfe8f0", "gum": "#7a2a30", "fang": "#f6f0e0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [94, 16], "colour": "pool", "rim": false, "pattern": "stripes", "pcolour": "pool2", "period": 5, "pangle": 0},

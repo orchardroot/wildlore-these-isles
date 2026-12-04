@@ -1,4 +1,4 @@
-{"id": "samsonian",
+{"id": "samsonian", "finish": {"coat": "metal", "types": ["iron", "brawn"], "mood": "fierce"},
  "palette": {"y": "#f2c22c", "y2": "#c28a0c", "y3": "#fbe27a", "dk": "#3a3a44", "g": "#6a707c", "glass": "#7ac0e8", "ink": "#1c1a1e", "red": "#c8302c"},
  "layers": [
   {"shape": "rect", "at": [48, 93], "size": [90, 5], "colour": "dk", "rim": false},

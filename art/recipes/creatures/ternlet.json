@@ -1,4 +1,4 @@
-{"id": "ternlet",
+{"id": "ternlet", "finish": {"coat": "feather", "types": ["frost", "gale"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [40, 92], "size": [12, 5], "colour": "#e8604a", "mirror": true, "rim": false},
   {"shape": "ellipse", "at": [48, 66], "size": [50, 44], "colour": "#eef2f6", "pattern": "speckle", "pcolour": "#b8c0cc", "density": 12},

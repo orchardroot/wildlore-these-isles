@@ -1,4 +1,4 @@
-{"id": "elverlet",
+{"id": "elverlet", "finish": {"coat": "scale", "types": ["brook", "storm"], "mood": "gentle"},
  "anim": "squash", "bob": 2,
  "palette": {"glass": "#bcdcc8", "glass2": "#86b4a0", "belly": "#e8f6ea", "fin": "#a8d0c4", "ink": "#1a2a28", "blush": "#f4a8b0", "water": "#4aa0c0", "water2": "#9cdcea", "spark": "#fffbd0"},
  "layers": [

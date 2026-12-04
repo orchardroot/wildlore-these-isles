@@ -1,4 +1,4 @@
-{"id": "pinewraith",
+{"id": "pinewraith", "finish": {"coat": "fur", "types": ["hedgerow", "night"], "mood": "sly"},
  "anim": "shift", "bob": 2,
  "palette": {"fur": "#3a2a2e", "fur2": "#241a22", "bib": "#d8c890", "ear": "#a89a70", "nose": "#14101a", "pine": "#2e5a38", "pine2": "#4a8a52", "mist": "#6a8a8a", "mist2": "#a8c4b8", "glow": "#7ff0a0", "whisk": "#cfe0d0"},
  "layers": [

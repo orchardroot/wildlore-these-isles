@@ -1,4 +1,4 @@
-{"id": "turfmere",
+{"id": "turfmere", "finish": {"coat": "plain", "types": ["bog", "brook"], "mood": "bold"},
  "palette": {"b": "#5a3c26", "b2": "#3e2818", "peat": "#2e2016", "cream": "#c8a87e", "water": "#4a8ab0", "water2": "#8ac4dc", "reed": "#b8a458", "reed2": "#7a6a30", "moss": "#5a7a34", "ink": "#140c06", "eye": "#f0d890"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [94, 12], "colour": "water", "rim": false, "pattern": "stripes", "pcolour": "water2", "period": 4, "pangle": 0},

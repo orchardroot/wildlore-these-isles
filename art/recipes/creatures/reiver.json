@@ -1,4 +1,4 @@
-{"id": "reiver",
+{"id": "reiver", "finish": {"coat": "fur", "types": ["night", "brawn"], "mood": "sly"},
  "palette": {"fur": "#4d4a56", "fur2": "#383643", "belly": "#8a847c", "steel": "#9aa3b2", "steel2": "#5d6572", "rust": "#a9613a", "jack": "#7a6a48", "jack2": "#5e5038", "scarf": "#b8352c", "ink": "#1d1822", "eye": "#f2c838", "tooth": "#f6efdc", "flame": "#f08a30", "flame2": "#f8d048"},
  "layers": [
   {"shape": "ellipse", "at": [82, 56], "size": [12, 40], "colour": "fur2", "angle": 20, "front_only": true},

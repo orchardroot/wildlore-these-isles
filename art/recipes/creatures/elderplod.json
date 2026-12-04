@@ -1,5 +1,5 @@
 {
- "id": "elderplod",
+ "id": "elderplod", "finish": {"coat": "shell", "types": ["stone", "kin"], "mood": "sleepy"},
  "palette": {
   "shell": "#6c6a48",
   "shell2": "#8e8a60",

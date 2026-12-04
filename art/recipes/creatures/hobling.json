@@ -1,4 +1,4 @@
-{"id": "hobling",
+{"id": "hobling", "finish": {"coat": "fur", "types": ["spirit"], "mood": "gentle"},
  "palette": {"churn": "#b4bcc6", "churn2": "#77808c", "shine": "#eef2f6", "fur": "#4a3c52", "fur2": "#2e2436", "ear": "#5e4c66", "inner": "#8a5a6a", "eye": "#f2d040", "ink": "#1a1018", "tooth": "#f4eedc", "peat": "#4a3828", "peat2": "#6a5236", "milk": "#fbf8ee"},
  "back_auto": false,
  "layers": [

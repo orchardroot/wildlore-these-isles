@@ -1,4 +1,4 @@
-{"id": "sikawhistle",
+{"id": "sikawhistle", "finish": {"coat": "fur", "types": ["kin", "gale"], "mood": "bold"},
  "layers": [
   {"shape": "line", "points": [[40, 22], [34, 10], [38, 2]], "width": 2.5, "colour": "#d8c8a8", "mirror": true, "rim": false},
   {"shape": "line", "points": [[36, 12], [28, 8]], "width": 2, "colour": "#d8c8a8", "mirror": true, "rim": false},

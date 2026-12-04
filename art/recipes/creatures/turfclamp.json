@@ -1,4 +1,4 @@
-{"id": "turfclamp",
+{"id": "turfclamp", "finish": {"coat": "plant", "types": ["bog", "hearth"], "mood": "bold"},
  "palette": {"peat": "#5a3e2a", "peat2": "#3e2a1c", "peat3": "#6e4e34", "fibre": "#8a6a48", "ember": "#f08a2a", "ember2": "#ffd060", "smoke": "#b8b0a8", "smoke2": "#d8d2ca", "grass": "#6e9a3c", "shadow": "#3c2e22", "ink": "#140c08", "eye": "#ffc040"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [88, 12], "colour": "shadow", "rim": false, "shade": false},

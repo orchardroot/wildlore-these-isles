@@ -1,4 +1,4 @@
-{"id": "gloucelet",
+{"id": "gloucelet", "finish": {"coat": "ceramic", "types": ["brawn", "hearth"], "mood": "gentle"},
  "palette": {"rind": "#c4741f", "rind2": "#9c5516", "paste": "#e99a2e", "paste2": "#f3b84e", "bite": "#f6d684", "dark": "#7a4a14", "cloth": "#ede2c8", "ink": "#3a1e0c", "boot": "#5a3a20", "steam": "#fff6e0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [50, 6], "colour": "#3a2a18", "rim": false, "shade": false},

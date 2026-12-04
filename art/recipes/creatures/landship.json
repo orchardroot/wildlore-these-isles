@@ -1,4 +1,4 @@
-{"id": "landship",
+{"id": "landship", "finish": {"coat": "metal", "types": ["iron", "hearth"], "mood": "fierce"},
  "palette": {"k": "#6e6c44", "k2": "#4e4c2e", "k3": "#8e8c5c", "tr": "#34302a", "tr2": "#1e1c18", "link": "#5e584c", "rivet": "#cfc9a0", "ink": "#16140c", "eye": "#ff9a2a", "glow": "#ffd86a", "smoke": "#6a6a70", "smoke2": "#9a9aa2", "mud": "#5e4630", "gun": "#2a2a26", "ember": "#e85a20"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [96, 10], "colour": "mud", "rim": false, "shade": false},

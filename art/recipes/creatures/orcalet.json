@@ -1,4 +1,4 @@
-{"id": "orcalet",
+{"id": "orcalet", "finish": {"coat": "skin", "types": ["tide", "frost"], "mood": "gentle"},
  "palette": {"b": "#2c3440", "b2": "#46505e", "w": "#f6f8fa", "w2": "#cfd8e2", "wave": "#4a94c0", "wave2": "#2c6c96", "foam": "#eaf6fa", "blush": "#f2a8b0", "ink": "#10141c", "ice": "#bfe4f6"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [84, 16], "colour": "wave2", "rim": false},

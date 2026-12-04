@@ -1,4 +1,4 @@
-{"id": "sodling",
+{"id": "sodling", "finish": {"coat": "plant", "types": ["bog"], "mood": "gentle"},
  "palette": {"peat": "#5a3e2a", "peat2": "#3e2a1c", "fibre": "#8a6a48", "grass": "#6e9a3c", "grass2": "#a8c860", "heather": "#9a5a8a", "heather2": "#c88ab8", "shadow": "#4a5a32", "ink": "#1e140c", "blush": "#d88a70", "eye": "#f2d488"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [66, 10], "colour": "shadow", "rim": false, "shade": false},

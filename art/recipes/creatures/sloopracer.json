@@ -1,5 +1,5 @@
 {
- "id": "sloopracer",
+ "id": "sloopracer", "finish": {"coat": "wood", "types": ["tide", "storm"], "mood": "bold"},
  "palette": {
   "hl": "#1c4a78",
   "hl2": "#3a78b0",

@@ -1,4 +1,4 @@
-{"id": "whorlet",
+{"id": "whorlet", "finish": {"coat": "shell", "types": ["bog", "stone"], "mood": "gentle"},
  "palette": {"foot": "#e8a6bc", "foot2": "#c27a98", "shell": "#e6b02c", "shell2": "#a8661c", "dark": "#2a1a22"},
  "layers": [
   {"shape": "ellipse", "at": [46, 85], "size": [78, 13], "colour": "foot"},

@@ -31,7 +31,7 @@ static func sheets(sp: Dictionary) -> Dictionary:
 		var imgs: Dictionary = SpriteCreature.render(r)
 		for k in KINDS:
 			if imgs.get(k) is Image:
-				out[k] = ImageTexture.create_from_image(imgs[k])
+				out[k] = ImageTexture.create_from_image(GeneArt._mipped(imgs[k]))
 	_cache[id] = out
 	return out
 

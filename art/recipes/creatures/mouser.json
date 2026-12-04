@@ -1,4 +1,4 @@
-{"id": "mouser",
+{"id": "mouser", "finish": {"coat": "fur", "types": ["urban", "kin"], "mood": "sly"},
  "palette": {"g": "#cf6f27", "g2": "#9e400d", "cream": "#e8decf", "blk": "#201e1b", "pink": "#e69390", "amber": "#96b639", "blush": "#de8a80", "ink": "#161210"},
  "layers": [
   {"shape": "ellipse", "at": [48, 47.0], "size": [48, 38], "colour": "#f2ead8", "rim": true, "pattern": "speckle", "pcolour": "#bfb9aa", "density": 8},

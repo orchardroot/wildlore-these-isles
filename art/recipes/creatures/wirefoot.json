@@ -1,5 +1,5 @@
 {
- "id": "wirefoot",
+ "id": "wirefoot", "finish": {"coat": "feather", "types": ["gale", "stone"], "mood": "bold"},
  "palette": {
   "back": "#a48a64",
   "back2": "#7e6a48",

@@ -1,4 +1,4 @@
-{"id": "highlynx",
+{"id": "highlynx", "finish": {"coat": "fur", "types": ["night", "brawn"], "mood": "fierce"},
  "palette": {"g": "#8c8678", "g2": "#5a564c", "cream": "#dcd4c0", "blk": "#24221e", "pink": "#e8a4a0", "amber": "#f0b838", "fang": "#fbf6ea", "ink": "#201c18", "tuft": "#2a2824"},
  "layers": [
   {"shape": "line", "points": [[70, 84], [88, 82], [92, 62], [82, 44]], "width": 14, "colour": "g", "pattern": "stripes", "pcolour": "g2", "period": 7, "pangle": 20},

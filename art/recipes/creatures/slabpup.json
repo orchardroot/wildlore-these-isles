@@ -1,4 +1,4 @@
-{"id": "slabpup",
+{"id": "slabpup", "finish": {"coat": "skin", "types": ["frost", "brawn"], "mood": "gentle"},
  "palette": {"hide": "#8a8a96", "hide2": "#aeaeba", "belly": "#d9d6cc", "nose": "#4a4048", "eye": "#0e0c12", "whisk": "#ece8e0", "blush": "#c89aa0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 78], "size": [74, 34], "colour": "hide", "pattern": "speckle", "pcolour": "hide2", "density": 14},

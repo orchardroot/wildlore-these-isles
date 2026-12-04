@@ -1,4 +1,4 @@
-{"id": "clearfin",
+{"id": "clearfin", "finish": {"coat": "scale", "types": ["frost", "spirit"], "mood": "gentle"},
  "palette": {"glass": "#d8eef2", "glass2": "#f4fcfe", "bone": "#b8d4dc", "gill": "#e8a8b0", "fin": "#bfe0ea", "eye": "#14202a", "mouth": "#8aaab6", "ice": "#ffffff", "belly": "#e6f2f4"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [60, 8], "colour": "ice", "rim": false, "pattern": "speckle", "pcolour": "fin", "density": 30},

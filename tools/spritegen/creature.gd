@@ -1,9 +1,14 @@
 extends RefCounted
 ## Creature renderer: recipe dictionary -> front/back sheets (two square frames side by side, each 96 art units
-## drawn at SCALE pixels per unit, so 384x192) and icon (32x32). Recipes are in art units on a 96 grid.
+## drawn at SCALE pixels per unit, so 384x192) and icon (ICON x ICON). Recipes are in art units on a 96 grid.
 ## Recipe layers are drawn in order with light from the top-left. See art/recipes/creatures/*.json.
-## The sheets use the smooth canvas (anti-aliased, soft shading, see smooth_canvas.gd); the icon keeps the crisp
-## pixel canvas, so it stays sharp at 32 px.
+## Everything uses the smooth canvas (anti-aliased, soft shading, see smooth_canvas.gd); the icon is the front
+## painting shrunk to ICON px with a crisp one-pixel outline, so the three sizes of a creature match.
+##
+## The recipe's "finish" says how it is made: {"coat": fur|feather|scale|skin|shell|stone|metal|wood|plant|cloth|
+## ceramic|ghost|water|jelly|plain (the surface texture of its big parts), "types": the species' types (the colour
+## of the light bounced into its shadows, gloss, a glow for Hearth, spirit and fae), "mood": gentle|bold|fierce|sly|
+## sleepy (its eyelids)}. A layer can name its own "coat" ("none" for a flat marking). No finish: plain, as before.
 ##
 ## Layer fields: shape (ellipse|circle|rect|poly|tri|line), at [x,y] (centre), size [w,h], r,
 ## points [[x,y]..], width (line), angle (deg), round (rect corner radius), colour (palette name
@@ -19,6 +24,7 @@ extends RefCounted
 const Canvas = preload("res://tools/spritegen/canvas.gd")
 const SmoothCanvas = preload("res://tools/spritegen/smooth_canvas.gd")
 const SIZE := 96      # art units per frame
+const ICON := 64      # icon pixels
 const SCALE := 2      # pixels per art unit on the battle sheets (displayed at the old size, filtered)
 const AXIS := 96.0
 
@@ -26,7 +32,7 @@ const AXIS := 96.0
 static func render(recipe: Dictionary, scale := SCALE) -> Dictionary:
 	var front := _sheet(recipe, false, scale)
 	var back := _sheet(recipe, true, scale)
-	var icon := _icon(recipe)
+	var icon := _icon(recipe, front)
 	return {"front": front, "back": back, "icon": icon}
 
 const DIMORPH_KEYS := ["palette", "drop", "drop_face", "set", "add_layers", "add_face_layers", "add_back_marks"]
@@ -101,6 +107,69 @@ static func _tones_for(name, pal: Dictionary, darken: float) -> Array:
 	if pal.has(s):
 		return pal[s]
 	return Canvas.tones_from(s, darken)
+
+## Surface texture strength, gloss and fur tufting per covering (see SmoothCanvas._coat_tex).
+const COATS := {
+	"fur": {"tex": 0.3, "gloss": 0.0, "fuzz": 0.75},
+	"feather": {"tex": 0.2, "gloss": 0.04},
+	"scale": {"tex": 0.3, "gloss": 0.2},
+	"skin": {"tex": 0.2, "gloss": 0.28},
+	"jelly": {"tex": 0.0, "gloss": 0.6},
+	"shell": {"tex": 0.2, "gloss": 0.5},
+	"stone": {"tex": 0.36, "gloss": 0.0},
+	"metal": {"tex": 0.3, "gloss": 0.65},
+	"wood": {"tex": 0.32, "gloss": 0.0},
+	"plant": {"tex": 0.26, "gloss": 0.06},
+	"cloth": {"tex": 0.22, "gloss": 0.0},
+	"ceramic": {"tex": 0.05, "gloss": 0.7},
+	"ghost": {"tex": 0.18, "gloss": 0.1},
+	"water": {"tex": 0.3, "gloss": 0.55},
+	"plain": {"tex": 0.0, "gloss": 0.08},
+}
+## Per type: the light bounced into the shadow side, extra gloss, and a glow round the creature.
+const TYPE_LOOKS := {
+	"hearth": {"bounce": "#ff9a52", "k": 0.42, "glow": "#ffb060", "glow_k": 0.28},
+	"tide": {"bounce": "#7fd4ff", "k": 0.38, "gloss": 0.25},
+	"brook": {"bounce": "#8fdcf0", "k": 0.36, "gloss": 0.18},
+	"frost": {"bounce": "#d4f2ff", "k": 0.42, "gloss": 0.15},
+	"storm": {"bounce": "#eef08a", "k": 0.34},
+	"gale": {"bounce": "#d0e6ff", "k": 0.34},
+	"spirit": {"bounce": "#c6b6ff", "k": 0.4, "glow": "#d2c6ff", "glow_k": 0.3},
+	"fae": {"bounce": "#ffc6ee", "k": 0.38, "glow": "#ffe4a8", "glow_k": 0.22},
+	"night": {"bounce": "#8c7ce0", "k": 0.38},
+	"bog": {"bounce": "#b0c878", "k": 0.32, "gloss": 0.1},
+	"hedgerow": {"bounce": "#b2dc92", "k": 0.32},
+	"stone": {"bounce": "#d0c8b6", "k": 0.28},
+	"iron": {"bounce": "#bcd4ec", "k": 0.32, "gloss": 0.2},
+	"urban": {"bounce": "#c4ccdc", "k": 0.3},
+	"kin": {"bounce": "#c8d2ee", "k": 0.3},
+	"brawn": {"bounce": "#ecc4a2", "k": 0.3},
+}
+const BOUNCE := "#b8c8f0"
+
+## How a recipe is finished (see the header): the coat, gloss, bounce light, glow and eye mood, from "finish".
+static func look(recipe: Dictionary) -> Dictionary:
+	var f: Dictionary = recipe.get("finish", {})
+	var coat := str(f.get("coat", "plain"))
+	var c: Dictionary = COATS.get(coat, COATS["plain"])
+	var types: Array = f.get("types", [])
+	var t1: Dictionary = TYPE_LOOKS.get(str(types[0]), {}) if not types.is_empty() else {}
+	var bounce := Color(str(t1.get("bounce", BOUNCE)))
+	if types.size() > 1 and TYPE_LOOKS.has(str(types[1])):
+		bounce = bounce.lerp(Color(str(TYPE_LOOKS[str(types[1])].bounce)), 0.3)
+	var out := {
+		"coat": coat, "tex": float(c.get("tex", 0.0)), "fuzz": float(c.get("fuzz", 0.0)),
+		"gloss": float(c.get("gloss", 0.0)) + float(t1.get("gloss", 0.0)),
+		"bounce": bounce, "bounce_k": float(t1.get("k", 0.28)) if not f.is_empty() else 0.22,
+		"mood": str(f.get("mood", "")), "glow": null, "glow_k": 0.0,
+	}
+	for ty in types:
+		var tl: Dictionary = TYPE_LOOKS.get(str(ty), {})
+		if tl.has("glow"):
+			out.glow = Color(str(tl.glow))
+			out.glow_k = float(tl.glow_k)
+			break
+	return out
 
 static func _sheet(recipe: Dictionary, is_back: bool, scale := SCALE) -> Image:
 	var px := SIZE * scale
@@ -220,7 +289,7 @@ static func _body_index(layers: Array, hide: Array = []) -> int:
 
 ## Countershading: animals are darker along the back than the belly, so the body gets a darker
 ## saddle (the palette's "<colour>2" if the design has one, else a deeper tone of the body colour)
-## with a dithered fringe. Skipped for bodies that already carry a pattern.
+## that fades out at its edge. Skipped for bodies that already carry a pattern.
 static func _auto_marks(recipe: Dictionary, layers: Array, bi: int) -> Array:
 	if bi < 0:
 		return []
@@ -240,10 +309,9 @@ static func _auto_marks(recipe: Dictionary, layers: Array, bi: int) -> Array:
 	var cx := AXIS - bb.get_center().x
 	var cy := bb.get_center().y - bb.size.y * 0.1
 	var out: Array = []
-	out.append({"shape": "ellipse", "at": [cx, cy], "size": [bb.size.x * 0.66, bb.size.y * 0.62], "colour": cname,
-		"pattern": "speckle", "pcolour": dark, "density": 45, "rim": false, "seed": 5})
-	out.append({"shape": "ellipse", "at": [cx, cy - bb.size.y * 0.04], "size": [bb.size.x * 0.52, bb.size.y * 0.5], "colour": dark,
-		"rim": false, "pattern": str(b.get("pattern", "none")), "pcolour": b.get("pcolour", dark), "density": int(b.get("density", 9))})
+	out.append({"shape": "ellipse", "at": [cx, cy - bb.size.y * 0.03], "size": [bb.size.x * 0.6, bb.size.y * 0.56], "colour": dark,
+		"rim": false, "soft": 3.5, "ao": false, "pattern": str(b.get("pattern", "none")), "pcolour": b.get("pcolour", dark),
+		"density": int(b.get("density", 9))})
 	return out
 
 ## Rough bounding box of a layer in sprite pixels.
@@ -322,9 +390,12 @@ static func _mirror_layer(layer: Dictionary) -> Dictionary:
 	l.erase("mirror")
 	return l
 
-static func _draw_layer(cv, layer: Dictionary, pal: Dictionary, darken: float, xf) -> void:
+## `lk`: the recipe's look (see look()), or {} for face parts, which get no texture, bounce or contact shadow.
+static func _draw_layer(cv, layer: Dictionary, pal: Dictionary, darken: float, xf, lk := {}) -> void:
 	var l := _xf_layer(layer, xf)
 	var shape := str(l.get("shape", "ellipse"))
+	if cv is SmoothCanvas:  # room round the mask for a contact shadow or a soft edge, only where there will be one
+		cv.margin = SmoothCanvas.ROOM if l.has("soft") or (not lk.is_empty() and shape != "line" and l.get("shade", true) and l.get("ao", true)) else 1.0
 	var m: Dictionary
 	var minside := 99.0
 	match shape:
@@ -371,6 +442,22 @@ static func _draw_layer(cv, layer: Dictionary, pal: Dictionary, darken: float, x
 	}
 	if l.has("pcolour"):
 		opt["pcol"] = _tones_for(l["pcolour"], pal, darken)
+	if l.has("soft"):
+		opt["soft"] = float(l["soft"])
+	if not lk.is_empty() and opt.shade and shape != "line":
+		var coat := str(l.get("coat", lk.coat))
+		var c: Dictionary = COATS.get(coat, {})
+		if minside >= 5.0 and not c.is_empty():
+			opt["coat"] = coat
+			opt["tex"] = float(c.get("tex", 0.0)) * (0.6 if opt.pattern != "none" else 1.0)
+			opt["gloss"] = float(c.get("gloss", 0.0)) + (float(lk.gloss) - float(COATS.get(str(lk.coat), {}).get("gloss", 0.0)))
+			if minside >= 10.0 and l.get("fuzz", true):
+				opt["fuzz"] = float(c.get("fuzz", 0.0))
+		opt["bounce"] = lk.bounce
+		opt["bounce_k"] = float(lk.bounce_k) * (1.0 if minside >= 6.0 else 0.5)
+		# a part casts a soft contact shadow on what it overlaps, unless it is a flat marking
+		if minside >= 5.0 and l.get("ao", true) and not l.has("soft"):
+			opt["ao"] = 0.3
 	cv.paint(m, _tones_for(l.get("colour", "#ff00ff"), pal, darken), opt)
 
 ## Polygon of a centre point plus spikes around an elliptical arc (angles in degrees, y down).
@@ -388,82 +475,144 @@ static func _spike_points(cx: float, cy: float, rx: float, ry: float, count: int
 	pts.append(Vector2(cx + cos(ae) * rx, cy + sin(ae) * ry))
 	return pts
 
-static func _draw_list(cv, layers: Array, pal: Dictionary, darken: float, xf, is_back: bool) -> void:
+static func _draw_list(cv, layers: Array, pal: Dictionary, darken: float, xf, is_back: bool, lk := {}) -> void:
 	for layer in layers:
 		if is_back and layer.get("front_only", false):
 			continue
 		if (not is_back) and layer.get("back_only", false):
 			continue
-		_draw_layer(cv, layer, pal, darken, xf)
+		_draw_layer(cv, layer, pal, darken, xf, lk)
 		if layer.get("mirror", false):
-			_draw_layer(cv, _mirror_layer(layer), pal, darken, xf)
+			_draw_layer(cv, _mirror_layer(layer), pal, darken, xf, lk)
 
-## scale 0: the crisp pixel canvas (the icon); otherwise the smooth canvas at that many pixels per art unit.
+## scale 0: the crisp pixel canvas (old 96 px art); otherwise the smooth canvas at that many pixels per art unit.
 static func _draw_all(recipe: Dictionary, layers: Array, is_back: bool, xf, with_outline: bool, scale := 0):
 	var darken := 0.04 if is_back else 0.0
 	var pal := _palette(recipe, darken)
+	var lk := look(recipe)
 	var cv = Canvas.new(SIZE, SIZE) if scale <= 0 else SmoothCanvas.new(SIZE, SIZE, scale)
-	_draw_list(cv, layers, pal, darken, xf, is_back)
+	if xf != null and scale > 0:
+		if xf.mode == "shift":
+			cv.set_breath(xf.bottom, 1.0, xf.bob)
+		else:
+			cv.set_breath(xf.bottom, maxf(0.5, (xf.height - xf.bob) / xf.height), 0.0)
+	_draw_list(cv, layers, pal, darken, xf, is_back, lk)
 	if with_outline:
 		var oc = recipe.get("outline", null)
 		cv.outline(null if oc == null or str(oc) == "auto" else Canvas.parse_colour(oc))
+		if scale > 0 and lk.glow != null:
+			cv.glow(lk.glow, lk.glow_k)
 	if not is_back:
 		_draw_list(cv, recipe.get("face_layers", []), pal, darken, xf, false)
+		var nose := float(recipe.get("nose_x", AXIS * 0.5))
 		for e in recipe.get("eyes", []):
-			_draw_eye(cv, e, pal, xf)
+			_draw_eye(cv, e, pal, xf, lk.mood, nose)
 			if e.get("mirror", false):
 				var me: Dictionary = e.duplicate(true)
 				me["at"] = [AXIS - float(e["at"][0]), e["at"][1]]
-				_draw_eye(cv, me, pal, xf)
+				_draw_eye(cv, me, pal, xf, lk.mood, nose)
 	return cv
 
-static func _draw_eye(cv, e: Dictionary, pal: Dictionary, xf) -> void:
+## An eye; `mood` sets its lid (an eye's own "mood" wins, "" for none) on the smooth canvas.
+static func _draw_eye(cv, e: Dictionary, pal: Dictionary, xf, mood := "", nose := 48.0) -> void:
 	var el := _xf_layer({"at": e["at"]}, xf)
 	var col := Color.html("#1d1822")
 	if e.has("colour"):
 		col = _tones_for(e["colour"], pal, 0.0)[0]
 	var at: Array = el["at"]
-	cv.eye(float(at[0]), float(at[1]), float(e.get("r", 4)), col, bool(e.get("highlight", true)), e.get("pupil", null))
+	if cv is SmoothCanvas:
+		cv.eye(float(at[0]), float(at[1]), float(e.get("r", 4)), col, bool(e.get("highlight", true)), e.get("pupil", null),
+			str(e.get("mood", mood)), nose)
+	else:
+		cv.eye(float(at[0]), float(at[1]), float(e.get("r", 4)), col, bool(e.get("highlight", true)), e.get("pupil", null))
 
-static func _icon(recipe: Dictionary) -> Image:
-	var layers: Array = recipe.get("layers", [])
-	var raw = _draw_all(recipe, layers, false, null, false)
+## The icon: the front painting (its first frame) cropped square round the creature (or `icon_box`, art units),
+## shrunk to ICON - 6 px with Lanczos on premultiplied colour, then hardened: pixels at least half covered become
+## solid and get a one-pixel outline in their own darkened colour. Crisp at 64 px, clean when filtered.
+static func _icon(recipe: Dictionary, front: Image) -> Image:
+	var ph := front.get_height()
+	var pw := ph
+	var sc := maxi(1, ph / SIZE)
+	var src := front.get_region(Rect2i(0, 0, pw, ph))
+	src.convert(Image.FORMAT_RGBAF)
+	var sd := src.get_data().to_float32_array()
 	var box: Rect2i
 	if recipe.has("icon_box"):
 		var b: Array = recipe["icon_box"]
-		box = Rect2i(int(b[0]), int(b[1]), int(b[2]), int(b[3]))
+		box = Rect2i(int(b[0]) * sc, int(b[1]) * sc, int(b[2]) * sc, int(b[3]) * sc)
 	else:
-		box = raw.content_bounds()
-	var side := maxi(box.size.x, box.size.y)
-	var ox := box.position.x - (side - box.size.x) / 2.0
-	var oy := box.position.y - (side - box.size.y) / 2.0
-	var target := 28
-	var f := float(side) / float(target)
-	var cv = Canvas.new(32, 32)
-	for j in target:
-		for i in target:
-			var x0 := int(floor(ox + i * f))
-			var x1 := maxi(x0 + 1, int(floor(ox + (i + 1) * f)))
-			var y0 := int(floor(oy + j * f))
-			var y1 := maxi(y0 + 1, int(floor(oy + (j + 1) * f)))
-			var n := 0
-			var cnt := 0
-			var rr := 0.0
-			var gg := 0.0
-			var bb := 0.0
-			for y in range(y0, y1):
-				for x in range(x0, x1):
-					n += 1
-					if x < 0 or y < 0 or x >= SIZE or y >= SIZE:
-						continue
-					var c: Color = raw.img.get_pixel(x, y)
-					if c.a > 0.0:
-						cnt += 1
-						rr += c.r
-						gg += c.g
-						bb += c.b
-			if n > 0 and cnt * 2 >= n:
-				cv.img.set_pixel(i + 2, j + 2, Color(rr / cnt, gg / cnt, bb / cnt, 1.0))
+		var x0 := pw
+		var y0 := ph
+		var x1 := -1
+		var y1 := -1
+		for y in ph:
+			for x in pw:
+				if sd[(y * pw + x) * 4 + 3] >= 0.5:
+					x0 = mini(x0, x)
+					x1 = maxi(x1, x)
+					y0 = mini(y0, y)
+					y1 = maxi(y1, y)
+		box = Rect2i(x0, y0, maxi(1, x1 - x0 + 1), maxi(1, y1 - y0 + 1)) if x1 >= 0 else Rect2i(0, 0, pw, ph)
+	var side := maxi(4, maxi(box.size.x, box.size.y) + 2 * sc)
+	var ox := box.position.x - (side - box.size.x) / 2
+	var oy := box.position.y - (side - box.size.y) / 2
+	var sqd := PackedFloat32Array()
+	sqd.resize(side * side * 4)
+	sqd.fill(0.0)
+	for y in side:
+		var sy := oy + y
+		if sy < 0 or sy >= ph:
+			continue
+		for x in side:
+			var sx := ox + x
+			if sx < 0 or sx >= pw:
+				continue
+			var so := (sy * pw + sx) * 4
+			var a: float = sd[so + 3]
+			var o := (y * side + x) * 4
+			sqd[o] = sd[so] * a
+			sqd[o + 1] = sd[so + 1] * a
+			sqd[o + 2] = sd[so + 2] * a
+			sqd[o + 3] = a
+	var sq := Image.create_from_data(side, side, false, Image.FORMAT_RGBAF, sqd.to_byte_array())
+	var inner := ICON - 6
+	sq.resize(inner, inner, Image.INTERPOLATE_LANCZOS)
+	var sm := sq.get_data().to_float32_array()
+	var out := Image.create(ICON, ICON, false, Image.FORMAT_RGBA8)
+	var solid := PackedByteArray()
+	solid.resize(ICON * ICON)
+	var cols: Array = []
+	cols.resize(ICON * ICON)
+	for y in inner:
+		for x in inner:
+			var o := (y * inner + x) * 4
+			var a := clampf(sm[o + 3], 0.0, 1.0)
+			if a < 0.5:
+				continue
+			var c := Color(clampf(sm[o] / a, 0.0, 1.0), clampf(sm[o + 1] / a, 0.0, 1.0), clampf(sm[o + 2] / a, 0.0, 1.0))
+			var p := (y + 3) * ICON + x + 3
+			solid[p] = 1
+			cols[p] = c
+			out.set_pixel(x + 3, y + 3, c)
 	var oc = recipe.get("outline", null)
-	cv.outline(null if oc == null or str(oc) == "auto" else Canvas.parse_colour(oc))
-	return cv.img
+	var fixed = null if oc == null or str(oc) == "auto" else Canvas.parse_colour(oc)
+	var ink := Color(0.08, 0.05, 0.12)
+	for y in ICON:
+		for x in ICON:
+			if solid[y * ICON + x] == 1:
+				continue
+			var n := 0
+			var acc := Color(0, 0, 0)
+			for dy in range(-1, 2):
+				for dx in range(-1, 2):
+					var xx := x + dx
+					var yy := y + dy
+					if xx < 0 or yy < 0 or xx >= ICON or yy >= ICON or solid[yy * ICON + xx] == 0:
+						continue
+					var c: Color = cols[yy * ICON + xx]
+					acc += c
+					n += 1
+			if n > 0:
+				var oc2: Color = fixed if fixed != null else (acc / float(n)).darkened(0.66).lerp(ink, 0.35)
+				out.set_pixel(x, y, Color(oc2, 1.0))
+	return out

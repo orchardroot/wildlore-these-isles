@@ -1,4 +1,4 @@
-{"id": "ospret",
+{"id": "ospret", "finish": {"coat": "feather", "types": ["gale", "brook"], "mood": "gentle"},
  "palette": {"br": "#6a4e3a", "br2": "#4a3426", "w": "#faf6ee", "w2": "#d8d4cc", "bill": "#2e2e34", "foot": "#8aa0b0", "yel": "#f0d040", "ink": "#1c1410", "blush": "#f2aa98", "gold": "#f0d040"},
  "layers": [
   {"shape": "ellipse", "at": [38, 91], "size": [16, 8], "colour": "foot", "mirror": true},

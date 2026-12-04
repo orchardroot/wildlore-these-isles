@@ -1,4 +1,4 @@
-{"id": "steelheart",
+{"id": "steelheart", "finish": {"coat": "metal", "types": ["iron", "hearth"], "mood": "fierce"},
  "palette": {"s": "#98a4b6", "s2": "#5a6478", "s3": "#d8e2f0", "s4": "#7c889c", "ember": "#ff7a20", "ember2": "#ffc83c", "hot": "#fff4c0", "ink": "#12141a", "coal": "#3a3238", "eye": "#ffb030", "glow": "#ff9a50"},
  "layers": [
   {"shape": "ellipse", "at": [48, 93], "size": [96, 10], "colour": "coal"},

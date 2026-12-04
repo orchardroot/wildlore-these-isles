@@ -1,4 +1,4 @@
-{"id": "corncrake",
+{"id": "corncrake", "finish": {"coat": "feather", "types": ["hedgerow", "gale"], "mood": "bold"},
  "layers": [
   {"shape": "line", "points": [[8, 90], [8, 56]], "width": 2, "colour": "#d8b048"},
   {"shape": "ellipse", "at": [8, 50], "size": [6, 14], "colour": "#e8c860"},

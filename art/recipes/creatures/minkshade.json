@@ -1,4 +1,4 @@
-{"id": "minkshade",
+{"id": "minkshade", "finish": {"coat": "fur", "types": ["brook", "night"], "mood": "sly"},
  "anim": "shift", "bob": 2,
  "palette": {"fur": "#4a3446", "fur2": "#2a1c2c", "white": "#f4eee6", "nose": "#14101a", "glint": "#f0d060", "mist": "#6a5a8a", "mist2": "#9a88c0", "whisk": "#d8d0e0", "pad": "#2a2030"},
  "layers": [

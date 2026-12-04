@@ -1,5 +1,5 @@
 {
- "id": "ankou",
+ "id": "ankou", "finish": {"coat": "ghost", "types": ["spirit", "night"], "mood": "bold"},
  "layers": [
   {
    "shape": "line",

@@ -1,4 +1,4 @@
-{"id": "bayrunner",
+{"id": "bayrunner", "finish": {"coat": "skin", "types": ["tide"], "mood": "bold"},
  "anim": "shift", "bob": 2,
  "palette": {"back": "#586e8a", "back2": "#3e5272", "belly": "#d0dcea", "fin": "#38486a", "wave": "#3a90c4", "wave2": "#8cd4ec", "foam": "#f4fcff", "ink": "#101822", "scar": "#a8b4c4"},
  "layers": [

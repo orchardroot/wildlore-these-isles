@@ -1,4 +1,4 @@
-{"id": "peakaroo",
+{"id": "peakaroo", "finish": {"coat": "fur", "types": ["kin", "brawn"], "mood": "fierce"},
  "palette": {"fur": "#826b54", "fur2": "#513e30", "belly": "#cfbca1", "dark": "#261c15", "pink": "#c98b80", "nose": "#1d1519", "scarf": "#ab2831"},
  "layers": [
   {"shape": "ellipse", "at": [48, 36.1], "size": [48, 38], "colour": "#dccdb0", "rim": true, "pattern": "speckle", "pcolour": "#a99d87", "density": 8},

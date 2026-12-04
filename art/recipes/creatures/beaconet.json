@@ -1,4 +1,4 @@
-{"id": "beaconet",
+{"id": "beaconet", "finish": {"coat": "stone", "types": ["hearth"], "mood": "gentle"},
  "palette": {"iron": "#3c4048", "iron2": "#5c626c", "rust": "#8a4a30", "flame": "#f07a24", "flame2": "#f8b030", "core": "#ffe680", "ember": "#d8402a", "grass": "#5e7a3a", "grass2": "#7e9a4a", "ink": "#2a1408", "blush": "#ff9a60"},
  "layers": [
   {"shape": "ellipse", "at": [48, 89], "size": [56, 9], "colour": "grass", "rim": false, "pattern": "speckle", "pcolour": "grass2", "density": 40},

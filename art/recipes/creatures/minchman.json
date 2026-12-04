@@ -1,4 +1,4 @@
-{"id": "minchman",
+{"id": "minchman", "finish": {"coat": "skin", "types": ["tide", "storm"], "mood": "gentle"},
  "palette": {"bl": "#3a68c4", "bl2": "#2a4a98", "hl": "#6a98e8", "hair": "#8cc0f4", "foam": "#eef8fc", "wave": "#2c64a8", "wave2": "#5a9ad0", "wave3": "#1e4880", "ink": "#10204a", "eye": "#f4fcff", "tooth": "#fbf6ea", "bolt": "#fce87a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 86], "size": [96, 26], "colour": "wave3", "rim": false},

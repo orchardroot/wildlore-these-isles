@@ -1,4 +1,4 @@
-{"id": "emberdrey",
+{"id": "emberdrey", "finish": {"coat": "fur", "types": ["hearth", "gale"], "mood": "bold"},
  "palette": {"fur": "#b04a22", "fur2": "#80311a", "cream": "#f5ddc0", "tuft": "#3a1a14", "nose": "#2a2024", "fire": "#e63c1e", "fire2": "#ff8a2a", "fire3": "#ffd84a", "fire4": "#fff6c8"},
  "layers": [
   {"shape": "poly", "points": [[60, 84], [62, 62], [58, 46], [66, 36], [64, 20], [74, 32], [78, 18], [86, 36], [90, 54], [92, 70], [84, 86]], "colour": "fire", "shade": false, "front_only": true, "rim": false},

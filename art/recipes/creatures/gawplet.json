@@ -1,4 +1,4 @@
-{"id": "gawplet",
+{"id": "gawplet", "finish": {"coat": "skin", "types": ["fae", "gale"], "mood": "gentle"},
  "palette": {"wing": "#8c2a1a", "wing2": "#c8482a", "rim": "#2a1814", "gold": "#f4cc50", "blue": "#2e62d0", "core": "#161024", "body": "#3a2a24", "fur": "#6a4a3a"},
  "layers": [
   {"shape": "poly", "points": [[44, 46], [8, 12], [4, 36], [14, 56], [44, 58]], "colour": "wing", "mirror": true, "pattern": "speckle", "pcolour": "wing2", "density": 10},

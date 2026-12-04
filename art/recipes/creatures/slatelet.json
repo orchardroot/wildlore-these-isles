@@ -1,4 +1,4 @@
-{"id": "slatelet",
+{"id": "slatelet", "finish": {"coat": "stone", "types": ["stone"], "mood": "gentle"},
  "palette": {"slate": "#6678a4", "slate2": "#3e4a78", "light": "#a8bce4", "crack": "#222c52", "moss": "#58a038", "moss2": "#b4e060", "glow": "#ffe880", "chip": "#8a9ab0"},
  "layers": [
   {"shape": "rect", "at": [38, 88], "size": [16, 14], "round": 2, "colour": "slate2", "mirror": true},

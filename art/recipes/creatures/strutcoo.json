@@ -1,4 +1,4 @@
-{"id": "strutcoo",
+{"id": "strutcoo", "finish": {"coat": "feather", "types": ["urban", "gale"], "mood": "bold"},
  "palette": {"grey": "#8c96aa", "grey2": "#5f6a84", "light": "#c4ccda", "neck": "#3fb08a", "neck2": "#b05ac0", "beak": "#3c3238", "cere": "#f4ecde", "foot": "#e0687a", "eye": "#e6401e", "bar": "#232838", "white": "#f2f4f8"},
  "layers": [
   {"shape": "poly", "points": [[34, 80], [62, 80], [70, 96], [26, 96]], "colour": "grey2", "back_only": true},

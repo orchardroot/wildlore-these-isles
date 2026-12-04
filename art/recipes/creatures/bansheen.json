@@ -1,4 +1,4 @@
-{"id": "bansheen",
+{"id": "bansheen", "finish": {"coat": "ghost", "types": ["spirit", "gale"], "mood": "gentle"},
  "layers": [
   {"shape": "line", "points": [[18, 90], [4, 86]], "width": 2, "colour": "#e4e8f8", "shade": false, "rim": false},
   {"shape": "line", "points": [[80, 94], [94, 88]], "width": 2, "colour": "#e4e8f8", "shade": false, "rim": false},

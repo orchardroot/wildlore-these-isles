@@ -1,4 +1,4 @@
-{"id": "natterchoir",
+{"id": "natterchoir", "finish": {"coat": "skin", "types": ["bog", "storm"], "mood": "bold"},
  "palette": {"skin": "#847737", "skin2": "#56481d", "wart": "#a8551f", "belly": "#d8cf90", "gold": "#e0d504", "stripe": "#ece314", "mouth": "#322316", "foot": "#92813b", "bolt": "#f7ea1e", "bolt2": "#f7f598", "sand": "#d0c37a"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 91.8], "size": [88.0, 8.8], "colour": "sand", "rim": false, "shade": false},

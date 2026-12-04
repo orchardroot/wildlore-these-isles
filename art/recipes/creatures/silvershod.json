@@ -1,4 +1,4 @@
-{"id": "silvershod",
+{"id": "silvershod", "finish": {"coat": "fur", "types": ["spirit", "iron"], "mood": "fierce"},
  "anim": "shift", "bob": 2,
  "palette": {"pale": "#e6eaf2", "pale2": "#c4cad8", "mist": "#b8c0dc", "mist2": "#dfe4f4", "silver": "#f4f8ff", "silver2": "#9aa6b8", "lake": "#3c5068", "lake2": "#6a84a0", "ink": "#2a3048", "glow": "#c8e0ff"},
  "layers": [

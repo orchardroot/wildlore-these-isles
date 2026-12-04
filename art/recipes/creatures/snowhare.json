@@ -1,4 +1,4 @@
-{"id": "snowhare",
+{"id": "snowhare", "finish": {"coat": "fur", "types": ["frost"], "mood": "bold"},
  "palette": {"fur": {"base": "#f2f5fa", "shadow": "#a9b6d6", "highlight": "#ffffff"}, "tip": "#2a2530", "pink": "#e9b4c0", "nose": "#8a5560", "ice": "#bfe6ff", "ice2": "#ffffff", "dark": "#2a2024"},
  "layers": [
   {"shape": "circle", "at": [48, 84], "r": 8, "colour": "fur", "back_only": true},

@@ -1,4 +1,4 @@
-{"id": "tinnet",
+{"id": "tinnet", "finish": {"coat": "metal", "types": ["iron", "stone"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [38, 90], "size": [14, 7], "colour": "#7a8aa4", "mirror": true, "rim": false},
   {"shape": "ellipse", "at": [28, 70], "size": [9, 16], "colour": "#92a4bc", "mirror": true, "angle": 20},

@@ -1,4 +1,4 @@
-{"id": "noctulord",
+{"id": "noctulord", "finish": {"coat": "fur", "types": ["night", "gale"], "mood": "bold"},
  "anim": "shift",
  "bob": 2,
  "palette": {"fur": "#704d3c", "fur2": "#4e3529", "memb": "#403237", "memb2": "#604a52", "ear": "#be9281", "nose": "#201519", "blush": "#e6908a", "star": "#f5e5c0", "wind": "#c0d3e6"},

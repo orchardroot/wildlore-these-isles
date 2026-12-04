@@ -1,4 +1,4 @@
-{"id": "quarrion",
+{"id": "quarrion", "finish": {"coat": "stone", "types": ["stone", "iron"], "mood": "fierce"},
  "palette": {"slate": "#5e6e84", "slate2": "#3e4a5e", "light": "#8a9ab4", "iron": "#5a5e68", "iron2": "#363a44", "rust": "#a85a30", "glow": "#ffb040", "crack": "#222a36", "brass": "#c8a040"},
  "layers": [
   {"shape": "rect", "at": [34, 88], "size": [22, 16], "round": 2, "colour": "slate2", "mirror": true},

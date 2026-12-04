@@ -1,4 +1,4 @@
-{"id": "flintwarden",
+{"id": "flintwarden", "finish": {"coat": "stone", "types": ["stone", "storm"], "mood": "fierce"},
  "palette": {"f": "#363a48", "f2": "#1e2129", "f3": "#5e6a82", "f4": "#8494b0", "chalk": "#f2eee2", "chalk2": "#d0c9b6", "turf": "#6a9a40", "turf2": "#4e7a2e", "bolt": "#ffe25a", "bolt2": "#fff8c8", "beam": "#fff4b0", "ink": "#101218"},
  "layers": [
   {"shape": "poly", "points": [[0, 96], [2, 74], [20, 70], [76, 70], [94, 74], [96, 96]], "colour": "chalk", "pattern": "stripes", "pcolour": "chalk2", "period": 6, "pangle": 0},

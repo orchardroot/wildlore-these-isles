@@ -1,4 +1,4 @@
-{"id": "shellhaven",
+{"id": "shellhaven", "finish": {"coat": "shell", "types": ["bog", "stone"], "mood": "bold"},
  "palette": {"foot": "#8a9ad8", "foot2": "#5a68b0", "shell": "#d4842c", "shell2": "#8a4a18", "wall": "#f2e8cc", "roof": "#a83a2c", "door": "#2e6a8a", "stone": "#9a948a"},
  "layers": [
   {"shape": "ellipse", "at": [46, 86], "size": [86, 13], "colour": "foot"},

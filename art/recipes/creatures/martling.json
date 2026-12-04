@@ -1,4 +1,4 @@
-{"id": "martling",
+{"id": "martling", "finish": {"coat": "fur", "types": ["hedgerow", "night"], "mood": "gentle"},
  "palette": {"fur": "#6a4430", "fur2": "#483020", "bib": "#f4dca0", "bib2": "#e0c078", "ear": "#e8d0a0", "nose": "#1c1418", "pine": "#3a6a3a", "whisk": "#f4ead8", "blush": "#f0a090"},
  "layers": [
   {"shape": "ellipse", "at": [74, 66], "size": [28, 58], "colour": "fur", "angle": 20, "front_only": true, "pattern": "speckle", "pcolour": "fur2", "density": 10},

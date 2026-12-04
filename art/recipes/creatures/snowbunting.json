@@ -1,4 +1,4 @@
-{"id": "snowbunting",
+{"id": "snowbunting", "finish": {"coat": "feather", "types": ["frost", "kin"], "mood": "bold"},
  "palette": {"w": "#fcfcfe", "w2": "#d4e2f0", "br": "#c08c50", "blk": "#2a2a30", "bill": "#f0b840", "ink": "#1c1c28", "ice": "#a8d4f2", "ice2": "#7ab4e4", "ft": "#4a3a34", "blush": "#f4b4bc"},
  "layers": [
   {"shape": "ellipse", "at": [40, 91], "size": [7, 6], "colour": "ft", "rim": false, "mirror": true},

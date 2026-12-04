@@ -1,4 +1,4 @@
-{"id": "calfrein",
+{"id": "calfrein", "finish": {"coat": "fur", "types": ["frost", "brawn"], "mood": "gentle"},
  "palette": {"br": "#8a7058", "br2": "#5e4a38", "w": "#f2eee8", "w2": "#cfc8c0", "vel": "#c8b090", "nose": "#3a2e2a", "ink": "#1c1410", "blush": "#f2a898", "ice": "#d4ecfa", "hoof": "#3a2e2a"},
  "layers": [
   {"shape": "ellipse", "at": [36, 91], "size": [14, 7], "colour": "hoof", "mirror": true},

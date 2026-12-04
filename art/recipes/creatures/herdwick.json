@@ -1,4 +1,4 @@
-{"id": "herdwick",
+{"id": "herdwick", "finish": {"coat": "fur", "types": ["kin", "stone"], "mood": "bold"},
  "palette": {"w": "#8c9098", "w2": "#5e626c", "w3": "#b8bcc4", "face": "#f2f0ea", "face2": "#c8c4bc", "ear": "#6a625c", "horn": "#d8d0b8", "horn2": "#a89c80", "ice": "#e4f4ff", "rock": "#7a7c80", "grass": "#78a850", "grass2": "#58883c", "pink": "#f0a8a8", "ink": "#16120e", "hoof": "#3a3430"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [92, 10], "colour": "grass2", "rim": false},

@@ -1,4 +1,4 @@
-{"id": "wurmlet",
+{"id": "wurmlet", "finish": {"coat": "scale", "types": ["storm"], "mood": "gentle"},
  "palette": {"pool": "#3a6a7a", "pool2": "#6aa8b4", "rock": "#7a7a72", "rock2": "#9a988c", "body": "#5a8a6a", "body2": "#7aa884", "belly": "#d8e4c0", "crest": "#e8f4ff", "crest2": "#8ac8f0", "spark": "#fff6a0", "ink": "#1a2420"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [80, 14], "colour": "rock", "pattern": "speckle", "pcolour": "rock2", "density": 30},

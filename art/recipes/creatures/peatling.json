@@ -1,4 +1,4 @@
-{"id": "peatling",
+{"id": "peatling", "finish": {"coat": "plant", "types": ["bog", "spirit"], "mood": "gentle"},
  "palette": {"peat": "#6a4a32", "peat2": "#4a3222", "moss": "#5e8a3a", "moss2": "#8ab450", "cotton": "#f4f2ea", "stalk": "#7a8a4a", "gold": "#e0b040", "wisp": "#d4f0c8", "ink": "#1e140c", "eye": "#d4f0c8", "pool": "#3a3020"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [62, 8], "colour": "pool", "rim": false},

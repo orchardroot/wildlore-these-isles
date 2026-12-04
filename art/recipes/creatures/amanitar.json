@@ -1,4 +1,4 @@
-{"id": "amanitar",
+{"id": "amanitar", "finish": {"coat": "plant", "types": ["fae", "bog"], "mood": "bold"},
  "palette": {"red": "#cc3428", "orange": "#e0602c", "wart": "#fbf2dc", "stem": "#f0e4c4", "stem2": "#d2bd90", "gill": "#ecdcb4", "ink": "#2a1418", "eye": "#f2c838", "moss": "#4e8030", "moss2": "#8cb450", "leaf": "#c8862c", "leaf2": "#e0a840"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [86, 11], "colour": "moss", "rim": false, "pattern": "speckle", "pcolour": "moss2", "density": 40},

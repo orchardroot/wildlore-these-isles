@@ -1,4 +1,4 @@
-{"id": "glaciefin",
+{"id": "glaciefin", "finish": {"coat": "scale", "types": ["frost", "spirit"], "mood": "bold"},
  "palette": {"glass": "#e1f8fc", "glass2": "#f5fdff", "bone": "#bbdde6", "gill": "#f2a5af", "fin": "#c1e8f4", "eye": "#152634", "mouth": "#8bb2c0", "ice": "#ffffff", "belly": "#f0fcfe"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 87.5], "size": [64.8, 8.6], "colour": "ice", "rim": false, "pattern": "speckle", "pcolour": "fin", "density": 30},

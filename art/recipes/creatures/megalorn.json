@@ -1,4 +1,4 @@
-{"id": "megalorn",
+{"id": "megalorn", "finish": {"coat": "fur", "types": ["spirit", "stone"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[42, 30], [36, 18], [28, 24], [24, 8], [18, 18], [12, 4], [8, 18], [2, 12], [4, 30], [12, 36], [26, 38], [38, 38]], "colour": "#8ae0d8", "mirror": true, "pattern": "stripes", "pcolour": "#62bcb8", "period": 5, "pangle": 70},
   {"shape": "poly", "points": [[40, 32], [34, 24], [26, 28], [20, 20], [12, 28], [8, 32], [16, 34], [28, 36]], "colour": "#c8f8f0", "mirror": true, "rim": false, "shade": false},

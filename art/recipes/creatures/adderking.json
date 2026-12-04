@@ -1,4 +1,4 @@
-{"id": "adderking",
+{"id": "adderking", "finish": {"coat": "scale", "types": ["hedgerow", "night"], "mood": "sly"},
  "palette": {"skin": "#a88a4c", "skin2": "#6e5628", "zig": "#1e160e", "belly": "#e0cc90", "tongue": "#e83a4a", "eye": "#e83a2a", "gold": "#f0c030", "gold2": "#b88a18", "ink": "#1e160e", "leaf": "#4a6a30", "night": "#3a2a50"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [92, 9], "colour": "leaf", "rim": false, "shade": false},

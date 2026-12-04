@@ -1,4 +1,4 @@
-{"id": "plungebeak",
+{"id": "plungebeak", "finish": {"coat": "feather", "types": ["tide", "gale"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[42, 76], [48, 98], [54, 76]], "colour": "#fbfbfc"},
   {"shape": "poly", "points": [[38, 50], [4, 26], [0, 50], [14, 72], [36, 66]], "colour": "#f4f6f8", "mirror": true},

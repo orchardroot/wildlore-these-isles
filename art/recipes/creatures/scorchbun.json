@@ -1,4 +1,4 @@
-{"id": "scorchbun",
+{"id": "scorchbun", "finish": {"coat": "plant", "types": ["hearth", "stone"], "mood": "gentle"},
  "palette": {"char": "#3a2c28", "char2": "#5a463c", "ring": "#8a7a70", "ring2": "#b8aaa0", "bark": "#8a7458", "bark2": "#6a5640", "wood": "#d8c49c", "wood2": "#bca47a", "ember": "#f08a2c", "glow": "#ffd060", "smoke": "#a8a4a0", "ink": "#1a1210"},
  "layers": [
   {"shape": "rect", "at": [48, 82], "size": [84, 16], "round": 6, "colour": "bark", "pattern": "stripes", "pcolour": "bark2", "period": 5, "pangle": 8},

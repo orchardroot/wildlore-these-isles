@@ -1,4 +1,4 @@
-{"id": "donkey",
+{"id": "donkey", "finish": {"coat": "fur", "types": ["kin", "hearth"], "mood": "gentle"},
  "palette": {"coat": "#8c8272", "coat2": "#6a6052", "pale": "#ddd4c2", "dark": "#3a3028", "pink": "#d89a92", "red": "#c8362e", "gold": "#e8c040", "hoof": "#2c2620", "sand": "#d8c890"},
  "layers": [
   {"shape": "ellipse", "at": [52, 93], "size": [76, 6], "colour": "sand", "rim": false, "shade": false},

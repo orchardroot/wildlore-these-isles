@@ -1,4 +1,4 @@
-{"id": "stencilette",
+{"id": "stencilette", "finish": {"coat": "cloth", "types": ["urban", "spirit"], "mood": "bold"},
  "palette": {"pink": "#e8457c", "pink2": "#ff8fb4", "teal": "#2ec4b6", "teal2": "#1a8a80", "black": "#24202c", "paper": "#f2e8d6", "can": "#b8c0cc", "cap": "#e83a2a", "eye": "#f6f2e8", "ink": "#16121c", "shadow": "#3a3444"},
  "layers": [
   {"shape": "ellipse", "at": [46, 93], "size": [50, 6], "colour": "shadow", "rim": false, "shade": false},

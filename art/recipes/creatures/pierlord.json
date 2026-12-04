@@ -1,4 +1,4 @@
-{"id": "pierlord",
+{"id": "pierlord", "finish": {"coat": "feather", "types": ["urban", "tide"], "mood": "sly"},
  "palette": {"white": "#f6f6f8", "grey": "#8d9ab0", "grey2": "#6a7894", "bill": "#f2c63a", "spot": "#e03a2a", "foot": "#ee98a2", "eye": "#f6e04a", "tip": "#24242e", "wood": "#7a5a3c", "wood2": "#55402a", "shade": "#c4c8d4", "gold": "#e8b830"},
  "layers": [
   {"shape": "rect", "at": [48, 90], "size": [30, 14], "colour": "wood", "pattern": "stripes", "pcolour": "wood2", "period": 5, "pangle": 90, "round": 2},

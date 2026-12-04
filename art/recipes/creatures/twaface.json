@@ -1,4 +1,4 @@
-{"id": "twaface",
+{"id": "twaface", "finish": {"coat": "stone", "types": ["spirit", "stone"], "mood": "fierce"},
  "anim": "squash", "bob": 1,
  "palette": {"stone": "#8c8a7a", "stone2": "#6c6a5c", "lichen": "#b8b45a", "lichen2": "#d8cc80", "moss": "#5a7a3a", "moss2": "#88a858", "ink": "#2a2822", "hollow": "#3e3a32", "coin": "#d8b048", "grass": "#5e8a3e", "grass2": "#86ac58"},
  "layers": [

@@ -1,4 +1,4 @@
-{"id": "caperling",
+{"id": "caperling", "finish": {"coat": "feather", "types": ["hedgerow", "gale"], "mood": "gentle"},
  "palette": {"d": "#5a5654", "d2": "#3e3a3a", "grn": "#3a7a62", "red": "#d8283a", "bill": "#e8dcc0", "ink": "#1c1a1c", "blush": "#d88078", "fth": "#7a7270", "wht": "#f0ece4"},
  "layers": [
   {"shape": "poly", "points": [[62, 66], [78, 52], [86, 60], [84, 76], [70, 80]], "colour": "d2", "pattern": "speckle", "pcolour": "wht", "density": 8},

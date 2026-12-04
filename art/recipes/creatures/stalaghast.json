@@ -1,4 +1,4 @@
-{"id": "stalaghast",
+{"id": "stalaghast", "finish": {"coat": "stone", "types": ["frost", "spirit"], "mood": "bold"},
  "anim": "shift", "bob": 3,
  "palette": {"flow": "#e4e6e0", "flow2": "#b8bcb4", "cream": "#e8dcc0", "ice": "#a8d4e6", "glow": "#d2f2ff", "hollow": "#1e2832", "stone": "#8a8070", "stone2": "#655c4e", "mist": "#c8dce4"},
  "layers": [

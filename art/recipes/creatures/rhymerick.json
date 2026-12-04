@@ -1,4 +1,4 @@
-{"id": "rhymerick",
+{"id": "rhymerick", "finish": {"coat": "plain", "types": ["urban", "fae"], "mood": "bold"},
  "palette": {"coat": "#2e6a4a", "coat2": "#1f4c34", "skin": "#e8d8c0", "skin2": "#cdb898", "hat": "#2a2430", "band": "#c8a040", "paper": "#f4ead0", "paper2": "#d8c49a", "ink": "#22182a", "quill": "#f6f4ee", "quill2": "#c84a3a", "wing": "#bfe8d8", "wing2": "#e4f8f0", "blush": "#f0a090", "shadow": "#6e7c5c", "boot": "#3a2a22"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [70, 9], "colour": "shadow", "rim": false, "shade": false},

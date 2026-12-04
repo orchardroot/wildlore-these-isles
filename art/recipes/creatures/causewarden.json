@@ -1,4 +1,4 @@
-{"id": "causewarden",
+{"id": "causewarden", "finish": {"coat": "stone", "types": ["stone", "tide"], "mood": "bold"},
  "palette": {"b": "#30333c", "b2": "#454955", "top": "#6e7686", "blue": "#58b4dc", "foam": "#eaf6fa", "deep": "#2c5f86", "glow": "#aef0ff", "moss": "#5a7a58"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [92, 10], "colour": "deep", "rim": false},
