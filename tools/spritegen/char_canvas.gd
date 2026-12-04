@@ -110,7 +110,7 @@ func _hair_tone(m: Dictionary, tone: int, x: int, y: int, nx: float, ry: float) 
 		return 2
 	if dtop == k - 1 and nx > -0.55 and nx < 0.1 and x % 2 == 0:
 		return 2
-	if ry >= 6.0 and dtop > k + 3 and x % 3 == 0 and y % 5 != 0:
+	if ry >= 8.0 and dtop > k + 3 and x % 3 == 0 and y % 5 != 0:
 		return 1
 	return 0 if tone == 2 else tone
 

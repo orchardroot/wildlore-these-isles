@@ -91,6 +91,9 @@ static func _ctx(r: Dictionary, dir: String, pose: Dictionary) -> Dictionary:
 	c["hh"] = float(b.head[1])
 	c["hcy"] = c.ttop + 1.0 - c.hh * 0.5
 	c["hcx"] = 15.0 if dir == "left" else 16.0
+	if dir == "left" and str(r.get("build", "adult")) == "elder":  # a little stoop: the head leads
+		c["hcx"] = 14.0
+		c["hcy"] += 1.0
 	c["acc"] = r.get("accessories", [])
 	c["pal"] = r.get("palette", {})
 	return c
