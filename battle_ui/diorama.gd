@@ -23,13 +23,15 @@ var focus := Vector3(0.1, 0.9, -0.3)
 var dist := 15.0
 var az := 0.0           # extra azimuth from swoops (radians)
 var pitch := 24.0       # degrees
-var shake := 0.0
+var shake := 0.0         # camera shake left (decays); set it through kick()
+var punch := 0.0         # a quick push in of the camera (a crit), decays
 var _t := 0.0
 var _swoop: Tween
 var _rng := RandomNumberGenerator.new()
 var _sky_acc := 0.0
 var _backdrop: MeshInstance3D
 var _sky_grad: Gradient
+var land: BattleBackdrop  # the far scenery beyond the plateau (ridges, treelines, roofs), hazed into the sky
 
 func _ready() -> void:
 	Meshes.materials()
@@ -54,6 +56,7 @@ func _ready() -> void:
 		a.thump.connect(_on_thump)
 		actors.append(a)
 	_make_backdrop()
+	_ensure_land()
 	_place_camera()
 
 ## A big gradient wall far behind everything, so the horizon is a sky and not a flat colour.
@@ -66,7 +69,7 @@ func _make_backdrop() -> void:
 	tex.height = 128
 	tex.width = 4
 	var q := QuadMesh.new()
-	q.size = Vector2(400, 130)
+	q.size = Vector2(640, 210)
 	_backdrop = MeshInstance3D.new()
 	_backdrop.mesh = q
 	var m := StandardMaterial3D.new()
@@ -75,7 +78,7 @@ func _make_backdrop() -> void:
 	m.disable_fog = true
 	_backdrop.material_override = m
 	_backdrop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_backdrop.position = Vector3(0, 28, -80)
+	_backdrop.position = Vector3(0, 40, -135)
 	add_child(_backdrop)
 	_tint_backdrop(background_colour())
 
@@ -102,9 +105,21 @@ func set_double(on: bool) -> void:
 			a.home = home_of(side, pos)
 			a.position = a.home
 
-## A heavy creature's charge landed: nudge the camera (softer with reduced flashing).
+## A heavy creature's charge landed: nudge the camera.
 func _on_thump(strength: float) -> void:
-	shake = maxf(shake, 0.6 * strength * Settings.flash_scale(0.25))
+	kick(0.6 * strength)
+
+## A knock of the camera (a hit, a heavy landing, a quake). A smooth wobble that dies away, never a jitter, and none
+## at all with "reduce flashing" on (the accessibility setting that also calms flashes).
+func kick(amount: float) -> void:
+	shake = maxf(shake, amount * shake_scale())
+
+## A crit's push in: the camera darts a little closer and eases back. Off with "reduce flashing".
+func push_in(amount := 1.2) -> void:
+	punch = maxf(punch, amount * shake_scale())
+
+static func shake_scale() -> float:
+	return 0.0 if Settings.reduce_flashing else 1.0
 
 ## The actor at a field position (position 1 only exists in doubles).
 func actor(side: int, pos := 0) -> CreatureActor:
@@ -139,10 +154,29 @@ func build(stage_id: String) -> void:
 		"castle": _castle()
 		"valley": _valley()
 		_: _grass()
+	_ensure_land()
 	_hills()
+	land.build(stage)
+	land.set_haze(background_colour())
+
+func _ensure_land() -> void:
+	if land == null:
+		land = BattleBackdrop.new()
+		add_child(land)
+
+## The weather hazes the distance: fog swallows the far hills, a clear day shows them.
+func set_weather(w: String) -> void:
+	if land:
+		land.set_weather(w)
 
 func is_interior() -> bool:
 	return stage in ["spa_interior", "cave"]
+
+## The colour of the stage's ground cover: leaves kicked up by a wild creature, dust at its feet.
+func ground_colour() -> Color:
+	return {"forest": Color("55803d"), "moor": Color("8a7c92"), "bog": Color("7f9a3c"), "coast": Color("c4ad78"),
+		"mountain": Color("7d8a6a"), "town": Color("a29a8c"), "city": Color("a29a8c"), "docks": Color("8d8578"),
+		"quarry": Color("6c727c"), "cave": Color("4a4650"), "spa_interior": Color("a9bfa4"), "water": Color("8e7650")}.get(stage, Color("689a46"))
 
 func background_colour() -> Color:
 	return Color("14161c") if is_interior() else Color("9fc3dc")
@@ -155,7 +189,9 @@ func _process(delta: float) -> void:
 	if _sky_acc > 0.5 and camera.environment != null:
 		_sky_acc = 0.0
 		_tint_backdrop(camera.environment.background_color)
+		land.set_haze(camera.environment.background_color.lerp(camera.environment.fog_light_color, 0.25))
 	shake = maxf(0.0, shake - delta * 1.6)
+	punch = maxf(0.0, punch - delta * (1.5 + punch * 4.0))
 	_place_camera()
 
 func _place_camera() -> void:
@@ -163,8 +199,9 @@ func _place_camera() -> void:
 		return
 	var a := az + sin(_t * 0.23) * 0.11 + 0.1
 	var p := deg_to_rad(pitch + sin(_t * 0.31) * 1.2)
-	var off := Vector3(sin(a) * cos(p), sin(p), cos(a) * cos(p)) * dist
-	var jitter := Vector3(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1), 0) * shake * 0.12
+	var off := Vector3(sin(a) * cos(p), sin(p), cos(a) * cos(p)) * maxf(2.0, dist - punch)
+	var s := shake * shake * 0.16  # eased: a small knock barely moves it, a big one rocks it
+	var jitter := Vector3(sin(_t * 41.0) + 0.5 * sin(_t * 73.0 + 1.3), sin(_t * 37.0 + 0.7) + 0.5 * sin(_t * 61.0), 0.0) * s
 	camera.position = focus + off + jitter
 	camera.look_at(focus, Vector3.UP)
 
@@ -329,14 +366,16 @@ func _hills() -> void:
 	var cols := {"grass": Color("8bb36a"), "forest": Color("476f4a"), "moor": Color("8a7d94"), "town": Color("8fa27a"), "water": Color("7da07a"),
 		"city": Color("8a8f8a"), "bog": Color("6f6a45"), "mountain": Color("6f7a6a"), "quarry": Color("5f6670"), "castle": Color("7fa060"), "valley": Color("5f8f4a")}
 	var base: Color = cols.get(stage, Color("8bb36a"))
+	var low := BattleBackdrop.has_scenery(stage, Settings.quality)  # sit lower, so the far scenery shows over them
 	var st := _st()
 	for i in 22:
 		var t := deg_to_rad(lerpf(-190.0, 10.0, i / 21.0)) + _rng.randf_range(-0.05, 0.05)
 		var d := _rng.randf_range(17.0, 25.0)
-		var c := Vector3(cos(t) * d, -2.4, sin(t) * d * 0.7 - 6.0)
-		var r := Vector3(_rng.randf_range(5, 8), _rng.randf_range(1.8, 3.4), _rng.randf_range(5, 8))
+		var c := Vector3(cos(t) * d, -3.4 if low else -2.4, sin(t) * d * 0.7 - 6.0)
+		var r := Vector3(_rng.randf_range(5, 8), _rng.randf_range(1.8, 3.4) * (0.75 if low else 1.0), _rng.randf_range(5, 8))
 		Meshes.blob(st, c, r, base.darkened(0.22).lerp(Color("9fb4c8"), 0.06 * (i % 3)), _rng, 0.12)
-	var mi := _commit(st, Meshes.solid, null, false)
+	var hazed := land != null and BattleBackdrop.has_scenery(stage, Settings.quality)
+	var mi := _commit(st, land.mat if hazed else Meshes.solid, null, false)
 	mi.name = "Hills"
 
 # --- stages -------------------------------------------------------------------
