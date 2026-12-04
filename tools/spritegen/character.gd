@@ -60,10 +60,14 @@ static func render(recipe: Dictionary) -> Image:
 	for row in 4:
 		var dir: String = DIRS[row]
 		for col in COLS.size():
-			var cv = _frame("left" if dir == "right" else dir, POSES[col], recipe)
-			var img: Image = cv.img
-			if dir == "right":
+			var img: Image
+			if dir == "right":  # the left row, mirrored
+				img = out.get_region(Rect2i(col * FRAME.x, FRAME.y, FRAME.x, FRAME.y))
 				img.flip_x()
+			elif dir == "up" and COLS[col] == "blink":  # no face from behind
+				img = out.get_region(Rect2i(FRAME.x, row * FRAME.y, FRAME.x, FRAME.y))
+			else:
+				img = _frame(dir, POSES[col], recipe).img
 			out.blit_rect(img, Rect2i(Vector2i.ZERO, FRAME), Vector2i(col * FRAME.x, row * FRAME.y))
 	return out
 

@@ -28,11 +28,35 @@ static func _bands(bw: float, bh: float) -> Vector2i:
 	var sh := clampi(int(round(bh * 0.14)), 1, 2)
 	return Vector2i(sw, sh)
 
-func _run(m: Dictionary, x: int, y: int, dx: int, dy: int, cap: int) -> int:
-	var n := 0
-	while n < cap and _in(m, x + dx * (n + 1), y + dy * (n + 1)):
-		n += 1
-	return n
+## How many mask pixels follow each pixel in one direction (dx, dy one of +-1), capped: one pass over the mask.
+static func _runs(m: Dictionary, dx: int, dy: int, cap: int) -> PackedByteArray:
+	var mw: int = m.w
+	var mh: int = m.h
+	var bits: PackedByteArray = m.bits
+	var out := PackedByteArray()
+	out.resize(mw * mh)
+	if dx != 0:
+		var i0 := mw - 1 if dx > 0 else 0
+		var step := -dx
+		for j in mh:
+			var row := j * mw
+			var n := 0
+			var i := i0
+			for _k in mw:
+				out[row + i] = mini(n, cap)
+				n = n + 1 if bits[row + i] == 1 else 0
+				i += step
+	else:
+		var j0 := mh - 1 if dy > 0 else 0
+		var step := -dy
+		for i in mw:
+			var n := 0
+			var j := j0
+			for _k in mh:
+				out[j * mw + i] = mini(n, cap)
+				n = n + 1 if bits[j * mw + i] == 1 else 0
+				j += step
+	return out
 
 ## opt as canvas.gd (shade, rim, pattern, pcol, seed, period, angle, density) plus:
 ##   hair(bool): shine and strands; flat_join(bool): no contour against what is behind; hi(bool, default by size).
@@ -61,6 +85,15 @@ func paint(m: Dictionary, tn: Array, opt: Dictionary) -> void:
 	if opt.get("flat_join", false):
 		nocontour[layer] = true
 	var count := 0
+	var rr: PackedByteArray
+	var rd: PackedByteArray
+	var rl: PackedByteArray
+	var rt: PackedByteArray
+	if shade:
+		rr = _runs(m, 1, 0, 4)
+		rd = _runs(m, 0, 1, 4)
+		rl = _runs(m, -1, 0, 2)
+		rt = _runs(m, 0, -1, 12)
 	for j in m.h:
 		for i in m.w:
 			if m.bits[j * m.w + i] == 0:
@@ -72,17 +105,18 @@ func paint(m: Dictionary, tn: Array, opt: Dictionary) -> void:
 			count += 1
 			var tone := 0
 			if shade:
-				var dr := _run(m, x, y, 1, 0, 4)
-				var db := _run(m, x, y, 0, 1, 4)
-				var dl := _run(m, x, y, -1, 0, 2)
-				var dt := _run(m, x, y, 0, -1, 2)
+				var q: int = j * m.w + i
+				var dr: int = rr[q]
+				var db: int = rd[q]
+				var dl: int = rl[q]
+				var dt: int = rt[q]
 				var ny := (y + 0.5 - cy) / ry
 				if dr < bands.x or (db < bands.y and dl > 0):
 					tone = 1
 				elif big and (dt == 0 or (dl == 0 and ny < 0.35)):
 					tone = 2
 				if hair:
-					tone = _hair_tone(m, tone, x, y, (x + 0.5 - cx) / rx, ry)
+					tone = _hair_tone(dt, tone, x, y, (x + 0.5 - cx) / rx, ry)
 			var col: Color = tn[tone]
 			match pattern:
 				"speckle":
@@ -101,10 +135,9 @@ func paint(m: Dictionary, tn: Array, opt: Dictionary) -> void:
 
 ## Hair: a one-pixel shine line a little below the top edge (so it follows the crown) on the lit side, broken now
 ## and then, and on deep hair a few darker strands running down.
-func _hair_tone(m: Dictionary, tone: int, x: int, y: int, nx: float, ry: float) -> int:
+func _hair_tone(dtop: int, tone: int, x: int, y: int, nx: float, ry: float) -> int:
 	if tone == 1:
 		return 1
-	var dtop := _run(m, x, y, 0, -1, 12)
 	var k := clampi(int(ry * 0.35), 2, 3)
 	if dtop == k and nx > -0.85 and nx < 0.4 and (x * 7 + y * 3) % 6 != 0:
 		return 2
@@ -117,24 +150,29 @@ func _hair_tone(m: Dictionary, tone: int, x: int, y: int, nx: float, ry: float) 
 ## Contour lines where a shape sits in front of one of much the same colour.
 func contours() -> void:
 	var src := img.duplicate() as Image
+	var big := PackedByteArray()  # layers that may draw a contour
+	big.resize(layer + 1)
+	for k in range(1, layer + 1):
+		big[k] = 1 if (not nocontour.has(k) and int(areas.get(k, 0)) >= MIN_CONTOUR_AREA) else 0
 	for y in h:
 		for x in w:
 			var a: int = ids[y * w + x]
 			if a == 0:
 				continue
+			var hit := -1
+			if x + 1 < w and ids[y * w + x + 1] > a and big[ids[y * w + x + 1]] == 1:
+				hit = y * w + x + 1
+			elif x > 0 and ids[y * w + x - 1] > a and big[ids[y * w + x - 1]] == 1:
+				hit = y * w + x - 1
+			elif y + 1 < h and ids[(y + 1) * w + x] > a and big[ids[(y + 1) * w + x]] == 1:
+				hit = (y + 1) * w + x
+			elif y > 0 and ids[(y - 1) * w + x] > a and big[ids[(y - 1) * w + x]] == 1:
+				hit = (y - 1) * w + x
+			if hit < 0:
+				continue
 			var p := src.get_pixel(x, y)
-			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-				var qx: int = x + d.x
-				var qy: int = y + d.y
-				if qx < 0 or qy < 0 or qx >= w or qy >= h:
-					continue
-				var b: int = ids[qy * w + qx]
-				if b <= a or nocontour.has(b) or int(areas.get(b, 0)) < MIN_CONTOUR_AREA:
-					continue
-				var q := src.get_pixel(qx, qy)
-				if _diff(p, q) < CONTOUR_DIFF:
-					img.set_pixel(x, y, Color(p.darkened(0.28).lerp(Color(0.16, 0.08, 0.22), 0.12), 1.0))
-					break
+			if _diff(p, src.get_pixel(hit % w, hit / w)) < CONTOUR_DIFF:
+				img.set_pixel(x, y, Color(p.darkened(0.28).lerp(Color(0.16, 0.08, 0.22), 0.12), 1.0))
 
 static func _diff(a: Color, b: Color) -> float:
 	return absf(a.r - b.r) * 0.3 + absf(a.g - b.g) * 0.59 + absf(a.b - b.b) * 0.11 + (absf(a.h - b.h) * 0.25 if a.s > 0.2 and b.s > 0.2 else 0.0)
@@ -142,27 +180,30 @@ static func _diff(a: Color, b: Color) -> float:
 ## Selective outline: the dark of the colour inside, darkest below and to the right (away from the light).
 func outline(col = null) -> void:
 	var src := img.duplicate() as Image
+	var data := src.get_data()  # RGBA8: alpha at 4i+3
 	for y in h:
 		for x in w:
-			if src.get_pixel(x, y).a > 0.0:
+			var i := y * w + x
+			if data[i * 4 + 3] > 0:
 				continue
-			var nb := Color(0, 0, 0, 0)
+			var q := -1
 			var lit := false
-			for d in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
-				var qx: int = x + d.x
-				var qy: int = y + d.y
-				if qx < 0 or qy < 0 or qx >= w or qy >= h:
-					continue
-				var c := src.get_pixel(qx, qy)
-				if c.a > 0.0:
-					nb = c
-					lit = d.x > 0 or d.y > 0  # the shape is right of or below this pixel: its lit side
-					break
-			if nb.a <= 0.0:
+			if x + 1 < w and data[(i + 1) * 4 + 3] > 0:  # the shape is right of or below: this is its lit side
+				q = i + 1
+				lit = true
+			elif y + 1 < h and data[(i + w) * 4 + 3] > 0:
+				q = i + w
+				lit = true
+			elif x > 0 and data[(i - 1) * 4 + 3] > 0:
+				q = i - 1
+			elif y > 0 and data[(i - w) * 4 + 3] > 0:
+				q = i - w
+			if q < 0:
 				continue
 			if col != null:
 				img.set_pixel(x, y, col)
 				continue
+			var nb := src.get_pixel(q % w, q / w)
 			var o := nb.darkened(0.55 if lit else 0.7)
 			o = o.lerp(Color(0.10, 0.05, 0.16), 0.3 if lit else 0.45)
 			img.set_pixel(x, y, Color(o, 1.0))

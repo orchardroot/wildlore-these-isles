@@ -15,7 +15,7 @@ static var renders := 0  # how many sheets have been painted (tests)
 static func key(recipe: Dictionary) -> String:
 	return JSON.stringify(recipe, "", true)
 
-## The 96x192 walk sheet for a recipe (3 columns x 4 rows of 32x48, see CharSprite).
+## The 224x192 walk sheet for a recipe (7 columns x 4 rows of 32x48, see CharSprite).
 static func texture(recipe: Dictionary) -> ImageTexture:
 	var k := key(recipe)
 	if _cache.has(k):
@@ -25,7 +25,7 @@ static func texture(recipe: Dictionary) -> ImageTexture:
 	renders += 1
 	_cache[k] = tex
 	_order.append(k)
-	while _order.size() > MAX_CACHED:  # the oldest goes; a sheet is 72 KB, so this is tidiness, not thrift
+	while _order.size() > MAX_CACHED:  # the oldest goes; a sheet is 168 KB, so this is tidiness, not thrift
 		_cache.erase(_order.pop_front())
 	return tex
 
