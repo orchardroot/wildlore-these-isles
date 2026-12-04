@@ -72,7 +72,7 @@ static func hops(adj: Dictionary, zid: String) -> Dictionary:
 	return dist
 
 static func _station_known(g: Dictionary, data: GameStateData, zid: String) -> bool:
-	return g.station.has(zid) and data.flag("station_" + str(zid)) == true
+	return g.station.has(zid) and Travel.station_known(data, str(zid))
 
 static func _ferry_known(g: Dictionary, data: GameStateData, zid: String) -> bool:
 	if not g.ferry.has(zid):

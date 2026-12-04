@@ -141,7 +141,7 @@ static func info(data: GameStateData, town: String) -> Dictionary:
 			"won": data.flag("badge_" + str(k[1])) == true or str(k[1]) in data.badges}
 	out.sanctuary = FileAccess.file_exists("res://data/zones/%s_sanctuary.json" % SHOP_ALIAS.get(town, town))
 	out.shop = has_shop(town)
-	out.station = data.flag(Travel.station_flag(town)) == true
+	out.station = Travel.station_known(data, town)
 	var fer: Dictionary = Travel.ferries()
 	for route in fer:
 		var r: Dictionary = fer[route]

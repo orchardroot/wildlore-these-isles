@@ -158,12 +158,6 @@
   },
   {
    "type": "oak",
-   "x": 47,
-   "y": 25,
-   "variant": 0
-  },
-  {
-   "type": "oak",
    "x": 27,
    "y": 24,
    "variant": 0
@@ -387,6 +381,20 @@
    "type": "noticeboard",
    "x": 29,
    "y": 17
+  },
+  {
+   "type": "building",
+   "style": "station",
+   "x": 44,
+   "y": 22,
+   "w": 4,
+   "h": 2,
+   "label": "Macclesfield Station"
+  },
+  {
+   "type": "buffer_stop",
+   "x": 44,
+   "y": 25
   }
  ],
  "warps": [
@@ -591,8 +599,8 @@
   {
    "id": "hiker_flav",
    "sprite": "hiker",
-   "x": 45,
-   "y": 22,
+   "x": 46,
+   "y": 27,
    "facing": "left",
    "move": "wander",
    "script": "hiker_flav"
@@ -718,7 +726,7 @@
    "text": "THE 108 STEPS. There are not 108 of them. Count them if you like, we'll wait."
   },
   {
-   "x": 47,
+   "x": 43,
    "y": 22,
    "text": "MACCLESFIELD. Silk town. Mind the hills. East: Macclesfield Forest."
   },
@@ -802,10 +810,10 @@
   "F:::::::::::::::::::::::::::::::::::::::::::::::::::",
   "F===================================================",
   "F::::::::::::::::::::::::::::::::::::::::::::::::TTT",
-  "TTT.....................##.......................TTT",
-  "TTT..BBBBB.BBBBB.BBBB...##..BBBB....BBBBBBBB.....TTT",
-  "TTT..BBBBB.BBBBB.BBBB...##..BBBB....BBBBBBBB.....TTT",
-  "TTT..BBDBB.BBDBB.BBDB...##..BBDB....BBBBBBBB.....TTT",
+  "TTT.....................##..................BBBB.TTT",
+  "TTT..BBBBB.BBBBB.BBBB...##..BBBB....BBBBBBBBBBDB.TTT",
+  "TTT..BBBBB.BBBBB.BBBB...##..BBBB....BBBBBBBB_____TTT",
+  "TTT..BBDBB.BBDBB.BBDB...##..BBDB....BBBBBBBB!!!!!!!!",
   "TTT.##################..##..........BDBBDBBB.....TTT",
   "TTT.....................##..........::::::::.....TTT",
   "TTTsssssssssssssssssssss##sssssssssssssssssssssssTTT",
@@ -859,5 +867,9 @@
   "0000000000000000000000000000000000000000000000000000",
   "0000000000000000000000000000000000000000000000000000"
  ],
- "town_id": "macclesfield"
+ "town_id": "macclesfield",
+ "station": {
+  "x": 46,
+  "y": 24
+ }
 }

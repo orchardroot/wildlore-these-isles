@@ -24,6 +24,13 @@ static func ferries() -> Dictionary:
 static func station_flag(town: String) -> String:
 	return "station_" + town
 
+## Stations built after the town was already in the game (w59: Macclesfield). A save that visited the town before
+## the station existed counts it as known, so you can take the train home without walking there first.
+const LATE_STATIONS := ["macclesfield"]
+
+static func station_known(data: GameStateData, town: String) -> bool:
+	return data.flag(station_flag(town)) == true or (town in LATE_STATIONS and data.flag("visited_" + town) == true)
+
 static func town_name(town: String) -> String:
 	if Overseas.name_of(town) != "":
 		return Overseas.name_of(town)
@@ -50,7 +57,7 @@ static func rail_destinations(data: GameStateData, here: String) -> Array:
 	var out := []
 	var isle := island_of(here)
 	for town in world_map().get("towns", {}):
-		if town != here and island_of(town) == isle and data.flag(station_flag(town)) and FileAccess.file_exists("res://data/zones/%s.json" % town):
+		if town != here and island_of(town) == isle and station_known(data, town) and FileAccess.file_exists("res://data/zones/%s.json" % town):
 			out.append(town)
 	return out
 
@@ -60,7 +67,7 @@ static func rail_empty_text(data: GameStateData, here: String, flying: bool) -> 
 		return "No other towns visited yet. Bran's Raven only flies where you've been."
 	var isle := island_of(here)
 	for town in world_map().get("towns", {}):
-		if town != here and island_of(town) != isle and data.flag(station_flag(town)):
+		if town != here and island_of(town) != isle and station_known(data, town):
 			return "Trains don't do the sea. Nowhere else on this island yet; the other stations you know need a ferry."
 	return "No other stations visited yet. Trains only go where you've been."
 
