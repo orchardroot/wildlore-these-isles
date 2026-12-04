@@ -142,6 +142,8 @@ static func _frame(dir: String, pose: Dictionary, r: Dictionary):
 	var cv = CharCanvas.new(FRAME.x, FRAME.y)
 	var c := _ctx(r, dir, pose)
 	_behind(cv, c)
+	if c.dir == "up":
+		_props(cv, c)
 	_legs(cv, c)
 	_torso(cv, c)
 	_head(cv, c)
@@ -502,7 +504,8 @@ static func _torso(cv, c: Dictionary) -> void:
 		_ell(cv, ex, ey + 0.5, aw - 0.5, aw - 0.5, _tn(c, "skin"), true)
 		if _has(c, "phone"):
 			_rect(cv, ex - 2, ey - 1, 3, 4, Canvas.tones(Color("#2a2a34")), 0, false)
-	_props(cv, c)
+	if dir != "up":  # from behind, what they carry goes behind the body (see _frame)
+		_props(cv, c)
 
 static func _aran_extra(c: Dictionary) -> Dictionary:
 	if not _has(c, "aran"):
