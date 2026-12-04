@@ -11,9 +11,9 @@ extends MenuBase
 ## Closes with {"found": [{id, damaged}]} (whatever you had when the time ran out or you packed up).
 ## setup arg: "detect:<site>" or "fossil:<site>" (dev: "dev" shows a sweep over a find, "dev_split" a nodule).
 
-const STAGE := Vector2(1184, 452)
-const DPX := 40.0                       # pixels per metre, detecting
-const DO := Vector2(14, 12)             # where the field's top left sits
+const STAGE := Vector2(1184, 440)
+const DPX := 39.0                       # pixels per metre, detecting
+const DO := Vector2(14, 6)             # where the field's top left sits
 const SPX := 33.0                       # pixels per metre, on the shore
 const SO := Vector2(14, 70)             # the shore's top left (the cliff face is drawn above it)
 const PANEL_X := 846.0
@@ -26,6 +26,13 @@ const POWER_HZ := 0.85
 const POWER_HZ_EASY := 0.55
 const ROCKFALL_WARN := 1.6
 const SR := 22050
+const TONE_LABEL := {"low": "IRON?", "mid": "MID", "high": "HIGH"}
+const METAL_COL := {"iron": Color("8a4a3a"), "foil": Color("a8a8a8"), "tab": Color("a8b8c8"), "gold": Color("e0b030"), "lead": Color("6a6a7a"), "copper": Color("c8783a"), "silver": Color("e8ecf0")}
+const STRATA := {"whitby": ["3a3a40", "4a4a52", "2e2e34"], "hunstanton": ["e8e4d8", "b04a3a", "8a6a3a"], "wight": ["b06a4a", "8a5a4a", "c8a070"],
+	"staffin": ["3a3a3a", "5a5048", "2a2a2e"], "kilve": ["6a7a88", "4a5868", "8a96a0"], "glamorgan": ["8a8a80", "6a6a64", "a8a49a"]}
+const STRATA_DEFAULT := ["6a7080", "50586a", "8a8f9a"]
+const NEAR_LINE := {"loose": "Something loose on the shingle. Confirm to pick it up.", "print": "A footprint in the ledge. Confirm to photograph it."}
+const REFRESH_EVERY := 0.2
 
 var _mode := "detect"
 var _site_id := ""
@@ -56,6 +63,7 @@ var _pop: Dictionary = {}               # the find just out of the ground: {id, 
 var _holes: Array = []                  # [pos (m), filled-in: bool]
 var _anim := 0.0
 var _closing := false
+var _refresh_t := 0.0
 var _stage: Control
 var _info: Label
 # decoration, made once
@@ -199,7 +207,10 @@ func _process(delta: float) -> void:
 			_dig(delta)
 		"split":
 			_split(delta)
-	_refresh()
+	_refresh_t -= delta
+	if _refresh_t <= 0.0:
+		_refresh_t = REFRESH_EVERY
+		_refresh()
 
 func _move(delta: float, lo: Vector2, hi: Vector2) -> void:
 	var v := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -318,9 +329,10 @@ func _walk_shore(delta: float) -> void:
 		if _rumble < 0.0:
 			_msg = "Walk the foreshore. The sea's at %d metres and coming." % int(maxf(0.0, water - Finds.CLIFF_FOOT))
 	else:
-		_msg = {"nodule": "A nodule%s. Confirm to split it." % (", and there's a keel showing" if bool(near.tell) else ""),
-			"loose": "Something loose on the shingle. Confirm to pick it up.",
-			"print": "A footprint in the ledge. Confirm to photograph it."}[str(near.sort)]
+		if str(near.sort) == "nodule":
+			_msg = "A nodule, and there's a keel showing. Confirm to split it." if bool(near.tell) else "A nodule. Confirm to split it."
+		else:
+			_msg = NEAR_LINE[str(near.sort)]
 	if _cool > 0.0 or near.is_empty() or not Input.is_action_just_pressed("confirm"):
 		return
 	_cool = 0.3
@@ -528,8 +540,7 @@ func _draw_field() -> void:
 
 func _draw_shore() -> void:
 	var fsz := Finds.SHORE * SPX
-	var strata: Array = {"whitby": ["3a3a40", "4a4a52", "2e2e34"], "hunstanton": ["e8e4d8", "b04a3a", "8a6a3a"], "wight": ["b06a4a", "8a5a4a", "c8a070"],
-		"staffin": ["3a3a3a", "5a5048", "2a2a2e"], "kilve": ["6a7a88", "4a5868", "8a96a0"], "glamorgan": ["8a8a80", "6a6a64", "a8a49a"]}.get(_site_id, ["6a7080", "50586a", "8a8f9a"])
+	var strata: Array = STRATA.get(_site_id, STRATA_DEFAULT)
 	# the cliff face, in bands
 	var ytop := 0.0
 	for i in _strata.size():
@@ -592,7 +603,7 @@ func _draw_panel() -> void:
 		_stage.draw_rect(lcd, Color("2a3424"), false, 3.0)
 		var num := "--" if _vdi < 0 else "%02d" % _vdi
 		_stage.draw_string(font, Vector2(lcd.position.x + 20, lcd.position.y + 86), num, HORIZONTAL_ALIGNMENT_LEFT, -1, 72, Color("1c2418"))
-		var tn: String = "" if _vdi < 0 else {"low": "IRON?", "mid": "MID", "high": "HIGH"}[Finds.tone(_vdi)]
+		var tn: String = "" if _vdi < 0 else TONE_LABEL[Finds.tone(_vdi)]
 		_stage.draw_string(font, Vector2(lcd.position.x + 150, lcd.position.y + 50), tn, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("1c2418"))
 		var bars := int(float(_sig.s) * 10.0)
 		for i in 10:
@@ -602,7 +613,7 @@ func _draw_panel() -> void:
 		_stage.draw_rect(vscale, Color("2a2e3a"))
 		for m in ["iron", "foil", "tab", "gold", "lead", "copper", "silver"]:
 			var r: Array = Finds.metal(m).vdi
-			var c: String = {"iron": "8a4a3a", "foil": "a8a8a8", "tab": "a8b8c8", "gold": "e0b030", "lead": "6a6a7a", "copper": "c8783a", "silver": "e8ecf0"}[m]
+			var c: Color = METAL_COL[m]
 			_stage.draw_rect(Rect2(vscale.position.x + vscale.size.x * float(r[0]) / 99.0, vscale.position.y, vscale.size.x * float(int(r[1]) - int(r[0])) / 99.0, 10), Color(c, 0.75))
 		if _vdi >= 0:
 			_stage.draw_line(Vector2(vscale.position.x + vscale.size.x * float(_vdi) / 99.0, vscale.position.y - 4), Vector2(vscale.position.x + vscale.size.x * float(_vdi) / 99.0, vscale.position.y + 14), Color.WHITE, 2.0)

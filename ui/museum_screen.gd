@@ -30,7 +30,7 @@ func _build() -> void:
 	_stage.clip_contents = true
 	_stage.draw.connect(_draw_stage)
 	root.add_child(_stage)
-	_card = UIKit.label("", 22, UIKit.CREAM)
+	_card = UIKit.label("", 18, UIKit.CREAM)
 	_card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_card.custom_minimum_size = Vector2(380, 0)
 	_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -155,10 +155,10 @@ func _draw_case(r: Rect2, c: Dictionary, sel: bool) -> void:
 			var ps: Array = h.pieces
 			for j in ps.size():
 				var f := Finds.find(str(ps[j]))
-				FindsArt.draw(_stage, str(f.shape), Color(str(f.col)), inside.position + Vector2(24 + j * (inside.size.x - 48) / maxf(1.0, float(ps.size() - 1)), inside.size.y * 0.5), 0.75)
+				FindsArt.draw(_stage, str(f.shape), Color(str(f.col)), inside.position + Vector2(24 + j * (inside.size.x - 48) / maxf(1.0, float(ps.size() - 1)), inside.size.y * 0.5), 0.9)
 		else:
 			var f := Finds.find(str(c.id))
-			FindsArt.draw(_stage, str(f.get("shape", "")), Color(str(f.get("col", "888888"))), inside.get_center(), clampf(inside.size.x / 96.0, 0.6, 1.0), str(_data.flag(Finds.FLAG_GIFT + str(c.id))) == "damaged")
+			FindsArt.draw(_stage, str(f.get("shape", "")), Color(str(f.get("col", "888888"))), inside.get_center(), clampf(inside.size.x / 60.0, 0.9, 1.6), str(_data.flag(Finds.FLAG_GIFT + str(c.id))) == "damaged")
 	else:
 		_stage.draw_string(ThemeDB.fallback_font, inside.position + Vector2(0, inside.size.y * 0.6), "?", HORIZONTAL_ALIGNMENT_CENTER, inside.size.x, 28, Color(1, 1, 1, 0.18))
 	_stage.draw_rect(inside, Color(0.85, 0.9, 1.0, 0.55), false, 2.0)
