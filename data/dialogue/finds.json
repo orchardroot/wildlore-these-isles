@@ -1,0 +1,137 @@
+{
+ "finds_roaches": [
+  {
+   "do": "detect",
+   "site": "roaches",
+   "who": "Detectorist"
+  }
+ ],
+ "finds_fens": [
+  {
+   "do": "detect",
+   "site": "fens",
+   "who": "Detectorist"
+  }
+ ],
+ "finds_wolds": [
+  {
+   "do": "detect",
+   "site": "wolds",
+   "who": "Detectorist"
+  }
+ ],
+ "finds_downs": [
+  {
+   "do": "detect",
+   "site": "downs",
+   "who": "Detectorist"
+  }
+ ],
+ "finds_galloway": [
+  {
+   "do": "detect",
+   "site": "galloway",
+   "who": "Detectorist"
+  }
+ ],
+ "finds_kent": [
+  {
+   "do": "detect",
+   "site": "kent",
+   "who": "Detectorist"
+  }
+ ],
+ "finds_cotswolds": [
+  {
+   "do": "detect",
+   "site": "cotswolds",
+   "who": "Detectorist"
+  }
+ ],
+ "finds_broads": [
+  {
+   "do": "detect",
+   "site": "broads",
+   "who": "Detectorist"
+  }
+ ],
+ "finds_somerset": [
+  {
+   "do": "detect",
+   "site": "somerset",
+   "who": "Detectorist"
+  }
+ ],
+ "finds_sefton": [
+  {
+   "do": "detect",
+   "site": "sefton",
+   "who": "Beach Detectorist"
+  }
+ ],
+ "finds_northumberland": [
+  {
+   "do": "detect",
+   "site": "northumberland",
+   "who": "Beach Detectorist"
+  }
+ ],
+ "finds_gower": [
+  {
+   "do": "detect",
+   "site": "gower",
+   "who": "Beach Detectorist"
+  }
+ ],
+ "finds_whitby": [
+  {
+   "do": "fossil",
+   "sites": [
+    "whitby"
+   ],
+   "who": "Fossil Hunter"
+  }
+ ],
+ "finds_hunstanton": [
+  {
+   "do": "fossil",
+   "sites": [
+    "hunstanton"
+   ],
+   "who": "Fossil Hunter"
+  }
+ ],
+ "finds_kilve": [
+  {
+   "do": "fossil",
+   "sites": [
+    "kilve"
+   ],
+   "who": "Fossil Hunter"
+  }
+ ],
+ "finds_glamorgan": [
+  {
+   "do": "fossil",
+   "sites": [
+    "glamorgan"
+   ],
+   "who": "Fossil Hunter"
+  }
+ ],
+ "finds_staffin": [
+  {
+   "do": "fossil",
+   "sites": [
+    "staffin"
+   ],
+   "who": "Fossil Hunter"
+  }
+ ],
+ "finds_museum": [
+  {
+   "do": "museum",
+   "who": "Finds Liaison Officer"
+  }
+ ]
+}

@@ -187,6 +187,17 @@
  },
  "npcs": [
   {
+   "id": "finds_staffin",
+   "sprite": "birdwatcher",
+   "x": 38,
+   "y": 5,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_staffin",
+   "script_file": "finds",
+   "name": "Fossil Hunter"
+  },
+  {
    "id": "trt_walker",
    "sprite": "hiker",
    "x": 31,

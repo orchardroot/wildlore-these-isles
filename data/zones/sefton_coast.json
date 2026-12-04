@@ -530,6 +530,17 @@
  },
  "npcs": [
   {
+   "id": "finds_sefton",
+   "sprite": "villager_1",
+   "x": 14,
+   "y": 100,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_sefton",
+   "script_file": "finds",
+   "name": "Beach Detectorist"
+  },
+  {
    "id": "sef_crosby_walker",
    "sprite": "villager_3",
    "x": 31,

@@ -523,6 +523,17 @@
  },
  "npcs": [
   {
+   "id": "finds_northumberland",
+   "sprite": "fisher",
+   "x": 55,
+   "y": 4,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_northumberland",
+   "script_file": "finds",
+   "name": "Beach Detectorist"
+  },
+  {
    "id": "c_puffling_59_34",
    "sprite": "creature:puffling",
    "x": 59,

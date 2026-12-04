@@ -343,6 +343,17 @@
  },
  "npcs": [
   {
+   "id": "finds_glamorgan",
+   "sprite": "hiker",
+   "x": 12,
+   "y": 24,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_glamorgan",
+   "script_file": "finds",
+   "name": "Fossil Hunter"
+  },
+  {
    "id": "gc_guide",
    "sprite": "tour_guide",
    "x": 28,

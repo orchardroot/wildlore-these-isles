@@ -251,6 +251,17 @@
  },
  "npcs": [
   {
+   "id": "finds_kent",
+   "sprite": "villager_2",
+   "x": 3,
+   "y": 17,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_kent",
+   "script_file": "finds",
+   "name": "Detectorist"
+  },
+  {
    "id": "kd_walker",
    "sprite": "hiker",
    "x": 40,

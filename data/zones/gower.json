@@ -348,6 +348,17 @@
  },
  "npcs": [
   {
+   "id": "finds_gower",
+   "sprite": "surfer",
+   "x": 80,
+   "y": 4,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_gower",
+   "script_file": "finds",
+   "name": "Beach Detectorist"
+  },
+  {
    "id": "gow_ponyman",
    "sprite": "farmer",
    "x": 47,
