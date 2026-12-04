@@ -66,6 +66,7 @@ func _ready() -> void:
 	tilt.material = mat
 	tilt.visible = Settings.quality != "low"
 	post.add_child(tilt)
+	sky.post = mat  # w59: the time-of-day grade tones battles as it does the overworld
 	var ui := CanvasLayer.new()
 	ui.layer = 2
 	add_child(ui)
