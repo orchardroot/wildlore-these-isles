@@ -6,7 +6,7 @@ shader_type spatial;
 // `ao` darkens the ground at the foot of walls and banks (UV.x, baked per corner by ZoneBuilder), `detail` mottles
 // soft ground (UV.y: 1 grass, 0.5 paths and sand, 0 paving and floors) and `clouds` drifts cloud shadows over it.
 // With `detail` on, grass also gets brushed blades, paths and sand meet it with a worn, ragged edge (UV2.x the
-// edge field, UV2.y the packed colour across the edge, ZoneBuilder.wear_at/wear_partner), ground by the water is
+// sides that meet it, UV2.y the packed colour across the edge, ZoneBuilder.wear_mask/wear_partner), ground by the water is
 // damp and dark, and in the rain puddles gather on paving and paths with raindrops ringing in them.
 uniform float wet = 0.0;
 uniform float frost = 0.0;
@@ -22,6 +22,7 @@ uniform vec2 cloud_drift = vec2(0.35, 0.12);  // world units a second
 
 varying float up;
 varying vec3 world_pos;
+varying vec2 local_pos;  // the mesh's own x and z: tile edges fall on whole numbers
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -46,6 +47,7 @@ vec3 unpack_colour(float packed) {
 void vertex() {
 	up = (MODEL_MATRIX * vec4(NORMAL, 0.0)).y;
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	local_pos = VERTEX.xz;
 }
 
 void fragment() {
@@ -57,20 +59,25 @@ void fragment() {
 	float pathy = step(0.25, UV.y) * (1.0 - step(0.75, UV.y));  // paths, sand, scree and bog
 	if (detail > 0.0) {
 		vec2 wp = world_pos.xz;
-		if (UV2.y > 0.5) {
-			// a worn edge: one ragged line where the field crosses a half, shared by the tiles either side
+		if (UV2.y > 0.5 && UV2.x > 0.5) {
+			// a worn edge: along the sides marked in UV2.x the grass frays a little way onto the path, raggedly,
+			// and the grass beside a path is trodden a shade darker
 			vec3 other = unpack_colour(UV2.y);
-			float field = UV2.x + (vnoise(wp * 2.6) - 0.5) * 0.3 + (vnoise(wp * 8.5) - 0.5) * 0.12;
-			float worn_side = smoothstep(0.47, 0.53, field);
-			float to_worn = grass * worn_side * level;
-			float to_grass = pathy * (1.0 - worn_side) * level;
-			c = mix(c, other, max(to_worn, to_grass));
-			soft_mark = mix(mix(soft_mark, 0.5, to_worn), 1.0, to_grass);
-			grass = mix(grass * (1.0 - to_worn), 1.0, to_grass);
-			pathy = mix(pathy * (1.0 - to_grass), 1.0, to_worn);
-			// trodden: a little darker just either side of the line
-			float rim = clamp(1.0 - abs(field - 0.5) * 6.0, 0.0, 1.0);
-			c *= 1.0 - rim * 0.09 * level;
+			float mask = floor(UV2.x + 0.5);
+			vec2 lp = fract(local_pos);
+			float d = 1.0;
+			if (mod(mask, 2.0) > 0.5) { d = min(d, lp.y); }
+			if (mod(floor(mask / 2.0), 2.0) > 0.5) { d = min(d, 1.0 - lp.x); }
+			if (mod(floor(mask / 4.0), 2.0) > 0.5) { d = min(d, 1.0 - lp.y); }
+			if (floor(mask / 8.0) > 0.5) { d = min(d, lp.x); }
+			float rag = 0.08 + (vnoise(wp * 3.1) - 0.5) * 0.16 + (vnoise(wp * 9.0) - 0.5) * 0.07;
+			float to_grass = pathy * (1.0 - smoothstep(rag - 0.012, rag + 0.012, d)) * level;
+			c = mix(c, other, to_grass);
+			soft_mark = mix(soft_mark, 1.0, to_grass);
+			grass = mix(grass, 1.0, to_grass);
+			pathy *= 1.0 - to_grass;
+			float trod = 1.0 - smoothstep(0.0, 0.14, d - max(rag, 0.0) * pathy);
+			c *= 1.0 - trod * 0.08 * level;
 		}
 		// soft ground: broad patches of lusher and drier growth, then a fine speckle of tufts and clover
 		float soft = soft_mark * level;
@@ -86,7 +93,7 @@ void fragment() {
 			float blade = vnoise(vec2(wp.x * 13.0, wp.y * 3.0 + vnoise(wp * 2.5) * 1.5));
 			float blade2 = vnoise(vec2(wp.x * 21.0 + 5.0, wp.y * 4.5));
 			float strokes = smoothstep(0.35, 0.85, blade) * 0.6 + smoothstep(0.5, 0.9, blade2) * 0.4;
-			c *= 1.0 + (strokes - 0.42) * 0.2 * g;
+			c *= 1.0 + (strokes - 0.42) * 0.1 * g;
 			c += vec3(0.012, 0.018, 0.004) * smoothstep(0.75, 0.95, blade2) * g;
 		}
 		// paths and sand: a scatter of small stones and a little grit

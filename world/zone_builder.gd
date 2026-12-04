@@ -103,13 +103,14 @@ static func _ground(z: ZoneData, rng: RandomNumberGenerator) -> MeshInstance3D:
 			var cols := []
 			var wears := []
 			var other := wear_partner(z, base, p) if outdoors else 0.0
+			var mask := float(wear_mask(z, p)) if outdoors else 0.0
 			for c in CORNERS:
 				var cc := corner_colour(z, base, p, c) if outdoors else col
 				var ca := a
 				if a > 0.0 and outdoors and not ex.has("deck") and shore_at_land(z, p, c):
 					ca = 0.5  # damp ground at the water's edge (ground.gdshader)
 				cols.append(_paint(cc, x0 + c.x, z0 + c.y, ca))
-				wears.append(Vector2(wear_at(z, p, c) if outdoors else 0.0, other))
+				wears.append(Vector2(mask, other))
 			_ground_quad(st, Vector3(x0, gy, z0), Vector3(x0 + 1, gy, z0), Vector3(x0 + 1, gy, z0 + 1), Vector3(x0, gy, z0 + 1), cols,
 				[corner_ao(occ, z.width, p, Vector2i(0, 0), gy), corner_ao(occ, z.width, p, Vector2i(1, 0), gy),
 				corner_ao(occ, z.width, p, Vector2i(1, 1), gy), corner_ao(occ, z.width, p, Vector2i(0, 1), gy)], soft, wears)
@@ -205,7 +206,7 @@ static func corner_ao(occ: PackedFloat32Array, width: int, p: Vector2i, c: Vecto
 	return clampf(sum * 0.5, 0.0, 1.0)
 
 ## A ground quad like Meshes.quad4, with the baked shade per corner in UV.x and the soft-ground mark in UV.y, and in
-## UV2 the worn-edge field and the packed colour of the ground across the edge (see wear_at and wear_partner).
+## UV2 the worn-edge sides and the packed colour of the ground across the edge (see wear_mask and wear_partner).
 static func _ground_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, cols: Array, aos: Array, soft: float, wears := []) -> void:
 	var n := (c - a).cross(b - a).normalized()
 	var v := [a, b, c, d]
@@ -269,29 +270,27 @@ static func corner_colour(z: ZoneData, base: PackedColorArray, p: Vector2i, c: V
 ## Worn ground: paths and sand that grass meets with a ragged edge rather than a ruled line.
 const WORN := ["path", "sand"]
 
-## The worn-edge field at corner `c` of tile p, for the ground shader: the share of the grass-or-worn tiles meeting
-## there (at about the same height) that are worn. Both tiles on an edge see the same value at their shared corners,
-## so the shader draws one ragged line along it; 0 is all grass, 1 all path.
-static func wear_at(z: ZoneData, p: Vector2i, c: Vector2i) -> float:
+const SIDES := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]  # north, east, south, west
+
+## Which sides of tile p meet the other kind across a grass-and-path edge, as bits (1 north, 2 east, 4 south,
+## 8 west), for the ground shader: a path lets the grass fray in along those sides, and grass is trodden a little
+## darker beside it. 0 for everything else, or a tile with no such edge.
+static func wear_mask(z: ZoneData, p: Vector2i) -> int:
 	var t := z.tile_at(p)
-	var mine := 1.0 if t in WORN else 0.0
-	if t not in WORN and blend_group(t) != "sward":
-		return mine
+	var worn := t in WORN
+	if not worn and blend_group(t) != "sward":
+		return 0
 	var gy := ground_y(z, p)
-	var worn := 0
-	var total := 0
-	for dy in [-1, 0]:
-		for dx in [-1, 0]:
-			var q := Vector2i(p.x + c.x + dx, p.y + c.y + dy)
-			if not z.in_bounds(q) or absf(ground_y(z, q) - gy) > 0.3:
-				continue
-			var u := z.tile_at(q)
-			if u in WORN:
-				worn += 1
-				total += 1
-			elif blend_group(u) == "sward":
-				total += 1
-	return float(worn) / total if total > 0 else mine
+	var mask := 0
+	for i in SIDES.size():
+		var q: Vector2i = p + SIDES[i]
+		if not z.in_bounds(q) or absf(ground_y(z, q) - gy) > 0.3:
+			continue
+		var u := z.tile_at(q)
+		var across: bool = blend_group(u) == "sward" if worn else u in WORN
+		if across:
+			mask |= 1 << i
+	return mask
 
 ## The colour of the ground across a grass-and-path edge, packed into one float (6 bits a channel, exact in UV2): the
 ## mean of the neighbours of the other kind. 0 when there are none (the shader then leaves the tile alone).

@@ -84,7 +84,7 @@ vec3 seasonal(vec3 c) {
 		if (gust > 0.0) {
 			// Medium and High: a bare crown seen from afar is a purple-brown haze of twigs, mottled, darker inside,
 			// with the rime only on the topmost twigs (the old pale grey read as crumpled paper)
-			bare = mix(vec3(0.33, 0.26, 0.24), vec3(0.44, 0.35, 0.28), v_face) * (0.75 + lum * 0.7);
+			bare = mix(vec3(0.3, 0.23, 0.21), vec3(0.4, 0.31, 0.25), v_face) * (0.6 + lum * 0.5);
 			bare = mix(bare, bare * vec3(1.06, 0.98, 1.04), v_tree);
 			rime_amount = 0.3;
 		}

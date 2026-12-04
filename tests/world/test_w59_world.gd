@@ -35,15 +35,14 @@ func test_ground_at_different_heights_does_not_blend() -> void:
 	var base := _base(z)
 	assert_eq(ZoneBuilder.corner_colour(z, base, Vector2i(0, 0), Vector2i(1, 0)), base[0], "a bank keeps its own edge")
 
-func test_worn_edge_field_is_shared_by_both_sides() -> void:
+func test_worn_edges_mark_the_sides_that_meet() -> void:
 	var z := _zone(["..#", "..#", "..#"])
-	var on_grass := ZoneBuilder.wear_at(z, Vector2i(1, 1), Vector2i(1, 0))
-	var on_path := ZoneBuilder.wear_at(z, Vector2i(2, 1), Vector2i(0, 0))
-	assert_near(on_grass, 0.5, 0.001, "half grass, half path at the edge")
-	assert_near(on_path, on_grass, 0.001, "the path sees the same value")
-	assert_near(ZoneBuilder.wear_at(z, Vector2i(0, 1), Vector2i(0, 0)), 0.0, 0.001, "open grass")
-	assert_near(ZoneBuilder.wear_at(z, Vector2i(2, 1), Vector2i(1, 0)), 1.0, 0.001, "the middle of the path")
-	assert_near(ZoneBuilder.wear_at(z, Vector2i(1, 1), Vector2i(0, 0)), 0.0, 0.001, "a tile back from the path")
+	assert_eq(ZoneBuilder.wear_mask(z, Vector2i(1, 1)), 2, "grass with the path to its east")
+	assert_eq(ZoneBuilder.wear_mask(z, Vector2i(2, 1)), 8, "the path with grass to its west")
+	assert_eq(ZoneBuilder.wear_mask(z, Vector2i(0, 1)), 0, "open grass")
+	var narrow := _zone(["...", "###", "..."])
+	assert_eq(ZoneBuilder.wear_mask(narrow, Vector2i(1, 1)), 1 | 4, "a one-tile path frays on both sides, not all over")
+	assert_eq(ZoneBuilder.wear_mask(_zone(["=.", "=."]), Vector2i(0, 0)), 0, "roads keep a kerb")
 
 func test_wear_partner_packs_the_colour_across_the_edge() -> void:
 	var z := _zone(["..#", "..#"])
@@ -75,7 +74,7 @@ func test_ground_mesh_carries_wear_and_damp() -> void:
 	assert_true(uv2.size() > 0, "the ground has a second UV")
 	var edges := 0
 	for v in uv2:
-		if v.y > 0.5 and v.x > 0.4 and v.x < 0.6:
+		if v.y > 0.5 and v.x > 0.5:
 			edges += 1
 	assert_true(edges > 0, "the path's edge is marked")
 	var damp := 0
