@@ -15,7 +15,13 @@ const GROUP := "char_sprite"
 
 ## Medium and High graphics: characters drawn with char_sprite.gdshader (never lost in shadow, a faint rim) and a
 ## firmer shadow at their feet. Set by the overworld from the quality setting; Low leaves the plain sprite.
+## Medium and High: the sun casts each character's own silhouette, so the blob under them is only a faint contact
+## shadow. Low (no sun shadows): the blob is the whole shadow, and the sprite is drawn unshaded (a flat billboard
+## facing away from the sun went dim) under `low_tint`, the time of day's colour, so nobody glows at midnight.
 static var crisp := false
+static var low_tint := Color.WHITE
+const BLOB_LOW := 0.45
+const BLOB_CONTACT := 0.3
 static var _shader: Shader
 
 var facing := "down"
@@ -61,7 +67,7 @@ func setup(sprite_id: String) -> void:
 	m.albedo_texture = _blob_tex()
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = Color(0, 0, 0, 0.45)
+	m.albedo_color = Color(0, 0, 0, BLOB_LOW)
 	blob.material_override = m
 	blob.position = Vector3(0, 0.02, 0)
 	blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -95,10 +101,21 @@ func set_crisp(on: bool) -> void:
 		m.set_shader_parameter("tex", texture)
 	else:
 		material_override = null
+	shaded = on  # only matters on Low: the shader material lights itself
+	modulate = Color.WHITE if on else low_tint
 	if _blob:
 		var bm := _blob.material_override as StandardMaterial3D
-		bm.albedo_color = Color(0, 0, 0, 0.55 if on else 0.45)
-		_blob.scale = Vector3(0.9, 1, 0.9) if on else Vector3.ONE
+		bm.albedo_color = Color(0, 0, 0, BLOB_CONTACT if on else BLOB_LOW)
+		_blob.scale = Vector3(0.8, 1, 0.8) if on else Vector3.ONE
+
+## Low: every plain sprite takes the time of day's colour (SkyAndLight calls this when it changes).
+static func tint_all(tree: SceneTree, c: Color) -> void:
+	if c == low_tint:
+		return
+	low_tint = c
+	if tree and not crisp:
+		for s in tree.get_nodes_in_group(GROUP):
+			(s as CharSprite).modulate = c
 
 ## An uncommon coat on a creature standing in the world (follower, garden visitors); "" leaves it as it is.
 func set_coat(variant: String) -> void:
