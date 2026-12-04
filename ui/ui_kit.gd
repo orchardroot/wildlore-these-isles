@@ -20,7 +20,7 @@ static func box(bg: Color, border := Color(0, 0, 0, 0), bw := 0, radius := 6, ma
 	s.set_border_width_all(bw)
 	s.set_corner_radius_all(radius)
 	s.set_content_margin_all(margin)
-	s.anti_aliasing = false
+	s.anti_aliasing = true  # boxes scale with the window: smooth rounded corners (#166)
 	return s
 
 static func label(text: String, size := 28, colour := CREAM) -> Label:
@@ -48,7 +48,7 @@ static func big_text() -> bool:
 static func largest() -> bool:
 	return Settings.text_size == "largest"
 
-## The font menus draw with: the Readable font when that setting is on (ui/theme.tres), else Godot's default.
+## The font menus draw with: the Readable font when that setting is on (ui/theme.tres), else the UI font (Source Sans 3).
 ## Measure with this, never ThemeDB.fallback_font, or the Readable font's wider letters overrun the sums.
 static func font() -> Font:
 	var t: Theme = load("res://ui/theme.tres")

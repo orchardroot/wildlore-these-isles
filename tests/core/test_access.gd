@@ -13,7 +13,7 @@ func test_theme_takes_size_and_font() -> void:
 	assert_true(t.default_font != null)
 	Access.apply_theme(t, "normal", false)
 	assert_eq(t.default_font_size, 28)
-	assert_true(t.default_font == null)
+	assert_eq(t.default_font.resource_path, Access.UI_FONT_PATH, "the usual interface font")
 
 func test_settings_round_trip_and_bad_value() -> void:
 	var saved := Settings.path
@@ -48,4 +48,4 @@ func test_the_readable_font_outlives_the_first_load() -> void:
 	assert_true(th.has_default_font(), "the Readable font is still on the theme when a screen loads it")
 	Settings.readable_font = false
 	Settings.apply_access()
-	assert_false((load("res://ui/theme.tres") as Theme).has_default_font(), "and off again")
+	assert_eq((load("res://ui/theme.tres") as Theme).default_font.resource_path, Access.UI_FONT_PATH, "and back to the usual face")
