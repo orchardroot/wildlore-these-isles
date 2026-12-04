@@ -8,6 +8,13 @@ GODOT="$("$ROOT/tools/get_godot.sh")" || exit 1
 OUT="$1"; shift
 DELAY="${1:-6}"; [ $# -gt 0 ] && shift
 cd "$ROOT"
+# one windowed Godot at a time across worktrees (the iMac fan, and the owner may be playing)
+SLOCK="${TMPDIR:-/tmp}/wildlore_shot.lock"
+until mkdir "$SLOCK" 2>/dev/null; do
+	[ -n "$(find "$SLOCK" -maxdepth 0 -mmin +5 2>/dev/null)" ] && rmdir "$SLOCK" 2>/dev/null
+	sleep 3
+done
+trap 'rmdir "$SLOCK" 2>/dev/null' EXIT
 case "$OUT" in /*) ;; *) OUT="$ROOT/$OUT" ;; esac
 ARGS=(--audio-driver Dummy --position 0,-4000 --path "$ROOT" -- --quiet-window --shot="$OUT" --shot-delay="$DELAY" "$@")
 APP="${GODOT%/Contents/MacOS/*}"
