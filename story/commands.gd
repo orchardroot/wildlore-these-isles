@@ -235,6 +235,12 @@ func _exec(c: Dictionary) -> void:
 			await LadderSportRun.new(self).wrestling(c)
 		"crab_comp":
 			await PubSportRun.new(self).crab_comp(c)
+		"detect":
+			await FindsRun.new(self).detect(c)  # w59: metal detecting (data/finds.json)
+		"fossil":
+			await FindsRun.new(self).fossil(c)
+		"museum":
+			await FindsRun.new(self).museum(c)
 		"bowls":
 			await GreenRun.new(self).bowls(c)
 		"skim":
