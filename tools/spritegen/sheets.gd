@@ -28,6 +28,12 @@ static func _grid(cells: Array, cw: int, ch: int, cols: int, scale: int) -> Imag
 		out.blend_rect(sc, Rect2i(0, 0, sc.get_width(), sc.get_height()), Vector2i(cx, cy))
 	return out
 
+## The first frame of a creature sheet (frames are square: as wide as the sheet is tall).
+static func _frame(path: String) -> Image:
+	var sheet := _load(path)
+	var fp := sheet.get_height()
+	return sheet.get_region(Rect2i(0, 0, mini(fp, sheet.get_width()), fp))
+
 static func creatures(ids: Array, which: String) -> Image:
 	var cells: Array = []
 	for id in ids:
@@ -35,13 +41,12 @@ static func creatures(ids: Array, which: String) -> Image:
 			"icon":
 				cells.append(_load("res://art/sprites/creatures/%s_icon.png" % id))
 			_:
-				var sheet := _load("res://art/sprites/creatures/%s_%s.png" % [id, which])
-				var fr := Image.create(96, 96, false, Image.FORMAT_RGBA8)
-				fr.blit_rect(sheet, Rect2i(0, 0, 96, 96), Vector2i(0, 0))
-				cells.append(fr)
-	if which == "icon":
-		return _grid(cells, 32, 32, 7, 3)
-	return _grid(cells, 96, 96, 6 if which == "front" else 6, 2)
+				cells.append(_frame("res://art/sprites/creatures/%s_%s.png" % [id, which]))
+	if which == "icon":  # 64 px icons (Creature.ICON) at 2x, old 32 px ones at 3x: about the same on the sheet
+		var ip: int = cells[0].get_height() if not cells.is_empty() else 32
+		return _grid(cells, ip, ip, 10, 2 if ip > 32 else 3)
+	var fp: int = cells[0].get_height() if not cells.is_empty() else 96
+	return _grid(cells, fp, fp, 6, maxi(1, 192 / fp))
 
 static func chars(ids: Array, scale := 2, cols := 6) -> Image:
 	var cells: Array = []
@@ -54,19 +59,15 @@ static func preview(ids: Array, scale: int) -> Image:
 	var cells: Array = []
 	for id in ids:
 		for which in ["front", "back"]:
-			var sheet := _load("res://art/sprites/creatures/%s_%s.png" % [id, which])
-			var fr := Image.create(96, 96, false, Image.FORMAT_RGBA8)
-			fr.blit_rect(sheet, Rect2i(0, 0, 96, 96), Vector2i(0, 0))
-			cells.append(fr)
-	return _grid(cells, 96, 96, 4, scale)
+			cells.append(_frame("res://art/sprites/creatures/%s_%s.png" % [id, which]))
+	var fp: int = cells[0].get_height() if not cells.is_empty() else 96
+	return _grid(cells, fp, fp, 4, maxi(1, scale * 96 / fp))
 
 ## Fronts and backs side by side (first frame each), `cols` pairs per row. Used to check back views.
 static func pairs(ids: Array, scale := 2, cols := 4) -> Image:
 	var cells: Array = []
 	for id in ids:
 		for which in ["front", "back"]:
-			var sheet := _load("res://art/sprites/creatures/%s_%s.png" % [id, which])
-			var fr := Image.create(96, 96, false, Image.FORMAT_RGBA8)
-			fr.blit_rect(sheet, Rect2i(0, 0, 96, 96), Vector2i(0, 0))
-			cells.append(fr)
-	return _grid(cells, 96, 96, cols * 2, scale)
+			cells.append(_frame("res://art/sprites/creatures/%s_%s.png" % [id, which]))
+	var fp: int = cells[0].get_height() if not cells.is_empty() else 96
+	return _grid(cells, fp, fp, cols * 2, maxi(1, scale * 96 / fp))

@@ -255,8 +255,8 @@ static func _vn(x: float, y: float, s: int) -> float:
 ## metal also get a part that follows each layer's dome, added in paint().
 static func _coat_tex(coat: int, fx: float, fy: float, sd: int) -> float:
 	match coat:
-		1:  # fur: short strokes, a little slanted, tapering at both ends
-			var dx := 0.12
+		1:  # fur: short strokes, tapering at both ends, lying in slowly turning clumps
+			var dx := (_vn(fx * 0.07, fy * 0.07, sd + 21) - 0.5) * 1.6
 			var il := 1.0 / sqrt(dx * dx + 1.0)
 			var a := (fx - fy * dx) * il * 1.05
 			var b := (fx * dx + fy) * il * 0.27
@@ -266,7 +266,7 @@ static func _coat_tex(coat: int, fx: float, fy: float, sd: int) -> float:
 			var fb := jb - floorf(jb)
 			var prof := 1.0 - absf(fa * 2.0 - 1.0)
 			var v := _h(ia, int(floor(jb)), sd) * 2.0 - 1.0
-			return v * prof * sin(fb * PI) * 1.2 + (_vn(fx * 0.18, fy * 0.18, sd + 3) - 0.5) * 0.6
+			return v * prof * sin(fb * PI) * 1.05 + (_vn(fx * 0.18, fy * 0.18, sd + 3) - 0.5) * 0.7
 		2, 3:  # feathers and scales: overlapping rounded tips in offset rows, each upper row lying over the one below
 			var p := 5.2 if coat == 2 else 2.8
 			var rowh := p * 0.5
