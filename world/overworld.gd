@@ -268,6 +268,7 @@ func _build_zone_node() -> void:
 	Viaduct.dress(zone, _zone_node)  # railway viaducts striding across (Castlefield)
 	OccluderFade.dress(zone, _zone_node, player)  # buildings between the camera and you go see-through
 	PoiScene.dress(zone, _zone_node, Game.data, self)  # question marks: dens, camps, stones, caches
+	SummitScene.dress(zone, _zone_node, Game.data)  # w59: trig points and cairns on the tops, to bag the hill
 	FieldSpot.dress(zone, _zone_node, Game.data, self)  # field pieces: a gap in a wall, sheep at a gate, a molehill
 	FlotsamScene.dress(zone, _zone_node, Game.data)  # crates, pots, bottles and island caches only the coracle reaches (w54)
 	Forage.dress(zone, _zone_node, Game.data)  # hedgerow pickings and crafting benches
@@ -541,6 +542,8 @@ func interact(p: Vector2i) -> void:
 	if await LooksMirror.interact(self, p):  # a mirror: the Wardrobe, hair included
 		return
 	if await PoiScene.interact(self, p):  # a den, camp, stone or cache on a route
+		return
+	if await SummitScene.interact(self, p):  # w59: a trig point or cairn on a top: bag the hill
 		return
 	if await FieldSpot.interact(self, p):  # a field piece's nook (wave 48)
 		return
