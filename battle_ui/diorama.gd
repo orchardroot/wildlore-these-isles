@@ -366,12 +366,13 @@ func _hills() -> void:
 	var cols := {"grass": Color("8bb36a"), "forest": Color("476f4a"), "moor": Color("8a7d94"), "town": Color("8fa27a"), "water": Color("7da07a"),
 		"city": Color("8a8f8a"), "bog": Color("6f6a45"), "mountain": Color("6f7a6a"), "quarry": Color("5f6670"), "castle": Color("7fa060"), "valley": Color("5f8f4a")}
 	var base: Color = cols.get(stage, Color("8bb36a"))
+	var low := BattleBackdrop.has_scenery(stage, Settings.quality)  # sit lower, so the far scenery shows over them
 	var st := _st()
 	for i in 22:
 		var t := deg_to_rad(lerpf(-190.0, 10.0, i / 21.0)) + _rng.randf_range(-0.05, 0.05)
 		var d := _rng.randf_range(17.0, 25.0)
-		var c := Vector3(cos(t) * d, -2.4, sin(t) * d * 0.7 - 6.0)
-		var r := Vector3(_rng.randf_range(5, 8), _rng.randf_range(1.8, 3.4), _rng.randf_range(5, 8))
+		var c := Vector3(cos(t) * d, -3.4 if low else -2.4, sin(t) * d * 0.7 - 6.0)
+		var r := Vector3(_rng.randf_range(5, 8), _rng.randf_range(1.8, 3.4) * (0.75 if low else 1.0), _rng.randf_range(5, 8))
 		Meshes.blob(st, c, r, base.darkened(0.22).lerp(Color("9fb4c8"), 0.06 * (i % 3)), _rng, 0.12)
 	var hazed := land != null and BattleBackdrop.has_scenery(stage, Settings.quality)
 	var mi := _commit(st, land.mat if hazed else Meshes.solid, null, false)

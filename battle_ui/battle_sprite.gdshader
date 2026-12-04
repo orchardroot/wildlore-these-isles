@@ -32,10 +32,12 @@ void vertex() {
 	float h = 1.0 - UV.y;
 	float side = sin(TIME * sway_speed + phase) * sway * h * h + lean * h;
 	VERTEX.x += side * 2.2;  // the quad is 2.2 units tall in its own space (CreatureActor.HEIGHT)
+	// faces the main camera in every pass: turned to the sun in the shadow pass it would cut through itself and
+	// shade half the creature
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
-		vec4(normalize(cross(vec3(0.0, 1.0, 0.0), INV_VIEW_MATRIX[2].xyz)), 0.0),
+		vec4(normalize(cross(vec3(0.0, 1.0, 0.0), MAIN_CAM_INV_VIEW_MATRIX[2].xyz)), 0.0),
 		vec4(0.0, 1.0, 0.0, 0.0),
-		vec4(normalize(cross(INV_VIEW_MATRIX[0].xyz, vec3(0.0, 1.0, 0.0))), 0.0),
+		vec4(normalize(cross(MAIN_CAM_INV_VIEW_MATRIX[0].xyz, vec3(0.0, 1.0, 0.0))), 0.0),
 		MODEL_MATRIX[3]);
 	MODELVIEW_MATRIX = MODELVIEW_MATRIX * mat4(
 		vec4(length(MODEL_MATRIX[0].xyz), 0.0, 0.0, 0.0),
