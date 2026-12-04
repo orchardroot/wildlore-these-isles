@@ -138,8 +138,8 @@ void fragment() {
 		vec2 inner = fract(world_pos.xz * 2.5) - 0.5 - (vec2(hash(cell + 1.7), hash(cell + 3.1)) - 0.5) * 0.4;
 		float t = fract(TIME * 0.9 + hash(cell));
 		float ring = (1.0 - smoothstep(0.0, 0.045, abs(length(inner) - t * 0.42))) * (1.0 - t);
-		c = mix(c, c * 0.62, puddle * 0.8);
-		c += vec3(0.1, 0.11, 0.12) * ring * wet * max(puddle, hard * 0.4);
+		c = mix(c, c * 0.8 + vec3(0.02, 0.026, 0.036), puddle * 0.8);
+		c += vec3(0.14, 0.15, 0.17) * ring * wet * max(puddle, hard * 0.4);
 		rough = mix(rough, 0.06, puddle);
 		spec = mix(spec, 0.8, puddle);
 	}
