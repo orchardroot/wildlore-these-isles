@@ -24,7 +24,7 @@ var walking := false
 var walk_rate := WALK_RATE
 var _idle_t := 0.0
 var _base_offset := Vector2.ZERO
-var _single := false   # "creature:<id>": a wild creature standing in the world, drawn from its 2-frame icon
+var _single := false   # "creature:<id>": a wild creature standing in the world, drawn from its icon
 var _blob: MeshInstance3D
 
 func setup(sprite_id: String) -> void:
@@ -34,22 +34,25 @@ func setup(sprite_id: String) -> void:
 	texture = load(path) if ResourceLoader.exists(path) else _fallback()
 	hframes = 3
 	vframes = 4
+	var icon_px := 32.0
 	if sprite_id.begins_with("creature:"):
 		var cpath := "res://art/sprites/creatures/%s_icon.png" % sprite_id.substr(9)
 		if ResourceLoader.exists(cpath):
 			texture = load(cpath)
 			_single = true
-			hframes = maxi(1, texture.get_width() / 32)
+			icon_px = float(maxi(1, texture.get_height()))  # 64 px icons (32 for old art): one tile tall either way
+			hframes = maxi(1, texture.get_width() / int(icon_px))
 			vframes = 1
-	pixel_size = 1.0 / 32.0
+	pixel_size = 1.0 / icon_px
 	billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-	texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	# a 64 px creature icon is filtered (it is drawn smaller than it is); 32 px pixel art stays crisp
+	texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if icon_px > 32.0 else BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	shaded = true
 	double_sided = true
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	centered = true
-	offset = Vector2(0, 16) if _single else Vector2(0, 24)
+	offset = Vector2(0, icon_px * 0.5) if _single else Vector2(0, 24)
 	_base_offset = offset
 	_apply()
 	var blob := MeshInstance3D.new()

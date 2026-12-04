@@ -46,7 +46,7 @@ func test_every_kind_has_the_right_size() -> void:
 	var c := _hybrid()
 	assert_eq(GeneArt.texture(c, "front").get_size(), Vector2(SpriteCreature.SIZE * SpriteCreature.SCALE * 2, SpriteCreature.SIZE * SpriteCreature.SCALE))
 	assert_eq(GeneArt.texture(c, "back").get_size(), Vector2(SpriteCreature.SIZE * SpriteCreature.SCALE * 2, SpriteCreature.SIZE * SpriteCreature.SCALE))
-	assert_eq(GeneArt.texture(c, "icon").get_size(), Vector2(32, 32))
+	assert_eq(GeneArt.texture(c, "icon").get_size(), Vector2(SpriteCreature.ICON, SpriteCreature.ICON))
 
 func test_blend_is_deterministic_and_not_empty() -> void:
 	var c := _hybrid()

@@ -1,8 +1,8 @@
 class_name AnimSprite
 extends TextureRect
 ## A creature front sprite (two idle frames) or icon at an integer scale of its 96 (or 32) px size. Never crashes on
-## missing art. Front sheets are drawn at a higher resolution than they show (see tools/spritegen/creature.gd), so
-## they are filtered smoothly; icons stay crisp.
+## missing art. Sheets and icons drawn at a higher resolution than they show (see tools/spritegen/creature.gd: 384 px
+## sheets, 64 px icons) are filtered smoothly; old 32 px art stays crisp.
 
 const PLACEHOLDER_FRONT := "res://art/sprites/creatures/_placeholder_front.png"
 const PLACEHOLDER_ICON := "res://art/sprites/creatures/_placeholder_icon.png"
@@ -48,6 +48,8 @@ func show_species(id: String, kind := "front", scale_factor := 2, as_silhouette 
 			a.region = Rect2(i * fp, 0, fp, fp)
 			_frames.append(a)
 	else:
+		if sheet.get_height() > _px:
+			texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		_frames.append(sheet)
 	_frame = 0
 	texture = _frames[0]

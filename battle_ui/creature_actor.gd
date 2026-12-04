@@ -75,7 +75,8 @@ func show_creature(c: Creature, is_back: bool) -> void:
 	shadow.visible = true
 
 ## Sizes the billboard to its sheet: the same height in the world whatever the sheet's resolution. A fine
-## (anti-aliased) sheet is filtered smoothly with soft alpha edges; an old 96 px one stays crisp.
+## (anti-aliased) sheet is filtered smoothly with mipmaps (it is drawn smaller than it is, and thin spines would
+## sparkle) and soft alpha edges; an old 96 px one stays crisp.
 func fit_sheet() -> void:
 	if sprite == null or sprite.texture == null:
 		return
@@ -83,7 +84,7 @@ func fit_sheet() -> void:
 	sprite.pixel_size = HEIGHT / fp
 	sprite.offset = Vector2(0, fp * 0.5)
 	var fine := fp > 96.0
-	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR if fine else BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if fine else BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS if fine else SpriteBase3D.ALPHA_CUT_DISCARD
 
 func _process(delta: float) -> void:

@@ -12,7 +12,7 @@ static func walk(parent: Control) -> void:
 		return
 	var cat := TextureRect.new()
 	cat.texture = load(ICON)
-	cat.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cat.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	cat.stretch_mode = TextureRect.STRETCH_SCALE
 	cat.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	cat.custom_minimum_size = Vector2(SIZE, SIZE)

@@ -92,7 +92,7 @@ func _build() -> void:
 		for k in 3:
 			var tr := TextureRect.new()
 			tr.texture = _icons[i]
-			tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			tr.custom_minimum_size = Vector2(36, 36)
 			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			icons.add_child(tr)
@@ -102,7 +102,7 @@ func _build() -> void:
 	for k in 2:
 		var tr := TextureRect.new()
 		tr.texture = _icons[0]
-		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		tr.custom_minimum_size = Vector2(36, 36)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		two.add_child(tr)
