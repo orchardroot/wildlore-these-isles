@@ -183,7 +183,7 @@ func test_render_cache_hits_by_recipe_content() -> void:
 	LookArt.clear_cache()
 	var t1 := LookArt.texture(r1)
 	assert_true(t1 is ImageTexture)
-	assert_eq(t1.get_width(), 96)
+	assert_eq(t1.get_width(), 224)  # 7 columns of 32 since wave 59
 	assert_eq(t1.get_height(), 192)
 	assert_true(LookArt.texture(r2) == t1, "an equal recipe is the same texture")
 	assert_eq(LookArt.renders, 1, "painted once")

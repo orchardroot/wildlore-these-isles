@@ -54,7 +54,7 @@ func _portrait(k: String) -> TextureRect:
 		var sheet: Texture2D = load(path)
 		var a := AtlasTexture.new()
 		a.atlas = sheet
-		var fw := sheet.get_width() / 3.0
+		var fw := 32.0  # a frame is 32x48 whatever the sheet's width (7 columns since wave 59)
 		var fh := sheet.get_height() / 4.0
 		a.region = Rect2(0, 0, fw, fh)
 		tr.texture = a
