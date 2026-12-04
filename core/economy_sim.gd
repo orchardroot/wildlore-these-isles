@@ -119,7 +119,7 @@ static func dailies(badges: int) -> Dictionary:
 static func champions_pay(badges: int) -> float:
 	return float(RouteChampions.weekly_pay(_par_for(badges, 0))) / 7.0
 
-## Once-only lumps: the Gazetteer's milestones, the Visitors' Book, the quiz league. Paid as the badges come in.
+## Once-only lumps: the Gazetteer's milestones, the Visitors' Book, the quiz league, the finds museum. Paid as the badges come in.
 static func lump_total() -> float:
 	var t := 0.0
 	for m in Gazetteer.MILESTONES:
@@ -128,6 +128,7 @@ static func lump_total() -> float:
 	var ql := QuizLeague.cfg()
 	t += float(ql.get("title_prize", 0)) * 3 + float(ql.get("cup_prize", 0))
 	t += float(Wants.visit_asks_total())   # residents' sightings and photographs, once each (wave 53)
+	t += Finds.money_total()   # museum thank-yous and the finder's share of every hoard (wave 59)
 	return t
 
 # --- the Trade Ledger ---
