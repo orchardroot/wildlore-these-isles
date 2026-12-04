@@ -69,7 +69,7 @@ func _ready() -> void:
 func _apply_quality() -> void:
 	_tilt.visible = Settings.quality != "low"
 	sky.apply_quality(Settings.quality)
-	get_viewport().msaa_3d = Viewport.MSAA_2X if Settings.quality == "high" else Viewport.MSAA_DISABLED
+	get_viewport().msaa_3d = SkyAndLight.msaa_for(Settings.quality)  # Medium 2x, High 4x
 	for il in get_tree().get_nodes_in_group(InteriorLight.GROUP):
 		il.apply(Settings.quality)
 	CharSprite.set_crisp_all(get_tree(), Settings.quality != "low")
