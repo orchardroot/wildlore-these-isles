@@ -1,4 +1,4 @@
-{"id": "bran",
+{"id": "bran", "finish": {"coat": "feather", "types": ["gale", "night"], "mood": "fierce"},
  "palette": {"k": "#1c1c30", "k2": "#0c0c1a", "k3": "#3a4272", "k4": "#5a6aa8", "sil": "#dce4f0", "sil2": "#9aa8c4", "sil3": "#ffffff", "beak": "#2a2a38", "beak2": "#4a4a5e", "eye": "#f4e8a0", "ink": "#06060c", "talon": "#6a6a78", "stone": "#8a8a90", "stone2": "#5e5e66", "gold": "#f0d060"},
  "layers": [
   {"shape": "rect", "at": [48, 92], "size": [60, 10], "colour": "stone", "round": 2},

@@ -1,5 +1,5 @@
 {
- "id": "cailleach",
+ "id": "cailleach", "finish": {"coat": "cloth", "types": ["frost", "tide"], "mood": "bold"},
  "palette": {
   "plaid": "#eef2f6",
   "plaid2": "#b8cde0",

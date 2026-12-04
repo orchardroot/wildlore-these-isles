@@ -1,5 +1,5 @@
 {
- "id": "bathlet",
+ "id": "bathlet", "finish": {"coat": "stone", "types": ["stone", "tide"], "mood": "gentle"},
  "palette": {
   "g": "#a8a094",
   "g2": "#c4bcae",

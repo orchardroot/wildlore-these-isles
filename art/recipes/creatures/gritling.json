@@ -1,4 +1,4 @@
-{"id": "gritling",
+{"id": "gritling", "finish": {"coat": "stone", "types": ["stone"], "mood": "gentle"},
  "palette": {"grit": "#c4a880", "grit2": "#8a6c52", "light": "#ecdcb4", "hole": "#3e382e", "moss": "#68903a", "moss2": "#9cc455", "heather": "#c050d0", "glow": "#60f4e8"},
  "layers": [
   {"shape": "rect", "at": [35, 88], "size": [20, 11], "round": 3, "colour": "grit2", "mirror": true, "pattern": "speckle", "pcolour": "grit", "density": 16},

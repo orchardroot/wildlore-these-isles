@@ -1,4 +1,4 @@
-{"id": "lindwight",
+{"id": "lindwight", "finish": {"coat": "skin", "types": ["bog", "spirit"], "mood": "bold"},
  "palette": {"hide": "#7a5236", "hide2": "#5a3a24", "peat": "#4a3222", "moss": "#4e7a34", "moss2": "#86ac4c", "beard": "#8a4a22", "fox": "#d06a2c", "fox2": "#f4e8d8", "pool": "#2e2a1c", "pool2": "#5a5a3a", "wisp": "#d8f4b8", "wisp2": "#a8e080", "ink": "#180e08", "eye": "#d8f4b8"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [86, 12], "colour": "pool", "rim": false, "pattern": "speckle", "pcolour": "pool2", "density": 20},

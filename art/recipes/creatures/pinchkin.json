@@ -1,4 +1,4 @@
-{"id": "pinchkin",
+{"id": "pinchkin", "finish": {"coat": "shell", "types": ["tide", "stone"], "mood": "gentle"},
  "palette": {"shell": "#6a8a4a", "shell2": "#44602e", "under": "#c8cc98", "claw": "#8aa458", "tip": "#e8eac0", "leg": "#587a3c", "ink": "#1a2214", "blush": "#f0a898", "sand": "#e0d2a0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [90, 8], "colour": "sand", "rim": false, "shade": false},

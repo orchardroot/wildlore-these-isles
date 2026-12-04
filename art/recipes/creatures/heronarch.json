@@ -1,4 +1,4 @@
-{"id": "heronarch",
+{"id": "heronarch", "finish": {"coat": "feather", "types": ["brook", "gale"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[36, 52], [28, 80], [34, 70], [40, 90], [46, 76], [48, 92], [50, 76], [56, 90], [62, 70], [68, 80], [60, 52]], "colour": "#a4acb8", "back_only": true},
   {"shape": "line", "points": [[42, 76], [42, 94]], "width": 2.5, "colour": "#b8a860", "mirror": true},

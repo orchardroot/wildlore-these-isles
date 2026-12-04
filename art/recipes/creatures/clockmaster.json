@@ -1,4 +1,4 @@
-{"id": "clockmaster",
+{"id": "clockmaster", "finish": {"coat": "plant", "types": ["hedgerow", "gale"], "mood": "fierce"},
  "palette": {"fluff": "#f4f6f8", "fluff2": "#bcc8d4", "stem": "#4a9a3a", "dial": "#faf2d8", "hand": "#2a2420", "seed": "#e8ecf0"},
  "layers": [
   {"shape": "line", "points": [[48, 96], [46, 76], [50, 64]], "width": 5, "colour": "stem"},

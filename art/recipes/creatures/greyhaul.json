@@ -1,4 +1,4 @@
-{"id": "greyhaul",
+{"id": "greyhaul", "finish": {"coat": "skin", "types": ["tide"], "mood": "bold"},
  "palette": {"fur": "#7c7e88", "fur2": "#555763", "belly": "#b8b8bc", "dark": "#33333e", "nose": "#18141c", "whisk": "#e8e8ee", "rock": "#8a8478", "rock2": "#5e594e", "weed": "#4a7a3c", "wave": "#6ab8d8", "wave2": "#b4e4f2", "scar": "#b88a8a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [94, 20], "colour": "rock", "pattern": "speckle", "pcolour": "rock2", "density": 12},

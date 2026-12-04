@@ -1,4 +1,4 @@
-{"id": "forcelet",
+{"id": "forcelet", "finish": {"coat": "plant", "types": ["hearth", "hedgerow"], "mood": "gentle"},
  "palette": {"stalk": "#f6c4cc", "stalk2": "#e07a90", "base": "#f2c8c8", "leaf": "#ecd858", "leaf2": "#c8b030", "wax": "#fbf2dc", "wax2": "#d8c8a0", "flame": "#ffb030", "core": "#fff4b0", "ink": "#3a1820", "blush": "#ee8090", "soil": "#3a2a20", "soil2": "#5a4430"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [56, 9], "colour": "soil", "rim": false, "pattern": "speckle", "pcolour": "soil2", "density": 45},

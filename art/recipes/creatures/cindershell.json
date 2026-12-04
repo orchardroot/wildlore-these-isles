@@ -1,5 +1,5 @@
 {
- "id": "cindershell",
+ "id": "cindershell", "finish": {"coat": "shell", "types": ["tide", "hearth"], "mood": "gentle"},
  "palette": {
   "shell": "#4c6a38",
   "shell2": "#7a9a4c",

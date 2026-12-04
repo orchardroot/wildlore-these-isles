@@ -1,4 +1,4 @@
-{"id": "duneskink",
+{"id": "duneskink", "finish": {"coat": "scale", "types": ["stone", "hearth"], "mood": "bold"},
  "anim": "squash", "bob": 2,
  "palette": {"sand": "#c8a470", "sand2": "#e0c48e", "green": "#8cae48", "green2": "#648a30", "belly": "#f4dca8", "brown": "#6a4a2c", "ember": "#f0702a", "ember2": "#ffc040", "dune": "#e6d4a0", "dune2": "#caa86c", "claw": "#3e2e20", "ink": "#2a1e14"},
  "layers": [

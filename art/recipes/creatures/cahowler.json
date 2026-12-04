@@ -1,4 +1,4 @@
-{"id": "cahowler",
+{"id": "cahowler", "finish": {"coat": "feather", "types": ["spirit", "gale"], "mood": "fierce"},
  "palette": {"d": "#313746", "d2": "#505a70", "w": "#e4e6ea", "bk": "#21232a", "pk": "#ce9ca4", "gl": "#abd5ea", "soil": "#70543a", "soil2": "#90714f"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 89.7], "size": [62.6, 10.8], "colour": "soil", "rim": false, "pattern": "speckle", "pcolour": "soil2", "density": 40},

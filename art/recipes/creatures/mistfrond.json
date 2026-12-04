@@ -1,5 +1,5 @@
 {
- "id": "mistfrond",
+ "id": "mistfrond", "finish": {"coat": "plant", "types": ["hedgerow", "fae"], "mood": "fierce"},
  "palette": {
   "frond": "#4c9a52",
   "frond2": "#8cc860",

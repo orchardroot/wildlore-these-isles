@@ -1,4 +1,4 @@
-{"id": "spatelord",
+{"id": "spatelord", "finish": {"coat": "fur", "types": ["brook", "night"], "mood": "fierce"},
  "palette": {"fur": "#3e4366", "fur2": "#2a2d4a", "belly": "#6f759e", "nose": "#14121c", "whisk": "#e8ecff", "moon": "#ffe9a0", "eyec": "#ffd84a", "spade": "#2f3355", "claw": "#f0f0f8"},
  "layers": [
   {"shape": "ellipse", "at": [80, 66], "size": [26, 40], "colour": "spade", "angle": 20, "front_only": true},

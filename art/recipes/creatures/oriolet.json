@@ -1,5 +1,5 @@
 {
- "id": "oriolet",
+ "id": "oriolet", "finish": {"coat": "feather", "types": ["gale", "hearth"], "mood": "bold"},
  "palette": {
   "y": "#f4c820",
   "y2": "#fbe46a",

@@ -1,4 +1,4 @@
-{"id": "husk",
+{"id": "husk", "finish": {"coat": "shell", "types": ["bog"], "mood": "bold"},
  "palette": {"case": "#a47a50", "case2": "#6e4a2c", "hi": "#d8b078", "horn": "#4a3220", "slit": "#1a0e08", "glow": "#f8e890"},
  "layers": [
   {"shape": "poly", "points": [[36, 22], [30, 6], [42, 16]], "colour": "horn", "rim": false},

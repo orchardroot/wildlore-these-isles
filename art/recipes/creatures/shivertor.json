@@ -1,4 +1,4 @@
-{"id": "shivertor",
+{"id": "shivertor", "finish": {"coat": "stone", "types": ["stone", "fae"], "mood": "fierce"},
  "palette": {"shale": "#76695e", "shale2": "#564a42", "sand": "#a8927a", "grass": "#5e8236", "grass2": "#86a64c", "bj1": "#6a3c8c", "bj2": "#3c5cb0", "bj3": "#e8c048", "ink": "#1c1612", "eye": "#c8a8f0"},
  "layers": [
   {"shape": "ellipse", "at": [16, 78], "size": [22, 20], "colour": "shale", "mirror": true, "pattern": "stripes", "pcolour": "shale2", "period": 5, "pangle": 96},

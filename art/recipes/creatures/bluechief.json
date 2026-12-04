@@ -1,4 +1,4 @@
-{"id": "bluechief",
+{"id": "bluechief", "finish": {"coat": "skin", "types": ["tide", "storm"], "mood": "bold"},
  "anim": "shift",
  "bob": 3,
  "palette": {"bl": "#2356ba", "bl2": "#183a8e", "hl": "#5386de", "hair": "#77b0ea", "foam": "#e4eef2", "wave": "#18549e", "wave2": "#458bc6", "wave3": "#0e3b76", "ink": "#061640", "eye": "#eaf2f5", "tooth": "#f1ece0", "bolt": "#f2dc62"},

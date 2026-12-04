@@ -1,4 +1,4 @@
-{"id": "severnshock",
+{"id": "severnshock", "finish": {"coat": "scale", "types": ["storm", "brook"], "mood": "bold"},
  "anim": "squash", "bob": 2,
  "palette": {"skin": "#4a5a42", "skin2": "#2e3a2c", "belly": "#e8c840", "fin": "#6a7a4a", "ink": "#14180f", "bolt": "#ffe84a", "bolt2": "#fffbc0", "indigo": "#3a3a8a", "water": "#3a78a8", "water2": "#8cc4dc", "eye": "#ffe040"},
  "layers": [

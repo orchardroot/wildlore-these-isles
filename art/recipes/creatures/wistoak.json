@@ -1,4 +1,4 @@
-{"id": "wistoak",
+{"id": "wistoak", "finish": {"coat": "wood", "types": ["spirit", "bog"], "mood": "bold"},
  "palette": {"granite": "#a09c92", "granite2": "#7c786e", "bark": "#6a5a48", "bark2": "#4e4236", "moss": "#5a7a2e", "moss2": "#86a446", "leaf": "#3e5e2a", "leaf2": "#587a34", "lichen": "#c4d0a4", "wisp": "#d4e8de", "ink": "#1e1a14", "eye": "#e8fff0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 89], "size": [86, 10], "colour": "moss", "rim": false, "pattern": "speckle", "pcolour": "moss2", "density": 40},

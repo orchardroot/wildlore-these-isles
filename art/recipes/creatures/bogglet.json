@@ -1,4 +1,4 @@
-{"id": "bogglet",
+{"id": "bogglet", "finish": {"coat": "fur", "types": ["spirit", "hearth"], "mood": "gentle"},
  "palette": {"soot": "#3c3238", "soot2": "#5c4c50", "smoke": "#8a8088", "ember": "#f08a2c", "glow": "#ffd060", "dish": "#c8c0b4", "cream": "#fff6e0", "ink": "#1a1012"},
  "layers": [
   {"shape": "poly", "points": [[36, 72], [60, 72], [70, 84], [62, 80], [58, 92], [50, 82], [44, 90], [38, 80], [28, 86]], "colour": "soot2", "pattern": "speckle", "pcolour": "smoke", "density": 20},

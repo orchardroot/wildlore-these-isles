@@ -1,4 +1,4 @@
-{"id": "wildkit",
+{"id": "wildkit", "finish": {"coat": "fur", "types": ["night", "brawn"], "mood": "gentle"},
  "palette": {"g": "#8a8478", "g2": "#5e5a52", "cream": "#d8d0bc", "blk": "#2a2824", "pink": "#e8a4a0", "amber": "#e8b040", "blush": "#e8a090", "ink": "#201c18"},
  "layers": [
   {"shape": "line", "points": [[62, 86], [82, 88], [90, 74], [84, 60]], "width": 9, "colour": "g", "pattern": "stripes", "pcolour": "g2", "period": 6, "pangle": 50},

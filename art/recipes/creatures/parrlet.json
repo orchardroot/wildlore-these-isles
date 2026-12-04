@@ -1,4 +1,4 @@
-{"id": "parrlet",
+{"id": "parrlet", "finish": {"coat": "scale", "types": ["brook", "fae"], "mood": "gentle"},
  "layers": [
   {"shape": "poly", "points": [[40, 80], [48, 96], [56, 80]], "colour": "#7a92a8"},
   {"shape": "poly", "points": [[40, 84], [34, 94], [48, 90], [62, 94], [56, 84]], "colour": "#6a8298", "rim": false},

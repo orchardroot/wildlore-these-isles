@@ -1,4 +1,4 @@
-{"id": "bufomire",
+{"id": "bufomire", "finish": {"coat": "skin", "types": ["bog", "brawn"], "mood": "bold"},
  "palette": {"skin": "#76803a", "skin2": "#46501e", "wart": "#b8602e", "wart2": "#e8a850", "belly": "#e4d89c", "stripe": "#f0d65a", "gland": "#5c6a2c", "gold": "#e8a42a", "mouth": "#241a12", "foot": "#6e5c34", "mud": "#4a3a28", "mud2": "#6a5438", "tooth": "#f0e8c8"},
  "layers": [
   {"shape": "ellipse", "at": [48, 93], "size": [94, 9], "colour": "mud2", "rim": false, "shade": false},

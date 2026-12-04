@@ -1,4 +1,4 @@
-{"id": "chipgull",
+{"id": "chipgull", "finish": {"coat": "feather", "types": ["urban", "tide"], "mood": "gentle"},
  "palette": {"white": "#f4f4f6", "grey": "#9aa6b6", "grey2": "#7886a0", "bill": "#f2c840", "spot": "#e03a2a", "foot": "#f0a0a8", "eye": "#f2d84a", "tip": "#2a2a34", "chip": "#f0c850", "chip2": "#d8a030", "shade": "#c8ccd6"},
  "layers": [
   {"shape": "ellipse", "at": [38, 91], "size": [14, 6], "colour": "foot", "mirror": true, "rim": false},

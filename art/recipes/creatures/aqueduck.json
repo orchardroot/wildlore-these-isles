@@ -1,4 +1,4 @@
-{"id": "aqueduck",
+{"id": "aqueduck", "finish": {"coat": "metal", "types": ["iron", "brook"], "mood": "bold"},
  "palette": {"stone": "#b4a088", "stone2": "#8a7660", "iron": "#4a4e58", "iron2": "#30343c", "rivet": "#9aa0aa", "water": "#5a9ac0", "water2": "#a8d4ec", "beak": "#f0a030", "beak2": "#c87818", "boat": "#2e6a3a", "boat2": "#c83a30", "river": "#6aa8c8", "ink": "#121418", "eye": "#f0f2f4"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [92, 6], "colour": "river", "rim": false, "shade": false},

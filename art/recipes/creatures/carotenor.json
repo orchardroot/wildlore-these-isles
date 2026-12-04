@@ -1,4 +1,4 @@
-{"id": "carotenor",
+{"id": "carotenor", "finish": {"coat": "feather", "types": ["gale", "fae"], "mood": "bold"},
  "palette": {"p": "#f5608f", "p2": "#fd9ab9", "pd": "#cd2d6d", "bk": "#2f242e", "bkw": "#f9e4cc", "lg": "#ed4d81", "wt": "#53c9cd", "wt2": "#93e9e8", "gl": "#fdda8e"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 89.7], "size": [71.3, 10.8], "colour": "wt", "rim": false, "pattern": "stripes", "pcolour": "wt2", "period": 6},

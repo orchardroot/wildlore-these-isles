@@ -1,4 +1,4 @@
-{"id": "corpsecandle",
+{"id": "corpsecandle", "finish": {"coat": "ghost", "types": ["spirit", "fae"], "mood": "bold"},
  "anim": "shift",
  "bob": 3,
  "palette": {"halo2": "#d8fff0", "halo": "#bbffe4", "outer": "#3ad7ac", "mid": "#93ffd2", "core": "#f2fffa", "ink": "#12493d", "blush": "#ffb0c8", "spark": "#e8fff6", "tongue": "#ff8aa8"},

@@ -1,4 +1,4 @@
-{"id": "afanc",
+{"id": "afanc", "finish": {"coat": "fur", "types": ["brook", "brawn"], "mood": "gentle"},
  "palette": {"fur": "#5e4030", "fur2": "#3e2a20", "belly": "#a07a58", "tooth": "#f4a838", "tooth2": "#d8801c", "scale": "#2e6a6a", "scale2": "#4a9a8a", "water": "#3a8ab0", "water2": "#8cd4e8", "eye": "#f4d040", "nose": "#1c1214", "weed": "#4a7a3c", "ink": "#1c1214"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [96, 14], "colour": "water2", "rim": false, "shade": false},

@@ -1,4 +1,4 @@
-{"id": "pyredrey",
+{"id": "pyredrey", "finish": {"coat": "fur", "types": ["hearth", "gale"], "mood": "fierce"},
  "palette": {"fur": "#a8481e", "fur2": "#7a2e18", "cream": "#f5ddc0", "memb": "#f0a064", "memb2": "#c8603a", "tuft": "#3a1a14", "nose": "#2a2024", "fire": "#e63c1e", "fire2": "#ff8a2a", "fire3": "#ffd84a", "hot": "#fff2b0", "bone": "#7a2e18"},
  "layers": [
   {"shape": "poly", "points": [[42, 46], [8, 26], [14, 40], [2, 46], [12, 54], [4, 64], [18, 64], [14, 78], [34, 72], [42, 68]], "colour": "memb", "mirror": true, "pattern": "stripes", "pcolour": "memb2", "period": 8, "pangle": 60},

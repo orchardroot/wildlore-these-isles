@@ -1,4 +1,4 @@
-{"id": "annwnhound",
+{"id": "annwnhound", "finish": {"coat": "fur", "types": ["night", "spirit"], "mood": "bold"},
  "palette": {"fur": "#787878", "fur2": "#686868", "hi": "#b6b6b6", "mist": "#b6b6b6", "mist2": "#f4f4f4", "glow": "#ffffff", "glow2": "#ffffff", "fang": "#fff9ff", "nose": "#585858", "chain": "#c4c4c4"},
  "layers": [
   {"shape": "ellipse", "at": [48, 48.0], "size": [48, 38], "colour": "#e04040", "rim": true, "pattern": "speckle", "pcolour": "#ad3131", "density": 8},

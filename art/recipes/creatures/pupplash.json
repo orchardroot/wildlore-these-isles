@@ -1,4 +1,4 @@
-{"id": "pupplash",
+{"id": "pupplash", "finish": {"coat": "skin", "types": ["tide"], "mood": "gentle"},
  "palette": {"fur": "#f6f2ea", "fur2": "#d4cdc0", "grey": "#a8a8ac", "nose": "#26222a", "whisk": "#ffffff", "blush": "#f0b0b0", "wave": "#6ab8d8", "wave2": "#b4e4f2", "claw": "#3a3438"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [92, 12], "colour": "wave2", "rim": false, "shade": false},

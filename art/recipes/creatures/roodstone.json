@@ -1,4 +1,4 @@
-{"id": "roodstone",
+{"id": "roodstone", "finish": {"coat": "stone", "types": ["stone", "spirit"], "mood": "bold"},
  "palette": {"ch": "#e2ddcc", "ch2": "#bdb6a2", "ch3": "#f4f0e4", "flint": "#3a3a42", "lich": "#c6b85a", "lich2": "#8a9a5a", "grass": "#6a8a3e", "grass2": "#8aac52", "ink": "#2a2620", "eye": "#9ad8ff", "wisp": "#cfeaff", "wisp2": "#ffffff"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [66, 10], "colour": "grass", "rim": false, "pattern": "speckle", "pcolour": "grass2", "density": 40},

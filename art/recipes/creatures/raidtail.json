@@ -1,4 +1,4 @@
-{"id": "raidtail",
+{"id": "raidtail", "finish": {"coat": "fur", "types": ["kin", "urban"], "mood": "sly"},
  "palette": {"fur": "#7f838c", "fur2": "#5a5e68", "cream": "#e6e0d4", "tan": "#b88a5c", "nose": "#231a1e", "mask": "#26242c", "chip": "#f0c850", "chip2": "#d8a030", "paper": "#d03a3a", "tooth": "#fbf6e8", "whisk": "#f4f0e8"},
  "layers": [
   {"shape": "ellipse", "at": [76, 50], "size": [46, 76], "colour": "fur", "angle": 16, "pattern": "stripes", "pcolour": "fur2", "period": 6, "pangle": 0, "front_only": true},

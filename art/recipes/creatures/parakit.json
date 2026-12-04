@@ -1,4 +1,4 @@
-{"id": "parakit",
+{"id": "parakit", "finish": {"coat": "feather", "types": ["gale", "urban"], "mood": "gentle"},
  "palette": {"g": "#5cbc38", "g2": "#3a8a28", "g3": "#8ada58", "beak": "#e83a30", "beak2": "#a82020", "ink": "#1a1a14", "pink": "#f0a0a0", "twig": "#8a6a3c", "leaf": "#4a7a34"},
  "layers": [
   {"shape": "poly", "points": [[44, 70], [52, 70], [56, 96], [48, 92], [40, 96]], "colour": "g2", "back_only": true},

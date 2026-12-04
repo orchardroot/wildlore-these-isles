@@ -1,4 +1,4 @@
-{"id": "beancrock",
+{"id": "beancrock", "finish": {"coat": "ceramic", "types": ["hearth", "kin"], "mood": "bold"},
  "palette": {"glaze": "#8a4a22", "glaze2": "#aa6a30", "dark": "#4a2812", "lid": "#6a3818", "bean": "#efe4c6", "bean2": "#cdbb8a", "steam": "#f0ece4", "ink": "#2a1408", "blush": "#ff9a70", "cloth": "#c8c0d8", "cloth2": "#8a82a8", "ember": "#f08a2a", "floor": "#8a7a60", "floor2": "#a8987a", "trotter": "#d8a888"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [84, 10], "colour": "floor", "rim": false, "pattern": "speckle", "pcolour": "floor2", "density": 40},

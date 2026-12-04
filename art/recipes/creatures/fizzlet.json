@@ -1,4 +1,4 @@
-{"id": "fizzlet",
+{"id": "fizzlet", "finish": {"coat": "metal", "types": ["hearth", "storm"], "mood": "gentle"},
  "palette": {"handle": "#6a4a30", "spark": "#ffe060", "spark2": "#fff8c8", "flame": "#f08a2c", "flame2": "#d84a20", "wire": "#8a8a90", "smoke": "#a8a4a0", "ink": "#2a1408", "eye": "#2a1408", "night": "#4a3c6a"},
  "anim": "shift",
  "bob": 3,

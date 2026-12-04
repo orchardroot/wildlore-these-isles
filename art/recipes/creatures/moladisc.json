@@ -1,4 +1,4 @@
-{"id": "moladisc",
+{"id": "moladisc", "finish": {"coat": "skin", "types": ["tide", "gale"], "mood": "sleepy"},
  "palette": {"body": "#8e94a4", "body2": "#5c6478", "belly": "#c4cad6", "fin": "#6a7488", "pink": "#d89098", "gull": "#f4f4f0", "gull2": "#8c98a8", "beak": "#e8b030"},
  "layers": [
   {"shape": "poly", "points": [[36, 24], [54, 0], [68, 28]], "colour": "fin"},

@@ -1,5 +1,5 @@
 {
- "id": "brineflame",
+ "id": "brineflame", "finish": {"coat": "feather", "types": ["bog", "hearth"], "mood": "bold"},
  "palette": {
   "pink": "#e8607f",
   "pink2": "#f58aa0",

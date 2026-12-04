@@ -1,5 +1,5 @@
 {
- "id": "choique",
+ "id": "choique", "finish": {"coat": "feather", "types": ["brawn", "gale"], "mood": "bold"},
  "layers": [
   {
    "shape": "poly",

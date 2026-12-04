@@ -1,4 +1,4 @@
-{"id": "enbarr",
+{"id": "enbarr", "finish": {"coat": "fur", "types": ["tide", "fae"], "mood": "fierce"},
  "palette": {"white": "#f6fbfc", "white2": "#d8eaf0", "foam": "#e8f8fa", "aqua": "#8fd8e0", "aqua2": "#5cb4c8", "sea": "#2c6c96", "sea2": "#4a94b8", "hoof": "#b8cfd8", "gold": "#f4e49a", "ink": "#1e3446", "blush": "#f4b0b8"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [96, 16], "colour": "sea", "rim": false},

@@ -1,4 +1,4 @@
-{"id": "lochosprey",
+{"id": "lochosprey", "finish": {"coat": "feather", "types": ["gale", "brook"], "mood": "bold"},
  "palette": {"br": "#6a4e3a", "br2": "#4a3426", "w": "#faf6ee", "w2": "#d8d4cc", "bill": "#2e2e34", "foot": "#8aa0b0", "yel": "#f0d040", "ink": "#1c1410", "fish": "#9cc4da", "fish2": "#6a96b4", "wave": "#4f8fb4", "foam": "#eaf6fa", "blush": "#f2aa98"},
  "layers": [
   {"shape": "ellipse", "at": [48, 93], "size": [60, 7], "colour": "wave", "rim": false},

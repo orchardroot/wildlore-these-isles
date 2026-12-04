@@ -1,4 +1,4 @@
-{"id": "dripkin",
+{"id": "dripkin", "finish": {"coat": "stone", "types": ["frost"], "mood": "gentle"},
  "anim": "squash", "bob": 2,
  "palette": {"calcite": "#e6ecee", "calcite2": "#bcd0d8", "ice": "#9ccbe0", "stone": "#a89c84", "stone2": "#7e735e", "ink": "#22303a", "blush": "#f0b0b8", "pool": "#6a8ea0", "pool2": "#b6d6e2", "drop": "#d8f0fa"},
  "layers": [

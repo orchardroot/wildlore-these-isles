@@ -1,4 +1,4 @@
-{"id": "whiffhorn",
+{"id": "whiffhorn", "finish": {"coat": "plant", "types": ["bog", "hedgerow"], "mood": "gentle"},
  "palette": {"stalk": "#f2ecd6", "stalk2": "#d8ccaa", "slime": "#4a5424", "slime2": "#76803a", "egg": "#e6dcc4", "egg2": "#c8b896", "ink": "#2a2014", "blush": "#e8a090", "fly": "#26262e", "wing": "#d4e2f0", "leaf": "#9a6a2c", "leaf2": "#c08a3a", "soil": "#5a4430"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [64, 10], "colour": "soil", "rim": false, "pattern": "speckle", "pcolour": "leaf", "density": 50},

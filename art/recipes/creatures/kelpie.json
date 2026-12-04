@@ -1,4 +1,4 @@
-{"id": "kelpie",
+{"id": "kelpie", "finish": {"coat": "skin", "types": ["brook", "spirit"], "mood": "bold"},
  "palette": {"b": "#26343e", "b2": "#3c5060", "hl": "#5a7886", "weed": "#3a7a4a", "weed2": "#5aa466", "weed3": "#2a5a3a", "eye": "#aef4e8", "wave": "#2c6a82", "wave2": "#4a98a8", "foam": "#d8f0f0", "ink": "#10181e", "drop": "#bfe8f0", "nostril": "#0a1014"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [96, 14], "colour": "wave", "rim": false},

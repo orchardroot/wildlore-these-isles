@@ -1,4 +1,4 @@
-{"id": "croakle",
+{"id": "croakle", "finish": {"coat": "skin", "types": ["bog"], "mood": "gentle"},
  "palette": {"skin": "#7d6c3c", "skin2": "#5a4c2c", "wart": "#aa9552", "belly": "#d8cc98", "gland": "#6a5a32", "gold": "#e8a42a", "mouth": "#3a2a20", "foot": "#8a7646"},
  "layers": [
   {"shape": "ellipse", "at": [16, 90], "size": [22, 8], "colour": "foot", "mirror": true},

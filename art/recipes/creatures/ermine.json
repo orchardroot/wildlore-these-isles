@@ -1,4 +1,4 @@
-{"id": "ermine",
+{"id": "ermine", "finish": {"coat": "fur", "types": ["kin", "frost"], "mood": "bold"},
  "palette": {"w": "#f8fbfe", "w2": "#d4e4f2", "ice": "#a8d4f2", "ice2": "#7ab4e4", "blk": "#26242c", "pink": "#f4b4b4", "ink": "#2a2a40", "blush": "#f4b8c0", "gold": "#f4d878"},
  "layers": [
   {"shape": "line", "points": [[62, 86], [88, 84], [92, 64], [78, 50], [76, 34]], "width": 9, "colour": "w"},

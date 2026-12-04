@@ -1,4 +1,4 @@
-{"id": "balor",
+{"id": "balor", "finish": {"coat": "skin", "types": ["spirit", "storm"], "mood": "fierce"},
  "palette": {"skin": "#4a5a62", "skin2": "#2e3a42", "skin3": "#6a7e86", "robe": "#2a2440", "robe2": "#433a66", "gold": "#d8a83a", "gold2": "#f2d070", "lid": "#3a4850", "eye": "#ff6a1a", "eye2": "#ffd040", "red": "#a01818", "cloud": "#3a3e52", "cloud2": "#5a6078", "bolt": "#fff0a0", "sea": "#2a4a5e", "foam": "#d8e8ee", "ink": "#08060c", "tooth": "#e8e0cc"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [96, 14], "colour": "sea", "rim": false, "shade": false},

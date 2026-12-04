@@ -1,4 +1,4 @@
-{"id": "cusith",
+{"id": "cusith", "finish": {"coat": "fur", "types": ["fae", "night"], "mood": "fierce"},
  "palette": {"g": "#2a5a40", "g2": "#1c3e2c", "g3": "#4a8a5c", "hl": "#7ac49a", "eye": "#c8ffd8", "braid": "#3a7a50", "braid2": "#245a38", "nose": "#10201a", "ink": "#0e1812", "tooth": "#e8f4ea", "sp": "#c8ffe0", "sp2": "#9ad8f0", "pad": "#3a6a4c"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [78, 8], "colour": "g2", "rim": false, "shade": false},

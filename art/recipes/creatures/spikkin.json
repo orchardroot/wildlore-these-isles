@@ -1,4 +1,4 @@
-{"id": "spikkin",
+{"id": "spikkin", "finish": {"coat": "fur", "types": ["hedgerow"], "mood": "gentle"},
  "palette": {"spine": "#80573a", "spine2": "#b08256", "cream": "#f4e0bc", "pad": "#c99d72", "nose": "#2a2024", "blush": "#ee9a8c"},
  "layers": [
   {"shape": "ellipse", "at": [33, 85], "size": [17, 9], "colour": "pad", "mirror": true},

@@ -1,4 +1,4 @@
-{"id": "versling",
+{"id": "versling", "finish": {"coat": "plain", "types": ["urban", "fae"], "mood": "gentle"},
  "palette": {"paper": "#f4ead0", "paper2": "#dccaa0", "edge": "#b89a68", "ink": "#2a2034", "quill": "#f8f8f2", "quill2": "#8cc0a8", "nib": "#3a3040", "wing": "#bfe8d8", "wing2": "#e4f8f0", "blush": "#f0a8a0", "shadow": "#7c8a68"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [56, 8], "colour": "shadow", "rim": false, "shade": false},

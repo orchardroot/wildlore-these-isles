@@ -1,4 +1,4 @@
-{"id": "cooplet",
+{"id": "cooplet", "finish": {"coat": "feather", "types": ["urban", "gale"], "mood": "gentle"},
  "palette": {"grey": "#9aa3b4", "grey2": "#6f7890", "light": "#cbd2de", "neck": "#4fa88a", "neck2": "#a266b8", "beak": "#4a3e44", "cere": "#f4ecde", "foot": "#e47a88", "eye": "#e8782a", "bar": "#2c3040"},
  "layers": [
   {"shape": "ellipse", "at": [39, 91], "size": [13, 6], "colour": "foot", "mirror": true, "rim": false},

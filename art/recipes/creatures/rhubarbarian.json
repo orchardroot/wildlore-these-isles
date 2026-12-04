@@ -1,4 +1,4 @@
-{"id": "rhubarbarian",
+{"id": "rhubarbarian", "finish": {"coat": "plant", "types": ["hearth", "hedgerow"], "mood": "fierce"},
  "palette": {"stalk": "#c02c44", "stalk2": "#8a1a30", "pink": "#ee90a0", "base": "#f0d8d0", "leaf": "#4e8a2e", "leaf2": "#2e6420", "vein": "#a8c870", "cap": "#e0d050", "cap2": "#b0a030", "horn": "#f0e2c4", "ink": "#2a0c14", "eye": "#fff4d0", "soil": "#3a2a20", "soil2": "#5a4430"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [84, 10], "colour": "soil", "rim": false, "pattern": "speckle", "pcolour": "soil2", "density": 45},

@@ -1,4 +1,4 @@
-{"id": "argusine",
+{"id": "argusine", "finish": {"coat": "shell", "types": ["fae", "gale"], "mood": "bold"},
  "palette": {"wing": "#3c1a72", "wing2": "#6a38b0", "rim": "#1a1030", "gold": "#f6e068", "blue": "#38c8d8", "core": "#120a28", "body": "#2a2036", "fur": "#5a4a78"},
  "layers": [
   {"shape": "poly", "points": [[44, 46], [4, 8], [0, 36], [12, 58], [44, 60]], "colour": "wing", "mirror": true, "pattern": "speckle", "pcolour": "wing2", "density": 12},

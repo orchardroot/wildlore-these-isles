@@ -1,4 +1,4 @@
-{"id": "ironsow",
+{"id": "ironsow", "finish": {"coat": "metal", "types": ["hearth", "iron"], "mood": "fierce"},
  "palette": {"iron": "#5a5452", "iron2": "#3e3a3a", "seam": "#ff8a2a", "glow": "#ffd070", "rivet": "#9a928c", "snout": "#ff9a52", "snout2": "#c8541e", "ear": "#4a4444", "earin": "#ff9a52", "sand": "#c8a878", "sand2": "#a8885a", "ink": "#1a1010", "smoke": "#b8b0aa"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [90, 12], "colour": "sand", "rim": false, "pattern": "speckle", "pcolour": "sand2", "density": 30},

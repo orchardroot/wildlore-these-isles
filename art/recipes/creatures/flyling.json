@@ -1,4 +1,4 @@
-{"id": "flyling",
+{"id": "flyling", "finish": {"coat": "plant", "types": ["fae"], "mood": "gentle"},
  "palette": {"red": "#d43a2c", "wart": "#fbf4e2", "stem": "#f2e8cc", "stem2": "#d6c49a", "gill": "#efe0bc", "ink": "#2a1418", "blush": "#f4a0a0", "moss": "#5e9038", "moss2": "#94bc58"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [58, 10], "colour": "moss", "rim": false, "pattern": "speckle", "pcolour": "moss2", "density": 40},

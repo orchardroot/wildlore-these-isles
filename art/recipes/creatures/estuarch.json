@@ -1,4 +1,4 @@
-{"id": "estuarch",
+{"id": "estuarch", "finish": {"coat": "skin", "types": ["tide", "storm"], "mood": "bold"},
  "anim": "shift", "bob": 2,
  "palette": {"slate": "#535c6a", "slate2": "#3c4450", "belly": "#d8d8d2", "fin": "#343c48", "cloud": "#9aa2b0", "cloud2": "#c4cad4", "bolt": "#f6d84a", "water": "#466a6c", "water2": "#86aaa4", "foam": "#f2f8f4", "ink": "#10161c", "scar": "#8a94a2"},
  "layers": [

@@ -1,4 +1,4 @@
-{"id": "brockling",
+{"id": "brockling", "finish": {"coat": "fur", "types": ["kin", "brawn"], "mood": "gentle"},
  "palette": {"fur": "#8a8c92", "fur2": "#5e6068", "black": "#1e1c24", "white": "#f4f2ee", "belly": "#3a383e", "nose": "#14101a", "blush": "#f0a8a8", "claw": "#d8d0c0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [26, 9], "colour": "fur2", "back_only": true, "rim": false},

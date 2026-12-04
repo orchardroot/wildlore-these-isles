@@ -1,5 +1,5 @@
 {
- "id": "lekbruiser",
+ "id": "lekbruiser", "finish": {"coat": "feather", "types": ["brawn", "hedgerow"], "mood": "fierce"},
  "palette": {
   "body": "#2c3038",
   "body2": "#444a56",

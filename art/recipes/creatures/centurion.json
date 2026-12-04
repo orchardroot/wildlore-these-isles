@@ -1,4 +1,4 @@
-{"id": "centurion",
+{"id": "centurion", "finish": {"coat": "metal", "types": ["spirit", "brawn"], "mood": "fierce"},
  "outline": "#4a86b8",
  "palette": {"g": "#bcd8f0", "g2": "#86b0d4", "g3": "#eaf6ff", "cape": "#d88a96", "cape2": "#a05a6a", "crest": "#e88a96", "crest2": "#b85a6a", "helm": "#a8c0d8", "helm2": "#7494b4", "shield": "#cc8a96", "shield2": "#8a4a5c", "gold": "#f4e4a0", "gold2": "#c8a850", "sword": "#e8f4ff", "ink": "#22345a", "stone": "#9aa4b0", "stone2": "#6e7a88", "wisp": "#d4eaff"},
  "layers": [

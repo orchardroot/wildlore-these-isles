@@ -1,4 +1,4 @@
-{"id": "smeltling",
+{"id": "smeltling", "finish": {"coat": "metal", "types": ["hearth", "iron"], "mood": "gentle"},
  "palette": {"slag": "#2e2a2c", "slag2": "#4a4446", "face": "#5a4a46", "glow": "#ff8a2a", "glow2": "#ffd060", "verd": "#4aa08a", "verd2": "#7ac8b0", "ink": "#100c0c", "foot": "#3a3436"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [56, 6], "colour": "#00000040", "rim": false, "shade": false},

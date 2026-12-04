@@ -1,4 +1,4 @@
-{"id": "clocklet",
+{"id": "clocklet", "finish": {"coat": "plant", "types": ["hedgerow", "gale"], "mood": "gentle"},
  "palette": {"leaf": "#5aa832", "leaf2": "#3a7a22", "sun": "#f6c830", "sun2": "#e89a18"},
  "layers": [
   {"shape": "poly", "points": [[48, 78], [33.1, 67.6], [14.2, 68.5], [29.0, 78.9]], "colour": "leaf2"},

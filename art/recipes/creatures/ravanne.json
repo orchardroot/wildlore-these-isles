@@ -1,5 +1,5 @@
 {
- "id": "ravanne",
+ "id": "ravanne", "finish": {"coat": "wood", "types": ["spirit", "hearth"], "mood": "bold"},
  "palette": {},
  "layers": [
   {

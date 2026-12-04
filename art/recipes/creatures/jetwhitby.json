@@ -1,4 +1,4 @@
-{"id": "jetwhitby",
+{"id": "jetwhitby", "finish": {"coat": "stone", "types": ["stone", "night"], "mood": "bold"},
  "palette": {"j": "#16141e", "j2": "#08080e", "j3": "#34324a", "shine": "#b4bce0", "amber": "#f0a838", "gold": "#e8bc48", "gold2": "#a8781c", "cream": "#f0e6d0", "cream2": "#b8a888", "ink": "#06060a", "sea": "#3a5a78", "sea2": "#5a84a0", "foam": "#e8f2f6"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [96, 12], "colour": "sea"},

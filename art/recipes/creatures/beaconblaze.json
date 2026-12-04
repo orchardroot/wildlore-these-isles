@@ -1,4 +1,4 @@
-{"id": "beaconblaze",
+{"id": "beaconblaze", "finish": {"coat": "stone", "types": ["hearth", "storm"], "mood": "bold"},
  "palette": {"iron": "#353a44", "iron2": "#565e6a", "rust": "#8a4a30", "flame": "#e8661e", "flame2": "#f8a42a", "core": "#ffe680", "bolt": "#fff4b0", "bolt2": "#b8d8ff", "smoke": "#7a7c86", "smoke2": "#9a9ca6", "rock": "#8c8678", "rock2": "#6c675c", "ink": "#2a1408"},
  "layers": [
   {"shape": "ellipse", "at": [48, 89], "size": [80, 10], "colour": "rock", "rim": false, "pattern": "speckle", "pcolour": "rock2", "density": 45},

@@ -1,4 +1,4 @@
-{"id": "pepperling",
+{"id": "pepperling", "finish": {"coat": "shell", "types": ["hedgerow", "night"], "mood": "gentle"},
  "palette": {"fluff": "#efe8d8", "fluff2": "#b8aa94", "wing": "#e8e2d2", "pep": "#2c2a32", "ant": "#6a5a48", "blush": "#f0a8a0", "leg": "#4a3e38"},
  "layers": [
   {"shape": "line", "points": [[44, 24], [38, 14], [30, 10]], "width": 1, "colour": "ant", "shade": false, "mirror": true},

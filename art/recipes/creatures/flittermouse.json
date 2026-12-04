@@ -1,4 +1,4 @@
-{"id": "flittermouse",
+{"id": "flittermouse", "finish": {"coat": "fur", "types": ["night", "gale"], "mood": "gentle"},
  "anim": "shift", "bob": 2,
  "palette": {"fur": "#7a5a42", "fur2": "#58402e", "memb": "#4a3a3e", "memb2": "#6a5258", "ear": "#c8a088", "nose": "#2a1c20", "blush": "#f0a090", "star": "#fff4c8", "wind": "#c8d8f0"},
  "layers": [

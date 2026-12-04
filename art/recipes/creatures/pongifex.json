@@ -1,4 +1,4 @@
-{"id": "pongifex",
+{"id": "pongifex", "finish": {"coat": "plant", "types": ["bog", "hedgerow"], "mood": "bold"},
  "palette": {"stalk": "#e8e2cd", "stalk2": "#cec19b", "slime": "#404a19", "slime2": "#6b762c", "egg": "#dcd1b6", "egg2": "#beac87", "ink": "#20170d", "blush": "#de8f7d", "fly": "#1d1d24", "wing": "#cbd8e6", "leaf": "#905c1a", "leaf2": "#b67b24", "soil": "#503925"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 89.7], "size": [69.1, 10.8], "colour": "soil", "rim": false, "pattern": "speckle", "pcolour": "leaf", "density": 50},

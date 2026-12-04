@@ -1,4 +1,4 @@
-{"id": "merrow",
+{"id": "merrow", "finish": {"coat": "scale", "types": ["tide", "spirit"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[30, 24], [66, 24], [76, 62], [70, 70], [26, 70], [20, 62]], "colour": "#2e8a7c"},
   {"shape": "poly", "points": [[36, 84], [8, 94], [14, 80], [28, 70]], "colour": "#3aa0a8", "mirror": true},

@@ -1,4 +1,4 @@
-{"id": "sootkit",
+{"id": "sootkit", "finish": {"coat": "fur", "types": ["night"], "mood": "sly"},
  "palette": {"blk": "#2e2d3a", "blk2": "#1f1e29", "pink": "#c98494", "inner": "#6c4658", "eye": "#d4e44c", "ink": "#12111a", "wh": "#e8e4f0", "soot": "#46445a"},
  "layers": [
   {"shape": "line", "points": [[62, 90], [80, 90], [86, 76], [78, 62]], "width": 6, "colour": "blk", "pattern": "stripes", "pcolour": "blk2", "period": 6, "pangle": 40},

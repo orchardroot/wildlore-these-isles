@@ -1,4 +1,4 @@
-{"id": "brushmaster",
+{"id": "brushmaster", "finish": {"coat": "fur", "types": ["urban", "night"], "mood": "sly"},
  "palette": {"fur": "#c64812", "fur2": "#97300a", "cream": "#ebe1d3", "sock": "#22191d", "nose": "#120c0f", "amber": "#dc9314", "foil": "#dea414", "foil2": "#c61610", "silver": "#c5cdd4", "grub": "#aea394"},
  "layers": [
   {"shape": "ellipse", "at": [48, 44.8], "size": [48, 38], "colour": "#f5ecdc", "rim": true, "pattern": "speckle", "pcolour": "#c2bbae", "density": 8},

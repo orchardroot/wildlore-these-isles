@@ -1,4 +1,4 @@
-{"id": "wickerling",
+{"id": "wickerling", "finish": {"coat": "cloth", "types": ["hearth"], "mood": "gentle"},
  "palette": {"wick": "#d4a056", "wick2": "#9c6a30", "wick3": "#ecc888", "leather": "#6a4026", "steel": "#8a94a2", "steel2": "#5a6270", "flame": "#ff8a24", "flame2": "#ffc840", "hot": "#fff4c8", "ink": "#2a1608", "blush": "#f49a7a", "shadow": "#5a4a3a", "rope": "#c8b48a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [54, 7], "colour": "shadow", "rim": false, "shade": false},

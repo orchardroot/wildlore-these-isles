@@ -1,5 +1,5 @@
 {
- "id": "seamknocker",
+ "id": "seamknocker", "finish": {"coat": "stone", "types": ["stone", "fae"], "mood": "bold"},
  "palette": {
   "skin": "#7f8c72",
   "skin2": "#5d6a52",

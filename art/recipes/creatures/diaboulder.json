@@ -1,4 +1,4 @@
-{"id": "diaboulder",
+{"id": "diaboulder", "finish": {"coat": "stone", "types": ["spirit", "stone"], "mood": "bold"},
  "palette": {"quartz": "#d8d4cc", "quartz2": "#b4aea4", "shadow": "#8a847c", "crack": "#5a544e", "mist": "#e8ecee", "heather": "#7a5a6a", "heather2": "#9a7a8a", "glow": "#e8382a", "ink": "#201818", "lichen": "#b8c070"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [92, 12], "colour": "heather", "rim": false, "pattern": "speckle", "pcolour": "heather2", "density": 40},

@@ -1,4 +1,4 @@
-{"id": "longman",
+{"id": "longman", "finish": {"coat": "stone", "types": ["spirit", "hedgerow"], "mood": "bold"},
  "palette": {"turf": "#5e9038", "turf2": "#466e28", "turf3": "#86b452", "c": "#f2f0e6", "c2": "#cfcabb", "c3": "#ffffff", "ink": "#262a36", "glow": "#9ad0ff", "staff": "#ece8da", "staff2": "#bdb8a8", "brick": "#e0c060"},
  "layers": [
   {"shape": "poly", "points": [[0, 96], [0, 80], [20, 72], [48, 68], [76, 72], [96, 80], [96, 96]], "colour": "turf", "pattern": "speckle", "pcolour": "turf2", "density": 18},

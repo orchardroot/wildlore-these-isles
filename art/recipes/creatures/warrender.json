@@ -1,4 +1,4 @@
-{"id": "warrender",
+{"id": "warrender", "finish": {"coat": "fur", "types": ["kin", "brawn"], "mood": "bold"},
  "palette": {"fur": "#8d7a60", "fur2": "#5f4f3c", "cream": "#e8dcc2", "pink": "#d49a92", "nose": "#b4636c", "dark": "#2a1d22", "scar": "#f0b8b0"},
  "layers": [
   {"shape": "circle", "at": [48, 86], "r": 8, "colour": "cream", "back_only": true},

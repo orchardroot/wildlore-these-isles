@@ -1,4 +1,4 @@
-{"id": "rustelver",
+{"id": "rustelver", "finish": {"coat": "metal", "types": ["iron"], "mood": "gentle"},
  "anim": "squash", "bob": 2,
  "palette": {"rust": "#c8682c", "rust2": "#9a4a1e", "belly": "#f0c48a", "fin": "#e08a48", "rivet": "#5c626c", "ink": "#2a1408", "blush": "#f4a080", "water": "#b0662e", "water2": "#d89a5a", "spark": "#ffe8b0"},
  "layers": [

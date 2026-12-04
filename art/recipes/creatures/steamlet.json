@@ -1,5 +1,5 @@
 {
- "id": "steamlet",
+ "id": "steamlet", "finish": {"coat": "metal", "types": ["iron", "hearth"], "mood": "gentle"},
  "palette": {
   "iron": "#454a52",
   "iron2": "#626872",

@@ -1,4 +1,4 @@
-{"id": "pincray",
+{"id": "pincray", "finish": {"coat": "shell", "types": ["brook", "iron"], "mood": "gentle"},
  "layers": [
   {"shape": "line", "points": [[34, 74], [20, 86]], "width": 2, "colour": "#9a1c18", "mirror": true},
   {"shape": "line", "points": [[38, 78], [28, 92]], "width": 2, "colour": "#9a1c18", "mirror": true},

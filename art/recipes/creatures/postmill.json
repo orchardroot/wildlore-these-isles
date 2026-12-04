@@ -1,4 +1,4 @@
-{"id": "postmill",
+{"id": "postmill", "finish": {"coat": "wood", "types": ["gale", "iron"], "mood": "bold"},
  "palette": {"wall": "#a8442c", "tar": "#241c18", "sail": "#f2ead4", "sail2": "#c8b488", "roof": "#4a3a34", "brass": "#e0b040", "sack": "#d8c496", "flag": "#3a68b0"},
  "layers": [
   {"shape": "poly", "points": [[52.9, 33.1], [83.4, 2.6], [92.5, 11.8], [62.1, 42.2]], "colour": "sail", "pattern": "stripes", "pcolour": "sail2", "period": 4, "pangle": 45},

@@ -1,4 +1,4 @@
-{"id": "kitelet",
+{"id": "kitelet", "finish": {"coat": "feather", "types": ["gale", "hearth"], "mood": "gentle"},
  "palette": {"rust": "#b8582a", "rust2": "#6a3018", "pale": "#d4d2cc", "belly": "#d89458", "bill": "#f2c840", "billtip": "#3a3436", "foot": "#f0c040", "eye": "#f0d040", "wing": "#a04c26", "ink": "#2a1c14", "dark": "#2e2430", "white": "#f4efe4"},
  "layers": [
   {"shape": "poly", "points": [[38, 56], [58, 56], [78, 92], [62, 92], [48, 70], [34, 92], [18, 92]], "colour": "rust", "pattern": "stripes", "pcolour": "rust2", "period": 5, "pangle": 0},

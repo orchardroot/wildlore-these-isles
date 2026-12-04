@@ -1,4 +1,4 @@
-{"id": "tunneller",
+{"id": "tunneller", "finish": {"coat": "fur", "types": ["stone", "kin"], "mood": "fierce"},
  "palette": {"v": "#3e384e", "v2": "#262232", "v3": "#5e5872", "pink": "#f4a0ae", "pink2": "#d0707e", "claw": "#fff0dc", "dirt": "#7a5a38", "dirt2": "#523a24", "rock": "#8a8a90", "ink": "#0c0a12"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [96, 18], "colour": "dirt"},

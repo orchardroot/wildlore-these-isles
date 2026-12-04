@@ -1,4 +1,4 @@
-{"id": "tattybogle",
+{"id": "tattybogle", "finish": {"coat": "cloth", "types": ["hedgerow", "kin"], "mood": "gentle"},
  "palette": {"coat": "#4a6c9a", "coat2": "#2e4468", "patch": "#c85a3a", "straw": "#e8c850", "turnip": "#e8a030", "pole": "#6a4a2a"},
  "layers": [
   {"shape": "rect", "at": [48, 66], "size": [5, 60], "colour": "pole"},

@@ -1,4 +1,4 @@
-{"id": "moldiwarp",
+{"id": "moldiwarp", "finish": {"coat": "fur", "types": ["stone", "kin"], "mood": "gentle"},
  "palette": {"v": "#4a4458", "v2": "#2e2a3a", "v3": "#6a647a", "pink": "#f0a8b0", "pink2": "#d0808c", "claw": "#f0e4d0", "dirt": "#6a4a30", "dirt2": "#4a3220"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [90, 20], "colour": "dirt"},

@@ -1,4 +1,4 @@
-{"id": "dozelet",
+{"id": "dozelet", "finish": {"coat": "fur", "types": ["hedgerow", "kin"], "mood": "sleepy"},
  "layers": [
   {"shape": "ellipse", "at": [72, 70], "size": [16, 34], "colour": "#d8943c", "angle": -25},
   {"shape": "ellipse", "at": [36, 91], "size": [15, 7], "colour": "#e8a8a0", "mirror": true, "rim": false},

@@ -1,4 +1,4 @@
-{"id": "rivetling",
+{"id": "rivetling", "finish": {"coat": "metal", "types": ["iron", "brawn"], "mood": "gentle"},
  "palette": {"g": "#59606e", "g2": "#7a8394", "rust": "#b0602c", "rust2": "#7a3c1c", "glow": "#ffb23c", "ink": "#1c1a1e", "spark": "#ffe27a", "hl": "#aab4c6"},
  "layers": [
   {"shape": "ellipse", "at": [38, 90], "size": [16, 8], "colour": "g2", "mirror": true},

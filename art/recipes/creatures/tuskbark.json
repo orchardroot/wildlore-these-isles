@@ -1,4 +1,4 @@
-{"id": "tuskbark",
+{"id": "tuskbark", "finish": {"coat": "fur", "types": ["kin", "night"], "mood": "bold"},
  "palette": {"f": "#8b3f1d", "f2": "#5b250e", "f3": "#b96d3e", "cream": "#ddc8ad", "horn": "#2b1c18", "tusk": "#e7dfd2", "nose": "#1b0e0e", "pink": "#d97d74", "ink": "#0b0706", "leaf": "#608b36", "leaf2": "#406b24"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 91.8], "size": [97.2, 10.8], "colour": "leaf2", "rim": false},

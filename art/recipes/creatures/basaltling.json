@@ -1,4 +1,4 @@
-{"id": "basaltling",
+{"id": "basaltling", "finish": {"coat": "stone", "types": ["stone", "tide"], "mood": "gentle"},
  "palette": {"b": "#46546c", "b2": "#627088", "top": "#a4b8d0", "blue": "#58a8d0", "foam": "#e8f4f8", "blush": "#e89aa0", "ink": "#14161c"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [60, 8], "colour": "blue", "rim": false, "shade": false},

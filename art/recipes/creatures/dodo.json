@@ -1,4 +1,4 @@
-{"id": "dodo",
+{"id": "dodo", "finish": {"coat": "feather", "types": ["spirit", "kin"], "mood": "sleepy"},
  "palette": {"body": "#8f9fb8", "body2": "#aab8cf", "belly": "#d6dde9", "wing": "#6d7c99", "beak": "#cdbb5a", "beak_hi": "#e8dc86", "tip": "#3d3220", "leg": "#d9b04c", "ink": "#232838", "tuft": "#eef3fa", "glow": "#9fe8e0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [56, 6], "colour": "#2a3040", "rim": false, "shade": false},

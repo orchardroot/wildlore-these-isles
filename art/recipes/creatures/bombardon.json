@@ -1,4 +1,4 @@
-{"id": "bombardon",
+{"id": "bombardon", "finish": {"coat": "metal", "types": ["iron", "storm"], "mood": "bold"},
  "palette": {"brass": "#d49a30", "brass2": "#8a5a14", "shine": "#fff2c0", "gold": "#f2cc56", "bellin": "#3e2408", "pearl": "#f8f2e4", "pearl2": "#b8a888", "sash": "#c8303a", "sash2": "#8e1e28", "navy": "#283a6a", "bolt": "#fff070", "bolt2": "#f0b020", "tache": "#6a4a2a", "tache2": "#4a3018", "ink": "#2a1a0c", "grass": "#4e8030", "grass2": "#8cb450"},
  "back_auto": false,
  "layers": [

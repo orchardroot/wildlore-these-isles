@@ -1,4 +1,4 @@
-{"id": "edgelord",
+{"id": "edgelord", "finish": {"coat": "stone", "types": ["stone", "brawn"], "mood": "bold"},
  "palette": {"grit": "#ba9d74", "grit2": "#806247", "light": "#e2d1a7", "hole": "#342e25", "moss": "#5d862f", "moss2": "#90ba47", "heather": "#b541c6", "glow": "#4feadd"},
  "layers": [
   {"shape": "rect", "at": [33.7, 87.4], "size": [22.0, 12.1], "round": 3, "colour": "grit2", "mirror": true, "pattern": "speckle", "pcolour": "grit", "density": 16},

@@ -1,4 +1,4 @@
-{"id": "vraicling",
+{"id": "vraicling", "finish": {"coat": "plant", "types": ["tide", "bog"], "mood": "bold"},
  "palette": {"weed": "#5a6a22", "weed2": "#7a8a2e", "weed3": "#3e4a18", "kelp": "#8a6a24", "kelp2": "#a88a3a", "bladder": "#b8a040", "sand": "#d8c89a", "sand2": "#c0ae80", "wet": "#6a8a8a", "ink": "#1a2008", "claw": "#d8623a", "blush": "#d8a060", "spray": "#e8f4f0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [90, 14], "colour": "sand", "rim": false, "pattern": "speckle", "pcolour": "sand2", "density": 40},

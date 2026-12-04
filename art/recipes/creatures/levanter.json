@@ -1,5 +1,5 @@
 {
- "id": "levanter",
+ "id": "levanter", "finish": {"coat": "ghost", "types": ["storm", "stone"], "mood": "bold"},
  "palette": {
   "cloud": "#f1f3f6",
   "cloud2": "#d7dde6",

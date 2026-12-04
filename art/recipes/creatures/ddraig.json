@@ -1,4 +1,4 @@
-{"id": "ddraig",
+{"id": "ddraig", "finish": {"coat": "scale", "types": ["hearth", "gale"], "mood": "fierce"},
  "palette": {"red": "#c81e2c", "red2": "#8a1220", "memb": "#dc3640", "memb2": "#a01c2c", "gold": "#f4c640", "gold2": "#bc8a1c", "bone": "#f4e8cc", "fire": "#ff7a22", "fire2": "#ffd84a", "fire3": "#fff6b8", "green": "#2e8a4a", "green2": "#4cb064", "eye": "#ffe040", "ink": "#2a0a10", "tooth": "#fbf6ea", "tongue": "#ff5a78"},
  "layers": [
   {"shape": "ellipse", "at": [48, 93], "size": [96, 12], "colour": "green2", "rim": false, "shade": false},

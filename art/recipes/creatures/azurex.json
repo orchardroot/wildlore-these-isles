@@ -1,4 +1,4 @@
-{"id": "azurex",
+{"id": "azurex", "finish": {"coat": "scale", "types": ["bog", "hearth"], "mood": "bold"},
  "palette": {"b": "#1a67c0", "b2": "#4e9be0", "bd": "#0d3f84", "bel": "#99c0e8", "rk": "#8a7b67", "rk2": "#a89980", "sun": "#ffcf3a", "ink": "#0b1a38"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 89.7], "size": [71.3, 10.8], "colour": "rk", "rim": false, "pattern": "speckle", "pcolour": "rk2", "density": 40},

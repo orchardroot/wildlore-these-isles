@@ -1,4 +1,4 @@
-{"id": "orcaird",
+{"id": "orcaird", "finish": {"coat": "skin", "types": ["tide", "frost"], "mood": "fierce"},
  "palette": {"b": "#1e2430", "b2": "#36404e", "w": "#f6f8fa", "w2": "#cfd8e2", "sad": "#7c8896", "wave": "#3a82b0", "wave2": "#24608c", "foam": "#eaf6fa", "ink": "#10141c", "tooth": "#fbf6ea", "eye": "#14181e"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [96, 16], "colour": "wave2", "rim": false},

@@ -1,5 +1,5 @@
 {
- "id": "penydarren",
+ "id": "penydarren", "finish": {"coat": "metal", "types": ["iron", "hearth"], "mood": "fierce"},
  "palette": {
   "iron": "#3a3e46",
   "iron2": "#5c626c",

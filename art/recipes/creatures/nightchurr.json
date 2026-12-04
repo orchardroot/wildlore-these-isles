@@ -1,4 +1,4 @@
-{"id": "nightchurr",
+{"id": "nightchurr", "finish": {"coat": "feather", "types": ["night", "gale"], "mood": "bold"},
  "palette": {"f": "#806d58", "f2": "#44362a", "f3": "#ae9a7d", "buff": "#ceb48c", "wing": "#604f3d", "gape": "#de5760", "gape2": "#9e2a43", "bristle": "#201812", "ink": "#060403", "eye": "#e6cf90", "bark": "#603b25", "bark2": "#402617", "moss": "#74803d", "white": "#eae5da"},
  "layers": [
   {"shape": "rect", "at": [48.0, 87.5], "size": [99.4, 10.8], "colour": "bark", "round": 4, "pattern": "stripes", "pcolour": "bark2", "period": 5, "pangle": 90},

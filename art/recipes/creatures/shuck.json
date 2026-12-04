@@ -1,4 +1,4 @@
-{"id": "shuck",
+{"id": "shuck", "finish": {"coat": "fur", "types": ["night", "spirit"], "mood": "fierce"},
  "palette": {"k": "#1c1a2c", "k2": "#0a0912", "k3": "#403e5c", "k4": "#6a6890", "red": "#ff2a2a", "red2": "#a01020", "red3": "#5a0a18", "hot": "#ffd8c0", "mist": "#3a3a58", "mist2": "#5a5a80", "fang": "#ece6dc", "ink": "#06050a", "gum": "#7a1c2c", "claw": "#c8c0b8"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [96, 20], "colour": "mist", "rim": false, "shade": false},

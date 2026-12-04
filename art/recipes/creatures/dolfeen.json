@@ -1,4 +1,4 @@
-{"id": "dolfeen",
+{"id": "dolfeen", "finish": {"coat": "skin", "types": ["tide"], "mood": "gentle"},
  "anim": "shift", "bob": 3,
  "palette": {"grey": "#6c7480", "grey2": "#525a66", "belly": "#e6e2dc", "fin": "#464e5a", "water": "#5e7c78", "water2": "#9cbcb0", "foam": "#f2f8f4", "ink": "#141a20", "blush": "#e8a8a8"},
  "layers": [

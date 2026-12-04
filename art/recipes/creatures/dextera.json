@@ -1,4 +1,4 @@
-{"id": "dextera",
+{"id": "dextera", "finish": {"coat": "fur", "types": ["kin"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[40, 74], [36, 94], [44, 90], [48, 96], [52, 90], [60, 94], [56, 74]], "colour": "#1e1a22", "back_only": true},
   {"shape": "line", "points": [[38, 26], [26, 24], [16, 16], [12, 8]], "width": 5, "colour": "#eadfc8", "mirror": true},

@@ -1,4 +1,4 @@
-{"id": "gealhare",
+{"id": "gealhare", "finish": {"coat": "fur", "types": ["kin", "fae"], "mood": "bold"},
  "layers": [
   {"shape": "ellipse", "at": [32, 20], "size": [12, 40], "colour": "#eef0f8", "mirror": true, "angle": -6},
   {"shape": "poly", "points": [[24, 4], [30, 0], [36, 6], [28, 12]], "colour": "#9a8ad0", "mirror": true, "rim": false},

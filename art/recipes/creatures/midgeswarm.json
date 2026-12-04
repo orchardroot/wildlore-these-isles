@@ -1,4 +1,4 @@
-{"id": "midgeswarm",
+{"id": "midgeswarm", "finish": {"coat": "shell", "types": ["bog", "gale"], "mood": "bold"},
  "palette": {"b": "#4a3a34", "b2": "#2e2420", "wing": "#cfe0ea", "smoke": "#8a7e76", "smoke2": "#6a605a", "ink": "#1c1410", "eye": "#f4e8c8", "tooth": "#fbf6ea"},
  "layers": [
   {"shape": "circle", "at": [48, 60], "r": 26, "colour": "smoke2"},

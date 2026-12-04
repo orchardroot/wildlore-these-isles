@@ -1,4 +1,4 @@
-{"id": "leveret",
+{"id": "leveret", "finish": {"coat": "fur", "types": ["kin", "fae"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [38, 14], "size": [10, 30], "colour": "#b8844c", "mirror": true, "angle": -8},
   {"shape": "poly", "points": [[32, 4], [38, 2], [42, 10], [34, 12]], "colour": "#2a2028", "mirror": true, "rim": false},

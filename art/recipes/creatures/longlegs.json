@@ -1,4 +1,4 @@
-{"id": "longlegs",
+{"id": "longlegs", "finish": {"coat": "shell", "types": ["bog", "gale"], "mood": "fierce"},
  "palette": {"leg": "#7e6e3e", "leg2": "#4e4426", "body": "#c4a85a", "body2": "#8a7430", "wing": "#dae8f2", "vein": "#a8bccc"},
  "layers": [
   {"shape": "line", "points": [[46, 50], [30, 28], [12, 22], [2, 38]], "width": 1.8, "colour": "leg", "mirror": true, "shade": false, "rim": true},

@@ -1,4 +1,4 @@
-{"id": "glisglis",
+{"id": "glisglis", "finish": {"coat": "fur", "types": ["kin", "night"], "mood": "sleepy"},
  "palette": {"g": "#a8a8ac", "g2": "#76767e", "g3": "#d0d0d4", "cream": "#ecebe8", "ring": "#2e2c34", "pink": "#eaa4a8", "nose": "#3a2a2c", "nut": "#b88a4a", "nut2": "#7a5a2c", "cap": "#88a850", "wisk": "#f4f4f4"},
  "layers": [
   {"shape": "poly", "points": [[66, 80], [90, 74], [96, 50], [88, 22], [76, 30], [82, 52], [74, 66]], "colour": "g", "pattern": "stripes", "pcolour": "g2", "period": 5, "pangle": 20},

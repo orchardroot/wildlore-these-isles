@@ -1,4 +1,4 @@
-{"id": "fentiger",
+{"id": "fentiger", "finish": {"coat": "fur", "types": ["night", "bog"], "mood": "fierce"},
  "palette": {"t": "#c8862e", "t2": "#2a1a10", "cream": "#ecdcb8", "reed": "#b4a058", "reed2": "#7a6a2c", "peat": "#3a2a1c", "amber": "#e8c838", "pink": "#c8706a", "ink": "#140a04", "fang": "#fbf6ea"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [92, 9], "colour": "peat", "rim": false},

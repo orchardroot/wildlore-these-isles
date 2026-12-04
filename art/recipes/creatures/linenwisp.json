@@ -1,4 +1,4 @@
-{"id": "linenwisp",
+{"id": "linenwisp", "finish": {"coat": "cloth", "types": ["hedgerow", "fae"], "mood": "bold"},
  "palette": {"cream": "#f2e8cc", "cream2": "#d8c8a0", "pearl": "#fbf4f0", "blue": "#7aa8f0", "blue2": "#a8c8fa", "gold": "#f8dc6a", "pink": "#f4b8d4", "lav": "#cbb4f0", "blush": "#f4a8b8", "ink": "#4a3250", "tail": "#e4d6f2"},
  "layers": [
   {"shape": "poly", "points": [[34, 56], [20, 76], [30, 84], [40, 92], [48, 86], [56, 94], [66, 84], [76, 76], [62, 56]], "colour": "tail", "pattern": "stripes", "pcolour": "lav", "period": 4, "pangle": 0},

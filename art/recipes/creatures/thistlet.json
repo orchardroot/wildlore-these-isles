@@ -1,4 +1,4 @@
-{"id": "thistlet",
+{"id": "thistlet", "finish": {"coat": "plant", "types": ["hedgerow", "brawn"], "mood": "gentle"},
  "palette": {"g": "#6aa854", "g2": "#3e7a3c", "pur": "#a860c8", "pur2": "#7a3a9c", "pink": "#e49ae0", "blush": "#f4a0a8", "ink": "#2a1a30", "foot": "#4e8a40"},
  "layers": [
   {"shape": "ellipse", "at": [38, 91], "size": [16, 8], "colour": "foot", "mirror": true},

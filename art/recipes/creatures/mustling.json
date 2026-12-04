@@ -1,4 +1,4 @@
-{"id": "mustling",
+{"id": "mustling", "finish": {"coat": "plant", "types": ["hearth"], "mood": "gentle"},
  "palette": {"y": "#f0c018", "y2": "#c89010", "pale": "#fae898", "leaf": "#5a9a38", "leaf2": "#3a7426", "flower": "#f8e040", "flame": "#f06a20", "ink": "#3a1a08", "cheek": "#f08848", "eye": "#2a1408"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [56, 8], "colour": "leaf2", "rim": false},

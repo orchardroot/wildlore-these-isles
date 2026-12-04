@@ -1,4 +1,4 @@
-{"id": "moolet",
+{"id": "moolet", "finish": {"coat": "fur", "types": ["kin"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [37, 86], "size": [12, 16], "colour": "#26222a", "mirror": true},
   {"shape": "ellipse", "at": [37, 94], "size": [12, 5], "colour": "#d8d0c4", "mirror": true, "rim": false},

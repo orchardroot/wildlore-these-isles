@@ -1,5 +1,5 @@
 {
- "id": "azurana",
+ "id": "azurana", "finish": {"coat": "scale", "types": ["bog", "hearth"], "mood": "gentle"},
  "palette": {
   "b": "#3a78c0",
   "b2": "#6aa8e0",

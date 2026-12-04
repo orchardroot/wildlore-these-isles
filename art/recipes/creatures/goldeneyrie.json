@@ -1,4 +1,4 @@
-{"id": "goldeneyrie",
+{"id": "goldeneyrie", "finish": {"coat": "feather", "types": ["gale", "stone"], "mood": "fierce"},
  "palette": {"br": "#7a5a3c", "br2": "#4e3a28", "gold": "#e0b050", "gold2": "#b88a30", "hl": "#f8e098", "bill": "#e8b830", "bill2": "#a88820", "ink": "#1c1410", "eye": "#ffd23a", "foot": "#e8b828", "tail": "#5e4630", "rock": "#6a6c76", "rock2": "#4e5058"},
  "layers": [
   {"shape": "rect", "at": [48, 92], "size": [50, 6], "colour": "rock", "round": 2},

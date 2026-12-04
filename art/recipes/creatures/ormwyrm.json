@@ -1,4 +1,4 @@
-{"id": "ormwyrm",
+{"id": "ormwyrm", "finish": {"coat": "scale", "types": ["storm", "stone"], "mood": "bold"},
  "palette": {"sea": "#2c5a72", "sea2": "#4a88a0", "foam": "#e4f4f4", "rock": "#6e6c64", "rock2": "#8e8a7c", "turf": "#6a9a4a", "turf2": "#8aba5a", "body": "#4e7a62", "body2": "#6a9a78", "belly": "#cfd8b4", "crest": "#e8f4ff", "crest2": "#7ab8e8", "spark": "#fff6a0", "ink": "#141c1a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 89], "size": [96, 14], "colour": "sea", "rim": false},

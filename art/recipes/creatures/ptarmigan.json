@@ -1,4 +1,4 @@
-{"id": "ptarmigan",
+{"id": "ptarmigan", "finish": {"coat": "feather", "types": ["frost", "gale"], "mood": "bold"},
  "palette": {"w": "#f8fafc", "w2": "#d0deee", "ice": "#9ccaee", "ice2": "#6aa6dc", "br": "#8a7660", "red": "#e0404a", "bill": "#34343a", "ink": "#1c2030", "ft": "#eef2f6", "blush": "#f0b0b8"},
  "layers": [
   {"shape": "poly", "points": [[34, 60], [8, 40], [6, 60], [10, 76], [24, 84], [36, 78]], "colour": "w", "mirror": true, "pattern": "stripes", "pcolour": "w2", "period": 6, "pangle": 40},

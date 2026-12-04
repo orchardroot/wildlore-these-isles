@@ -1,4 +1,4 @@
-{"id": "puffkin",
+{"id": "puffkin", "finish": {"coat": "plant", "types": ["hedgerow"], "mood": "gentle"},
  "palette": {"puff": "#f0e8d4", "puff2": "#d8caa8", "tan": "#b89a6c", "pore": "#6a5438", "spore": "#ddd0b0", "ink": "#2e2418", "blush": "#f0a898", "grass": "#6a9a40", "grass2": "#9cc064"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [54, 10], "colour": "grass", "rim": false, "pattern": "speckle", "pcolour": "grass2", "density": 40},

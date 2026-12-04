@@ -1,4 +1,4 @@
-{"id": "glowmite",
+{"id": "glowmite", "finish": {"coat": "shell", "types": ["fae", "night"], "mood": "gentle"},
  "layers": [
   {"shape": "line", "points": [[34, 80], [28, 90]], "width": 2, "colour": "#3a2c48", "mirror": true},
   {"shape": "line", "points": [[38, 66], [30, 76]], "width": 2, "colour": "#3a2c48", "mirror": true},

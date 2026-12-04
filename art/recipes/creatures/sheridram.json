@@ -1,4 +1,4 @@
-{"id": "sheridram",
+{"id": "sheridram", "finish": {"coat": "ceramic", "types": ["hearth", "spirit"], "mood": "bold"},
  "palette": {"glass": "#d8e8ec", "glass2": "#b0c8d0", "coffee": "#3e2216", "coffee2": "#5e3420", "cream": "#f6ecd2", "cream2": "#e2cea0", "amber": "#e8a848", "amber2": "#f6d090", "wing": "#8ea4b4", "wing2": "#6a8090", "goggle": "#7a5a3a", "lens": "#9fd8e8", "ink": "#f6ecd2", "blush": "#d08060", "shadow": "#6e6252"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [72, 9], "colour": "shadow", "rim": false, "shade": false},

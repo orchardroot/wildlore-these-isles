@@ -1,4 +1,4 @@
-{"id": "bittling",
+{"id": "bittling", "finish": {"coat": "feather", "types": ["bog", "gale"], "mood": "gentle"},
  "palette": {"f": "#c8a468", "f2": "#7a5a34", "f3": "#e8d4a0", "cream": "#f2e6c4", "beak": "#d8b84c", "beak2": "#8a6a1c", "reed": "#8aa448", "reed2": "#5a7a30", "reedt": "#7a4a2c", "wave": "#4a8a8c", "ink": "#1a140e", "eye": "#f0d050"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [92, 10], "colour": "wave", "rim": false},

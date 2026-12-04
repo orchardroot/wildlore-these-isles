@@ -1,4 +1,4 @@
-{"id": "damlord",
+{"id": "damlord", "finish": {"coat": "fur", "types": ["brook", "brawn"], "mood": "fierce"},
  "palette": {"fur": "#543525", "fur2": "#342117", "belly": "#966d48", "tooth": "#ea961b", "tooth2": "#ce6d00", "scale": "#216060", "scale2": "#3a907f", "water": "#267da6", "water2": "#79c8de", "eye": "#eac223", "nose": "#120a0c", "weed": "#3d702e", "ink": "#120a0c"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 89.7], "size": [103.7, 15.1], "colour": "water2", "rim": false, "shade": false},

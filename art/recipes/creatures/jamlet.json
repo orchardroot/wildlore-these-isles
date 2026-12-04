@@ -1,4 +1,4 @@
-{"id": "jamlet",
+{"id": "jamlet", "finish": {"coat": "ceramic", "types": ["hearth"], "mood": "gentle"},
  "palette": {"jam": "#e8761c", "jam2": "#c4520e", "peel": "#f7b04a", "glass": "#fde6b0", "rim": "#f2c27a", "cloth": "#d63a2c", "white": "#f8f2e6", "string": "#c8a46a", "label": "#f6efd8", "ink": "#3a1a10", "blush": "#ff9a7a", "floor": "#b08458"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [54, 8], "colour": "floor", "rim": false},

@@ -1,4 +1,4 @@
-{"id": "hootenanny",
+{"id": "hootenanny", "finish": {"coat": "feather", "types": ["night", "gale"], "mood": "bold"},
  "palette": {"tawny": "#9b5c37", "streak": "#67331c", "pale": "#ddbe98", "disc": "#7e452a", "beak": "#dca136", "talon": "#cb9d54", "wing": "#824729", "spot": "#e7d8c0"},
  "layers": [
   {"shape": "ellipse", "at": [48.0, 85.4], "size": [43.2, 13.0], "colour": "streak", "back_only": true},

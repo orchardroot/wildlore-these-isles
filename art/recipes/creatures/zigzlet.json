@@ -1,4 +1,4 @@
-{"id": "zigzlet",
+{"id": "zigzlet", "finish": {"coat": "scale", "types": ["hedgerow", "night"], "mood": "gentle"},
  "palette": {"skin": "#b8a064", "skin2": "#8a7440", "zig": "#2e2418", "belly": "#e8dcb0", "tongue": "#e03a4a", "eye": "#e8782a", "blush": "#f0a090", "ink": "#2e2418", "leaf": "#6a9a3c"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [80, 9], "colour": "leaf", "rim": false, "shade": false},

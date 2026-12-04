@@ -1,4 +1,4 @@
-{"id": "thornsow",
+{"id": "thornsow", "finish": {"coat": "fur", "types": ["hedgerow", "brawn"], "mood": "fierce"},
  "palette": {"hide": "#4d5538", "hide2": "#6a7448", "moss": "#6f9a3c", "moss2": "#a6c85e", "thorn": "#5a4630", "bone": "#e2d2a8", "head": "#8c6a48", "head2": "#6a4c32", "snout": "#e0a8a0", "snout2": "#b87870", "tusk": "#fbf3d8", "hoof": "#2b2220", "ear": "#6e5238", "earin": "#e8a0a0", "eye": "#f0a830"},
  "layers": [
   {"shape": "ellipse", "at": [19, 80], "size": [20, 24], "colour": "head", "mirror": true},

@@ -1,4 +1,4 @@
-{"id": "barkdeer",
+{"id": "barkdeer", "finish": {"coat": "fur", "types": ["kin", "night"], "mood": "gentle"},
  "palette": {"f": "#9a5a30", "f2": "#6a3a1c", "f3": "#c88a54", "cream": "#ecdcc0", "horn": "#3a2a24", "tusk": "#f6f0e0", "nose": "#2a1a18", "pink": "#e89a8a", "ink": "#1a1210", "leaf": "#6a9a48", "leaf2": "#4a7a34"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [90, 10], "colour": "leaf2", "rim": false},

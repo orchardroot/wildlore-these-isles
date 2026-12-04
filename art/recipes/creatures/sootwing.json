@@ -1,4 +1,4 @@
-{"id": "sootwing",
+{"id": "sootwing", "finish": {"coat": "shell", "types": ["night", "iron"], "mood": "bold"},
  "palette": {"soot": "#2a2830", "soot2": "#4a4654", "rust": "#a85a30", "rust2": "#d8843c", "pale": "#9c98a4", "ant": "#6a6070", "glow": "#ff9a2a", "ember": "#ffd070", "smoke": "#6a6672"},
  "layers": [
   {"shape": "line", "points": [[44, 18], [34, 4], [24, 4]], "width": 2, "colour": "ant", "shade": false, "mirror": true},

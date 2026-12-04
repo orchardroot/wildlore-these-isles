@@ -1,4 +1,4 @@
-{"id": "ptarmlet",
+{"id": "ptarmlet", "finish": {"coat": "feather", "types": ["frost", "gale"], "mood": "gentle"},
  "palette": {"w": "#f8fafc", "w2": "#d6e2ee", "ice": "#a8d0f0", "br": "#9a8670", "red": "#d8404a", "bill": "#3a3a40", "ink": "#1c2030", "blush": "#f0b0b8", "ft": "#eef2f6"},
  "layers": [
   {"shape": "ellipse", "at": [38, 91], "size": [16, 9], "colour": "ft", "mirror": true},

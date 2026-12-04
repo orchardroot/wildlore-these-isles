@@ -1,4 +1,4 @@
-{"id": "kindlet",
+{"id": "kindlet", "finish": {"coat": "fur", "types": ["hearth"], "mood": "gentle"},
  "palette": {"fur": "#c8622c", "fur2": "#9b4422", "cream": "#f7e4c8", "tuft": "#4a2418", "nose": "#2a2024", "ember": "#ff8a2a", "ember2": "#ffd84a", "blush": "#ee9a8a"},
  "layers": [
   {"shape": "ellipse", "at": [72, 56], "size": [28, 58], "colour": "fur", "angle": 14, "pattern": "spines", "n": 18, "pcolour": "fur2", "front_only": true},

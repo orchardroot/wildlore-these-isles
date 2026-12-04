@@ -1,4 +1,4 @@
-{"id": "illuminade",
+{"id": "illuminade", "finish": {"coat": "metal", "types": ["storm", "urban"], "mood": "bold"},
  "palette": {"frame": "#2c2c56", "frame2": "#3e3e72", "glass": "#ffd448", "glass2": "#ffb030", "shine": "#fffbe0", "ink": "#3a2410", "red": "#ff4a4a", "green": "#4cf07a", "blue": "#4ab4ff", "yellow": "#ffe84a", "pink": "#ff7ad8", "white": "#fff8e0"},
  "layers": [
   {"shape": "rect", "at": [36, 84], "size": [7, 20], "colour": "frame", "mirror": true},

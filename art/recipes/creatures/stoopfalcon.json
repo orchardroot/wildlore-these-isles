@@ -1,4 +1,4 @@
-{"id": "stoopfalcon",
+{"id": "stoopfalcon", "finish": {"coat": "feather", "types": ["gale", "urban"], "mood": "fierce"},
  "palette": {"b": "#52688a", "b2": "#2e3c58", "b3": "#8aa4c4", "cream": "#f4eee0", "bar": "#9aa6b8", "hood": "#222c3e", "beak": "#f4d050", "beak2": "#a07818", "ink": "#101218", "cloud": "#f4f8fc", "cloud2": "#cfdbea", "talon": "#f4d050", "eye": "#f4d870"},
  "layers": [
   {"shape": "ellipse", "at": [10, 62], "size": [22, 7], "colour": "cloud2", "rim": false, "shade": false},

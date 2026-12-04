@@ -1,4 +1,4 @@
-{"id": "gentlet",
+{"id": "gentlet", "finish": {"coat": "plant", "types": ["hedgerow", "stone"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [30, 90], "size": [26, 10], "colour": "#4a8a3a", "mirror": true, "angle": -14},
   {"shape": "ellipse", "at": [24, 84], "size": [16, 7], "colour": "#58983e", "mirror": true, "angle": -30},

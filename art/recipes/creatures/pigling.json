@@ -1,4 +1,4 @@
-{"id": "pigling",
+{"id": "pigling", "finish": {"coat": "fur", "types": ["hearth"], "mood": "gentle"},
  "palette": {"hot": "#e4702a", "hot2": "#ffb04a", "ember": "#ffe68a", "iron": "#3e3634", "snout": "#ff9670", "snout2": "#d8603a", "ear": "#c8541e", "earin": "#ffc080", "sand": "#c8a878", "sand2": "#a8885a", "ink": "#2a1408"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [70, 10], "colour": "sand", "rim": false, "pattern": "speckle", "pcolour": "sand2", "density": 30},

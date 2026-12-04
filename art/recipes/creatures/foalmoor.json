@@ -1,4 +1,4 @@
-{"id": "foalmoor",
+{"id": "foalmoor", "finish": {"coat": "fur", "types": ["kin", "stone"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [37, 86], "size": [13, 18], "colour": "#7a4a2a", "mirror": true},
   {"shape": "ellipse", "at": [37, 94], "size": [13, 5], "colour": "#2a2020", "mirror": true, "rim": false},

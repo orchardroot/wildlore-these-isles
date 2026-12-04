@@ -1,4 +1,4 @@
-{"id": "selklet",
+{"id": "selklet", "finish": {"coat": "skin", "types": ["tide", "fae"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [38, 92], "size": [17, 7], "colour": "#b8b8c8", "mirror": true, "rim": false},
   {"shape": "ellipse", "at": [48, 70], "size": [52, 46], "colour": "#e6e6ee"},

@@ -1,4 +1,4 @@
-{"id": "doublewheel",
+{"id": "doublewheel", "finish": {"coat": "plain", "types": ["brawn", "hearth"], "mood": "fierce"},
  "palette": {"rind": "#c4741f", "rind2": "#9c5516", "paste": "#e99a2e", "paste2": "#f3b84e", "bite": "#f6d684", "dark": "#7a4a14", "ribbon": "#c8323a", "ink": "#3a1e0c", "boot": "#5a3a20", "bruise": "#8a4a3a", "gold": "#e8c050"},
  "layers": [
   {"shape": "ellipse", "at": [48, 93], "size": [64, 5], "colour": "#3a2a18", "rim": false, "shade": false},

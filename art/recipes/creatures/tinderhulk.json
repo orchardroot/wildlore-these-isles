@@ -1,4 +1,4 @@
-{"id": "tinderhulk",
+{"id": "tinderhulk", "finish": {"coat": "plant", "types": ["hearth", "stone"], "mood": "bold"},
  "palette": {"char": "#2d211d", "char2": "#4d3a30", "ring": "#7d6d62", "ring2": "#ab9c92", "bark": "#7d6649", "bark2": "#5d4933", "wood": "#cbb68a", "wood2": "#af9668", "ember": "#e3740e", "glow": "#f2bf45", "smoke": "#9b9894", "ink": "#0d0907"},
  "layers": [
   {"shape": "rect", "at": [48.0, 80.8], "size": [92.4, 17.6], "round": 6, "colour": "bark", "pattern": "stripes", "pcolour": "bark2", "period": 5, "pangle": 8},
