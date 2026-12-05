@@ -32,6 +32,10 @@ var _bad_grind := {}
 var _bad_grind_sig := -1  # the flags the list was built under: a gate that opens (any flag change) clears it
 var _rail_dest := ""
 var _in_rail := false
+## Tiles that kept refusing the bot with nothing it could see there (a routine NPC passing, a train at a crossing):
+## {zone: {tile: true}}, planned round until the zone is left. Cleared on a zone change.
+var _avoid := {}
+var _avoid_zone := ""
 var _bag_opened := false
 var _rz := {}
 var _rz_base := {}
@@ -710,12 +714,27 @@ func _walk_to(zone_id: String, target: Vector2i, fatal := true) -> bool:
 		await _heal_if_low(0.35)
 		Pathfinder.abilities = FieldMoves.abilities(Game.data)
 		var blocked := {}
+		if _avoid_zone != Game.data.zone_id:
+			_avoid = {}
+			_avoid_zone = Game.data.zone_id
+		for t in _avoid:
+			if t != target:
+				blocked[t] = true
+		for t in ow.zone.blocked:
+			# the live zone: things put down while you're there (a Christmas tree in the square, a flag on a national
+			# day, a show ring, a summit marker) that the routing copy of the zone knows nothing about
+			if t != target:
+				blocked[t] = true
 		for n in ow.npcs:
 			# wanderers step aside, so in full mode only NPCs that stand still are planned round
 			if is_instance_valid(n) and n.grid_pos != target and not _unbeaten_trainer(n.def) \
 					and (mode != "full" or wander_waits > 3 or str(n.def.get("move", "still")) == "still"):
 				blocked[n.grid_pos] = true
 		var legs := _plan(zone_id, target, blocked) if mode == "full" else Pathfinder.route(_routing_zones(), Game.data.zone_id, ow.player.grid_pos, zone_id, target, blocked)
+		if legs.is_empty() and not _avoid.is_empty():
+			_avoid = {}  # the only way is through a tile that refused us: wait a little and try it again
+			await _wait(2.0)
+			continue
 		if legs.is_empty() and wander_waits > 3:
 			wander_waits = 0  # no way round the wanderers: walk up and wait for them instead
 			await _wait(0.5)
@@ -774,6 +793,15 @@ func _walk_to(zone_id: String, target: Vector2i, fatal := true) -> bool:
 							await _settle()
 					elif not ok and Game.data.zone_id == leg.zone and ow.player.grid_pos == before:
 						stuck += 1
+						if stuck % 4 == 0:
+							# something it can't see keeps refusing the step (a routine NPC, a still one where the plan
+							# didn't expect it): say what is there, plan round the tile, and give it a moment
+							var ahead := GridMotion.step(before, dir)
+							var who: Node = ow.npc_at(ahead)
+							print("BOT: %s %s refuses the step %s (%s); planning round it" % [Game.data.zone_id, ahead, dir,
+								str(who.def.get("id", "?")) if who else ow.can_enter(ahead, GridMotion.dir_vec(dir))])
+							_avoid[ahead] = true
+							await _wait(1.0)
 						if stuck > 30:
 							return _soft_fail("blocked repeatedly at %s in %s heading %s" % [before, Game.data.zone_id, dir], fatal)
 					deviated = true
