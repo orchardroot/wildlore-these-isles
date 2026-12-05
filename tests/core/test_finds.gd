@@ -166,6 +166,49 @@ func test_report_splits_the_reward_with_the_landowner() -> void:
 	assert_true(Finds.report(d, {"kind": "hoard", "id": "roaches_torcs"}).is_empty(), "only reported once")
 	assert_true(Finds.to_report(d).is_empty())
 
+func test_a_lone_treasure_find_in_scotland_follows_scots_law() -> void:
+	var d := _data()
+	var r := Finds.record(d, [{"id": "posy_ring"}], "galloway")
+	assert_eq(r.treasure, ["posy_ring"])
+	assert_eq(Finds.to_report(d), [{"kind": "single", "id": "posy_ring", "law": "scot"}], "tagged with the site's law")
+	var out := Finds.report(d, Finds.to_report(d)[0])
+	var full := int(Finds.find("posy_ring").reward)
+	assert_eq(str(out.law), "scot")
+	assert_eq(int(out.share), full, "no landowner's share in Scotland")
+	assert_true(str(out.museum).contains("Scotland"), "allocated to a museum in Scotland")
+	assert_false(Finds.reported(d, "posy_ring"), "a Scottish find doesn't fill the Potteries' case")
+	assert_true(Finds.to_report(d).is_empty())
+	Finds.record(d, [{"id": "posy_ring"}], "roaches")
+	assert_eq(Finds.to_report(d), [{"kind": "single", "id": "posy_ring"}], "an English one goes to the coroner")
+	assert_eq(str(Finds.report(d, Finds.to_report(d)[0]).law), "ew")
+
+func test_a_second_lone_treasure_find_is_disclaimed_for_a_quarter() -> void:
+	var d := _data()
+	Finds.record(d, [{"id": "silver_brooch"}, {"id": "silver_brooch"}], "kent")
+	var full := int(Finds.find("silver_brooch").reward)
+	var a := Finds.report(d, {"kind": "single", "id": "silver_brooch"})
+	var b := Finds.report(d, {"kind": "single", "id": "silver_brooch"})
+	assert_false(bool(a.second))
+	assert_eq(int(a.valuation), full)
+	assert_true(bool(b.second), "the museum has one already")
+	assert_eq(int(b.valuation), full / 4)
+	assert_eq(int(b.share), full / 8, "the dealer's price, split with the landowner")
+
+func test_hoards_go_to_a_museum_near_the_find_and_tell_their_story_in_two_presses() -> void:
+	assert_eq(str(Finds.hoard("roaches_torcs").museum), "the Potteries Museum", "the Potteries keep the Staffordshire gold")
+	for h in Finds.hoards():
+		assert_true(str(Finds.hoard(h).get("museum", "")) != "", h + " names its museum")
+		var lines := Finds.hoard_story(h)
+		assert_eq(lines.size(), 2, h + " story is two presses")
+		for l in lines:
+			assert_true(str(l).length() <= 220, h + " story line fits one press")
+	for l in Finds.cfg().anning:
+		assert_true(str(l).length() <= 240, "every Anning line fits one press")
+	var d := _data()
+	for p in Finds.hoard("fen_silver").pieces:
+		Finds.record(d, [{"id": p}])
+	assert_eq(str(Finds.report(d, {"kind": "hoard", "id": "fen_silver"}).museum), str(Finds.hoard("fen_silver").museum))
+
 func test_scots_law_pays_the_finder_and_damage_costs_valuation() -> void:
 	assert_eq(Finds.finder_share(1000, "scot"), 1000)
 	assert_eq(Finds.finder_share(1000, "ew"), 500)

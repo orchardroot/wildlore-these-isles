@@ -23,7 +23,10 @@ const FLAG_HOARD := "fnd_hoard_"    # fnd_hoard_<hoard> = pieces found so far
 const FLAG_HOARDD := "fnd_hoardd_"  # fnd_hoardd_<hoard> = how many of them got nicked by a spade
 const FLAG_REPORTED := "fnd_rep_"   # fnd_rep_<hoard or find> = true once reported and acquired
 const FLAG_TREASURE := "fnd_trs_"   # fnd_trs_<find> = a lone Treasure find waiting to be reported
+const FLAG_TREASURE_SCOT := "fnd_trss_"  # fnd_trss_<find> = one found in Scotland, for the Treasure Trove Unit
 const FLAG_INTRO := "fnd_met_"      # fnd_met_<site> = the local has explained the rules
+const FLAG_HOWTO := "fnd_howto"     # true once "How does it work?" has played before a first sweep
+const FLAG_HOWTO_FOSSIL := "fnd_howto_fossil"  # true once "How do I split one?" has played before a first trip
 const FLAG_KEEP_SEEN := "fnd_keeps_seen"
 
 # the field, in metres, and the coil
@@ -73,6 +76,11 @@ static func hoard(id: String) -> Dictionary:
 
 static func hoards() -> Array:
 	return cfg().hoards.keys()
+
+## A hoard's real-life story as lines to say, one press each (data may give one string or a list).
+static func hoard_story(id: String) -> Array:
+	var s: Variant = hoard(id).get("story", "")
+	return s.map(func(x): return str(x)) if s is Array else [str(s)]
 
 static func rooms() -> Array:
 	return cfg().rooms
@@ -328,9 +336,10 @@ static func strike(item: Dictionary, err: float, power: float, easy := false) ->
 
 # ---- what you bring home
 
-## Puts a session's finds in the record: `found` is [{id, damaged}]. Returns {"new": [first-ever ids], "box": [ids
-## for the finds box], "junk": [ids], "hoard": {id, got, of, piece} or {}, "treasure": [ids]}.
-static func record(data: GameStateData, found: Array) -> Dictionary:
+## Puts a session's finds in the record: `found` is [{id, damaged}] from `site_id` (whose law a lone Treasure find
+## comes under). Returns {"new": [first-ever ids], "box": [ids for the finds box], "junk": [ids], "hoard": {id, got,
+## of, piece} or {}, "treasure": [ids]}.
+static func record(data: GameStateData, found: Array, site_id := "") -> Dictionary:
 	var out := {"new": [], "box": [], "junk": [], "hoard": {}, "treasure": []}
 	for f in found:
 		var id := str(f.get("id", ""))
@@ -352,7 +361,8 @@ static func record(data: GameStateData, found: Array) -> Dictionary:
 				data.set_flag(FLAG_HOARDD + hid, _int(data, FLAG_HOARDD + hid) + 1)
 			out.hoard = {"id": hid, "got": _int(data, FLAG_HOARD + hid), "of": hoard(hid).pieces.size(), "piece": id}
 		elif bool(fd.get("treasure", false)):
-			data.set_flag(FLAG_TREASURE + id, _int(data, FLAG_TREASURE + id) + 1)
+			var tk := (FLAG_TREASURE_SCOT if law_for_site(site_id) == "scot" else FLAG_TREASURE) + id
+			data.set_flag(tk, _int(data, tk) + 1)
 			out.treasure.append(id)
 		else:
 			var key := (FLAG_BOXD if dmg else FLAG_BOX) + id
@@ -369,7 +379,8 @@ static func hoard_complete(data: GameStateData, hoard_id: String) -> bool:
 static func reported(data: GameStateData, id: String) -> bool:
 	return data.flag(FLAG_REPORTED + id) == true
 
-## Treasure waiting for the coroner: [{"kind": "hoard"|"single", "id"}], hoards first.
+## Treasure waiting to be reported: [{"kind": "hoard"|"single", "id"}], hoards first; a lone find from Scotland
+## carries "law": "scot" (it goes to the Treasure Trove Unit, not a coroner).
 static func to_report(data: GameStateData) -> Array:
 	var out := []
 	for h in hoards():
@@ -378,9 +389,11 @@ static func to_report(data: GameStateData) -> Array:
 	for id in cfg().finds:
 		if is_treasure(id) and _int(data, FLAG_TREASURE + id) > 0:
 			out.append({"kind": "single", "id": id})
+		if is_treasure(id) and _int(data, FLAG_TREASURE_SCOT + id) > 0:
+			out.append({"kind": "single", "id": id, "law": "scot"})
 	return out
 
-## The law a find comes under: "scot" if its hoard's site is in Scotland, else "ew".
+## The law a find comes under: "scot" if its site is in Scotland, else "ew".
 static func law_for_site(site_id: String) -> String:
 	return str(site(site_id).get("law", "ew"))
 
@@ -389,8 +402,11 @@ static func law_for_site(site_id: String) -> String:
 static func finder_share(valuation: int, law_kind: String) -> int:
 	return valuation if law_kind == "scot" else valuation / 2
 
-## Reports a piece of Treasure: the inquest, the valuation, the museum buys it and it goes on show. Returns
-## {"valuation", "share", "law", "name", "damaged"} (share is what you are paid), or {} if there was nothing to report.
+## Reports a piece of Treasure. England, Wales and Northern Ireland: the inquest, the valuation, a museum buys it
+## (a second copy of a lone find is disclaimed and sold on for a quarter, split with the landowner). Scotland: the
+## Crown claims it, it is allocated to a Scottish museum (never the Potteries' case) and the reward is all the
+## finder's. Returns {"valuation", "share", "law", "name", "damaged", "museum", "second"} (share is what you are
+## paid), or {} if there was nothing to report.
 static func report(data: GameStateData, item: Dictionary) -> Dictionary:
 	var id := str(item.get("id", ""))
 	if str(item.get("kind", "")) == "hoard":
@@ -401,7 +417,16 @@ static func report(data: GameStateData, item: Dictionary) -> Dictionary:
 		var val := int(roundf(float(h.reward) * maxf(0.5, 1.0 - HOARD_DAMAGE_CUT * float(dmg))))
 		var lk := law_for_site(str(h.site))
 		data.set_flag(FLAG_REPORTED + id, true)
-		return {"valuation": val, "share": finder_share(val, lk), "law": lk, "name": str(h.name), "damaged": dmg}
+		return {"valuation": val, "share": finder_share(val, lk), "law": lk, "name": str(h.name), "damaged": dmg,
+			"museum": str(h.get("museum", cfg().get("museum_name", "the Potteries Museum"))), "second": false}
+	if str(item.get("law", "ew")) == "scot":
+		var ns := _int(data, FLAG_TREASURE_SCOT + id)
+		if ns <= 0:
+			return {}
+		data.set_flag(FLAG_TREASURE_SCOT + id, ns - 1)
+		var vs := int(find(id).get("reward", 0))
+		return {"valuation": vs, "share": finder_share(vs, "scot"), "law": "scot", "name": str(find(id).name), "damaged": 0,
+			"museum": str(cfg().get("scot_museum", "National Museums Scotland")), "second": false}
 	var n := _int(data, FLAG_TREASURE + id)
 	if n <= 0:
 		return {}
@@ -409,7 +434,8 @@ static func report(data: GameStateData, item: Dictionary) -> Dictionary:
 	var first := not reported(data, id)
 	data.set_flag(FLAG_REPORTED + id, true)
 	var v := int(find(id).get("reward", 0)) if first else int(find(id).get("reward", 0)) / 4  # a second one: the museum has one, it goes back to you to sell on
-	return {"valuation": v, "share": finder_share(v, "ew"), "law": "ew", "name": str(find(id).name), "damaged": 0}
+	return {"valuation": v, "share": finder_share(v, "ew"), "law": "ew", "name": str(find(id).name), "damaged": 0,
+		"museum": str(cfg().get("museum_name", "the Potteries Museum")), "second": not first}
 
 # ---- the finds box and the museum
 

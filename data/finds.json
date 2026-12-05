@@ -2,6 +2,8 @@
  "about": "Metal detecting, fossil hunting and the Potteries Museum's finds galleries (wave 59). Rules in core/finds.gd, the dig in ui/finds_screen.gd, the galleries in ui/museum_screen.gd, the talk in story/finds_run.gd.",
  "visits_per_week": 3,
  "museum_zone": "stoke_museum",
+ "museum_name": "the Potteries Museum",
+ "scot_museum": "National Museums Scotland",
  "metals": {
   "iron": {"vdi": [2, 14], "name": "iron"},
   "foil": {"vdi": [18, 30], "name": "foil"},
@@ -63,19 +65,23 @@
  "hoards": {
   "roaches_torcs": {"name": "The Roaches Torcs", "site": "roaches", "period": "prehistory", "reward": 3000, "metal": "gold",
    "pieces": ["torc_plain", "torc_twisted", "torc_decorated", "torc_bracelet"],
-   "story": "The real thing: in December 2016 two detectorists, Mark Hambleton and Joe Kania, found four gold torcs in a field in Leekfrith, near Leek. Three neck torcs and a bracelet, from about 400 to 250 BC, perhaps the oldest Iron Age gold work ever found in Britain. They are in the Potteries Museum in Hanley.",
+   "museum": "the Potteries Museum",
+   "story": ["The real thing: in December 2016 two detectorists, Mark Hambleton and Joe Kania, found four gold torcs in a field in Leekfrith, near Leek.", "Three neck torcs and a bracelet, from about 400 to 250 BC, perhaps the oldest Iron Age gold work ever found in Britain. They are in the Potteries Museum in Hanley."],
    "keepsake": {"name": "Replica Gold Torc", "shape": "ring", "col": "d9a520", "col2": "fff0a0", "line": "A brass copy of the torc from the Roaches. The real one is in a case in Hanley with your name on the label."}},
   "fen_silver": {"name": "The Fen Edge Silver", "site": "fens", "period": "roman", "reward": 2400, "metal": "silver",
    "pieces": ["fen_spoon", "fen_siliquae", "fen_solidus", "fen_bracelet", "fen_bowl"],
-   "story": "The real ones: in 1942 a ploughman, Gordon Butcher, turned up the Mildenhall Treasure at West Row on the Suffolk fen edge, with a great silver dish over 8 kilos in weight. In 1992 Eric Lawes went looking for a farmer's lost hammer near Hoxne and found 14,865 Roman coins and about 200 pieces of silver and gold. He shared the £1.75 million reward with the farmer. Both hoards are in the British Museum. So is the hammer.",
+   "museum": "Ely Museum",
+   "story": ["The real ones: in 1942 a ploughman, Gordon Butcher, turned up the Mildenhall Treasure at West Row on the Suffolk fen edge, with a great silver dish over 8 kilos in weight.", "In 1992 Eric Lawes went looking for a farmer's lost hammer near Hoxne and found 14,865 Roman coins. He shared the £1.75 million reward with the farmer. Both hoards are in the British Museum, and so is the hammer."],
    "keepsake": {"name": "Silver Spoon (Replica)", "shape": "stick", "col": "c8ccd0", "col2": "8890a0", "line": "A copy of a late Roman spoon from the fen edge. Mum uses it for jam, which is very late Roman of her."}},
   "wolds_viking": {"name": "The Wolds Silver", "site": "wolds", "period": "early_medieval", "reward": 2000, "metal": "silver",
    "pieces": ["viking_ingot", "viking_hacksilver", "viking_dirham", "viking_york_penny", "viking_brooch"],
-   "story": "The real ones: in 1840 workmen mending the bank of the Ribble at Cuerdale, near Preston, found about 40 kilos of Viking silver, some 8,600 coins, ingots and cut-up jewellery: the biggest Viking silver hoard ever found in Britain. In 2007 David and Andrew Whelan, father and son, found the Vale of York Hoard near Harrogate: 617 coins and a silver-gilt cup, now shared by the Yorkshire Museum and the British Museum.",
+   "museum": "the Yorkshire Museum in York",
+   "story": ["The real ones: in 1840 workmen mending the bank of the Ribble at Cuerdale, near Preston, found about 40 kilos of Viking silver, some 8,600 coins, ingots and cut-up jewellery.", "In 2007 David and Andrew Whelan, father and son, found the Vale of York Hoard near Harrogate: 617 coins and a silver-gilt cup, now shared by the Yorkshire Museum and the British Museum."],
    "keepsake": {"name": "Viking Arm-ring (Replica)", "shape": "ring", "col": "b8bcc4", "col2": "e8ecf0", "line": "A copy of the arm-ring from the Wolds, nicked where somebody tested the silver a thousand years ago."}},
   "downs_bronze": {"name": "The Downs Bronze Hoard", "site": "downs", "period": "prehistory", "reward": 800, "metal": "copper",
    "pieces": ["downs_axe", "downs_spear", "downs_sword", "downs_ingot"],
-   "story": "No gold in it at all, and still Treasure: since 2003 any group of two or more prehistoric metal objects found together is Treasure, whatever the metal. Bronze Age founders' hoards like this one, broken tools and scrap gathered for melting, turn up all over southern England.",
+   "museum": "Barbican House Museum in Lewes",
+   "story": ["No gold in it at all, and still Treasure: since 2003 any group of two or more prehistoric metal objects found together is Treasure, whatever the metal.", "Bronze Age founders' hoards like this one, broken tools and scrap gathered for melting, turn up all over southern England."],
    "keepsake": {"name": "Bronze Age Axe (Replica)", "shape": "badge", "col": "8a6a3a", "col2": "c8a060", "line": "A cast copy of the socketed axe from the Downs. It has a little loop for the binding, and a lot of patience in it."}}
  },
  "finds": {
@@ -112,7 +118,7 @@
   "eliz_sixpence": {"kind": "detect", "metal": "silver", "where": ["plough", "beach"], "w": 3, "period": "early_modern", "value": 20, "date": "1561 to 1602", "shape": "coin", "col": "c8ccd0", "name": "Elizabeth I sixpence",
    "fact": "Hammered silver, with a Tudor rose behind the queen's head and the year on the back. A dated coin is a gift to anyone trying to date a field. One coin on its own isn't Treasure."},
   "posy_ring": {"kind": "detect", "metal": "gold", "where": ["plough"], "w": 1, "period": "early_modern", "treasure": true, "reward": 600, "date": "1600s", "shape": "ring", "col": "e0b030", "name": "Gold posy ring",
-   "fact": "A gold ring with a motto engraved inside: a posy, from poesy. They were love tokens from the 1400s to the 1700s. Gold and over 300 years old, so it's Treasure and goes to the coroner."},
+   "fact": "A gold ring with a motto engraved inside: a posy, from poesy. They were love tokens from the 1400s to the 1700s. Gold and over 300 years old, so it's Treasure, and the law says you report it."},
 
   "edward_penny": {"kind": "detect", "metal": "silver", "where": ["plough"], "w": 4, "period": "medieval", "value": 18, "date": "1279 to 1307", "shape": "coin", "col": "c8ccd0", "name": "Edward I silver penny",
    "fact": "Before 1279 change meant cutting a silver penny into halves and quarters along the cross on the back. Edward I's new coinage that year brought proper round halfpennies and farthings."},
@@ -125,7 +131,7 @@
   "spindle_whorl": {"kind": "detect", "metal": "lead", "where": ["plough"], "w": 4, "period": "medieval", "value": 8, "date": "1200s to 1500s", "shape": "whorl", "col": "7a7a80", "name": "Lead spindle whorl",
    "fact": "The weight on a drop spindle, which spun wool into thread. Spinning went on wherever anyone stood still for long enough."},
   "silver_brooch": {"kind": "detect", "metal": "silver", "where": ["plough"], "w": 1, "period": "medieval", "treasure": true, "reward": 400, "date": "1300s", "shape": "brooch", "col": "c8ccd0", "name": "Silver ring brooch",
-   "fact": "A ring brooch, the pin pivoting across the middle to hold a cloak or a dress together. Silver and over 300 years old: Treasure, for the coroner."},
+   "fact": "A ring brooch, the pin pivoting across the middle to hold a cloak or a dress together. Silver and over 300 years old: Treasure, to be reported."},
 
   "strap_end": {"kind": "detect", "metal": "copper", "where": ["plough"], "w": 3, "period": "early_medieval", "value": 25, "date": "800s", "shape": "strap", "col": "a8843a", "name": "Anglo-Saxon strap end",
    "fact": "The metal tip of a belt, decorated with little animals in what is called the Trewhiddle style, after a hoard found in Cornwall in 1774."},
@@ -233,7 +239,8 @@
   "In 1811 her brother Joseph found the skull of a great sea reptile in the cliff. Mary, aged about twelve, found the rest of it. It was an ichthyosaur, and it set the scientists in London talking.",
   "In 1823 she found the first complete plesiosaur. The great French anatomist Georges Cuvier thought it was a fake, the neck far too long. He was wrong, and said so. In 1828 she found the first pterosaur skeleton outside Germany.",
   "She worked out that the stones inside ichthyosaurs were fossil droppings full of fish scales. She sold her finds to the gentlemen of science, who wrote them up in papers that rarely mentioned her name.",
-  "In 1833 a landslip on the cliff killed her dog, Tray, a few feet from her. She kept hunting. She died in 1847, and the Geological Society, which wouldn't admit women, marked her death anyway. A statue of her went up in Lyme Regis in 2022, after a campaign started by a schoolgirl."
+  "In 1833 a landslip on the cliff killed her dog, Tray, a few feet from her. She kept hunting. She died in 1847, and the Geological Society, which wouldn't admit women, marked her death anyway.",
+  "A statue of her went up in Lyme Regis in 2022, after a campaign started by a schoolgirl."
  ],
  "law": {
   "ew": "England, Wales and Northern Ireland: the Treasure Act 1996. Gold or silver over 300 years old, a group of old coins (two if they're gold or silver, ten if they're bronze), or any group of prehistoric metalwork is Treasure. You report it to the coroner within 14 days, usually through your Finds Liaison Officer. If a museum buys it, the reward is normally split between the finder and the landowner. Everything else belongs to the landowner, so ask first and agree a split.",

@@ -38,19 +38,25 @@ func detect(c: Dictionary) -> void:
 				if left <= 0:
 					await host.say(who, "Farmer says three goes a week and he means it. He's got a field to run. Come back next week.")
 					return
+				if data.flag(Finds.FLAG_HOWTO) != true:
+					await _howto_detect(who)
+					data.set_flag(Finds.FLAG_HOWTO, true)
 				Finds.use_visit(data, sid, Finds.week_now())
 				var res = await host.open_menu("finds:detect:%s" % sid)
 				await _settle(who, sid, res)
 				return
 			1:
-				await host.say(who, "Sweep the coil low and slow. The tone tells you the metal: a grunt for iron, a middle note for foil, ring-pulls, lead and gold, a high one for copper and silver. The number says the same, only jumpier.")
-				await host.say(who, "Dig on the loudest spot. The spade's quick, the trowel's careful. When the pinpointer in the hole starts screaming, you're close: put the spade down or you'll go straight through it. And mind the clock.")
+				await _howto_detect(who)
 			2:
 				await host.say(who, Finds.law(Finds.law_for_site(sid)))
 				await host.say(who, Finds.law("code"))
 			_:
 				await host.say(who, "Right you are. The field's not going anywhere. Neither is what's in it, mostly.")
 				return
+
+func _howto_detect(who: String) -> void:
+	await host.say(who, "Sweep the coil low and slow. The tone tells you the metal: a grunt for iron, a middle note for foil, ring-pulls, lead and gold, a high one for copper and silver. The number says the same, only jumpier.")
+	await host.say(who, "Dig on the loudest spot. The spade's quick, the trowel's careful. When the pinpointer in the hole starts screaming, you're close: put the spade down or you'll go straight through it. And mind the clock.")
 
 # ---- the fossil hunter
 
@@ -81,6 +87,9 @@ func fossil(c: Dictionary) -> void:
 			if Finds.visits_left(data, sid, Finds.week_now()) <= 0:
 				await host.say(who, "You've had your tides there this week. Give the sea a chance to bring down some more.")
 				continue
+			if data.flag(Finds.FLAG_HOWTO_FOSSIL) != true:
+				await _howto_fossil(who)
+				data.set_flag(Finds.FLAG_HOWTO_FOSSIL, true)
 			Finds.use_visit(data, sid, Finds.week_now())
 			var res = await host.open_menu("finds:fossil:%s" % sid)
 			await _settle(who, sid, res)
@@ -91,13 +100,16 @@ func fossil(c: Dictionary) -> void:
 				for line in Finds.cfg().get("anning", []):
 					await host.say(who, str(line))
 			"How do I split one?":
-				await host.say(who, "Look for the grey nodules on the beach, the round ones. A good one shows a keel or a ridge at the edge. Turn your chisel along the seam, then hit it: not too soft, not too hard.")
-				await host.say(who, "Get the strength right and it opens like a book. Belt it and it goes to bits. The tide comes in while you dither, and the cliff foot is richer, and stones come down there. Up to you.")
+				await _howto_fossil(who)
 			"The fossil code":
 				await host.say(who, Finds.law("fossil"))
 			_:
 				await host.say(who, "Fair enough. The cliff will have dropped something new by next time. It always does.")
 				return
+
+func _howto_fossil(who: String) -> void:
+	await host.say(who, "Look for the grey nodules on the beach, the round ones. A good one shows a keel or a ridge at the edge. Turn your chisel along the seam, then hit it: not too soft, not too hard.")
+	await host.say(who, "Get the strength right and it opens like a book. Belt it and it goes to bits. The tide comes in while you dither, and the cliff foot is richer, and stones come down there. Up to you.")
 
 # ---- after a dig or a tide
 
@@ -105,7 +117,7 @@ func fossil(c: Dictionary) -> void:
 func _settle(who: String, sid: String, res: Variant) -> void:
 	var data: GameStateData = host.data
 	var found: Array = res.get("found", []) if res is Dictionary else []
-	var rec := Finds.record(data, found)
+	var rec := Finds.record(data, found, sid)
 	var real := found.filter(func(f): return not Finds.is_junk(str(f.id)))
 	if real.is_empty():
 		if rec.junk.is_empty():
@@ -135,8 +147,13 @@ func _settle(who: String, sid: String, res: Variant) -> void:
 		await host.say(who, "Scots law: we report all of it to the Treasure Trove Unit. If they don't claim it, it comes back to you. I'll send the forms off.")
 	if not rec.hoard.is_empty():
 		await _hoard_news(who, rec.hoard)
+	var scot := Finds.law_for_site(sid) == "scot"
 	for id in rec.treasure:
-		await host.say(who, "That's Treasure. Gold or silver and over 300 years old: it has to go to the coroner within 14 days. Take it to the Finds Liaison Officer at the Potteries Museum in Hanley and they'll do the paperwork.")
+		if scot:
+			await host.say(who, "That's Treasure Trove. In Scotland there's no coroner in it: it goes to the Treasure Trove Unit, and I'll send it off with the rest today.")
+			await _report(who, {"kind": "single", "id": id, "law": "scot"})
+		else:
+			await host.say(who, "That's Treasure. Gold or silver and over 300 years old: it has to go to the coroner within 14 days. Take it to the Finds Liaison Officer at the Potteries Museum in Hanley and they'll do the paperwork.")
 	if not rec.box.is_empty():
 		await host.say("", "The finds box has %d things the Potteries Museum hasn't got yet." % Finds.wanted(data).size())
 
@@ -150,7 +167,10 @@ func _hoard_news(who: String, h: Dictionary) -> void:
 	elif int(h.got) < int(h.of):
 		await host.say(who, "That's %d pieces from the same spot. The plough's been spreading it about for years. There's more down there, I'd put money on it." % int(h.got))
 	else:
-		await host.say(who, "That's the lot, I reckon: %d pieces. It's a hoard, and a hoard is Treasure. It goes to the coroner within 14 days: take it to the Finds Liaison Officer at the Potteries Museum in Hanley. The farmer will want to know, and so will everyone else." % int(h.of))
+		if Finds.law_for_site(str(hd.site)) == "scot":
+			await host.say(who, "That's the lot, I reckon: %d pieces. It's a hoard, and in Scotland it goes to the Treasure Trove Unit in Edinburgh, not a coroner. Take it to the Finds Liaison Officer at the Potteries Museum in Hanley and they'll pass it on." % int(h.of))
+		else:
+			await host.say(who, "That's the lot, I reckon: %d pieces. It's a hoard, and a hoard is Treasure. It goes to the coroner within 14 days: take it to the Finds Liaison Officer at the Potteries Museum in Hanley. The farmer will want to know, and so will everyone else." % int(h.of))
 		await host.say("", "%s: all of it found." % str(hd.name))
 
 # ---- the Finds Liaison Officer
@@ -197,20 +217,35 @@ func _report(who: String, item: Dictionary) -> void:
 	var out := Finds.report(data, item)
 	if out.is_empty():
 		return
-	await host.say(who, "Right. I'll record it and write to the coroner today.")
-	await host.say("", "Months pass. At the inquest the coroner declares %s to be Treasure. The Treasure Valuation Committee puts it at %s, and the Potteries Museum raises the money to buy it." % [str(out.name), Wallet.fmt(int(out.valuation))])
+	var potteries := str(Finds.cfg().get("museum_name", "the Potteries Museum"))
+	if str(out.law) == "scot":
+		await host.say("", "Months pass. The Crown claims %s as Treasure Trove. The Scottish Archaeological Finds Allocation Panel gives it to %s, and the museum pays %s for it." % [str(out.name), str(out.museum), Wallet.fmt(int(out.valuation))])
+	elif bool(out.second):
+		await host.say(who, "Right. I'll record it and write to the coroner today.")
+		await host.say("", "Months pass. At the inquest the coroner declares %s to be Treasure, but %s has one already and lets it go. It comes back to you, and a dealer gives %s for it." % [str(out.name), potteries, Wallet.fmt(int(out.valuation))])
+	else:
+		await host.say(who, "Right. I'll record it and write to the coroner today.")
+		await host.say("", "Months pass. At the inquest the coroner declares %s to be Treasure. The Treasure Valuation Committee puts it at %s, and %s raises the money to buy it." % [str(out.name), Wallet.fmt(int(out.valuation)), str(out.museum)])
 	if int(out.damaged) > 0:
 		await host.say(who, "The valuation's a bit down for the spade marks. %d of the pieces got a nick. It happens to everyone once." % int(out.damaged))
 	var paid := Wallet.earn_here(data, int(out.share), host.zone_id())
 	await host.sfx("item")
 	if str(out.law) == "scot":
-		await host.say("", "Under Scots law the reward is the finder's: %s for you." % Wallet.fmt(int(paid.amount), str(paid.cur)))
+		await host.say("", "Under Scots law the reward is the finder's, and the landowner has no share: %s for you." % Wallet.fmt(int(paid.amount), str(paid.cur)))
+	elif bool(out.second):
+		await host.say("", "You split it with the landowner, half each, as is usual: %s for you." % Wallet.fmt(int(paid.amount), str(paid.cur)))
 	else:
 		await host.say("", "The reward is split with the landowner, half each, as is usual: %s for you, the same for the farm." % Wallet.fmt(int(paid.amount), str(paid.cur)))
 	if str(item.kind) == "hoard":
-		await host.say(who, str(Finds.hoard(str(item.id)).story))
-		await host.say(who, "It'll go on show in the galleries. Your name goes on the label as the finder. Get used to that.")
-	else:
+		for line in Finds.hoard_story(str(item.id)):
+			await host.say(who, line)
+		if str(out.museum) == potteries:
+			await host.say(who, "It'll go on show in the galleries. Your name goes on the label as the finder. Get used to that.")
+		else:
+			await host.say(who, "It'll go on show at %s, and they're lending us a few pieces for our case here. Your name goes on both labels as the finder. Get used to that." % str(out.museum))
+	elif str(out.law) == "scot":
+		await host.say(who, "A museum case in Scotland with your name on the card. Not bad for a field.")
+	elif not bool(out.second):
 		await host.say(who, "It'll go in the cases. Not bad for a field.")
 
 func _give(who: String, want: Array) -> void:

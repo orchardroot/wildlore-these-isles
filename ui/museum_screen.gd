@@ -93,7 +93,7 @@ func _refresh() -> void:
 	if str(c.kind) == "hoard":
 		var h := Finds.hoard(id)
 		if bool(c.on):
-			t = "%s\n\nFound by you, piece by piece, and reported as Treasure.\n\n%s" % [str(h.name), str(h.story)]
+			t = "%s\n\nFound by you, piece by piece, and reported as Treasure.\n\n%s" % [str(h.name), " ".join(PackedStringArray(Finds.hoard_story(id)))]
 		else:
 			t = "An empty case, the biggest in the room, with a card: RESERVED.\n\nSomewhere in a field there is something they are hoping for."
 	else:
