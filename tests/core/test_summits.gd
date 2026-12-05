@@ -48,8 +48,8 @@ func test_heights_in_metres_and_feet() -> void:
 func test_the_view_only_on_a_clear_day() -> void:
 	var d := GameStateData.new()
 	var h := Summits.get_hill("slieve_donard")
-	assert_true(Summits.card_lines(h, "clear")[0].contains("Dublin Bay"))
-	assert_false(Summits.card_lines(h, "fog").any(func(l): return "Dublin Bay" in l), "no view in the clag")
+	assert_true(Summits.card_lines(h, "clear")[0].contains("Mourne Wall"))
+	assert_false(Summits.card_lines(h, "fog").any(func(l): return "Mourne Wall" in l), "no view in the clag")
 	assert_true(Summits.card_lines(h, "gale")[0].contains("cairn"), "the weather line names the marker")
 	assert_eq(Summits.card_lines(h, "fog").back(), str(h.fact), "the true thing is always told")
 	assert_false(Summits.note_view(d, "slieve_donard", "drizzle"))

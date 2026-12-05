@@ -201,9 +201,9 @@ func test_hoards_go_to_a_museum_near_the_find_and_tell_their_story_in_two_presse
 		var lines := Finds.hoard_story(h)
 		assert_eq(lines.size(), 2, h + " story is two presses")
 		for l in lines:
-			assert_true(str(l).length() <= 220, h + " story line fits one press")
+			assert_true(str(l).length() <= 200, h + " story line fits one press")
 	for l in Finds.cfg().anning:
-		assert_true(str(l).length() <= 240, "every Anning line fits one press")
+		assert_true(str(l).length() <= 230, "every Anning line fits one press")
 	var d := _data()
 	for p in Finds.hoard("fen_silver").pieces:
 		Finds.record(d, [{"id": p}])
