@@ -13,8 +13,8 @@ places: real towns, real history, the right currency in your pocket and the wron
 
 | | |
 |---|---|
-| ![Dingle](docs/screens/r46-dingle.png) | ![A battle on a Cheshire lane](docs/screens/r46-battle.png) |
-| ![Stonehenge at dusk](docs/screens/r46-stonehenge.png) | ![The Fieldbook](docs/screens/r46-fieldbook.png) |
+| ![Golden hour in Macclesfield](docs/screens/r59-macclesfield-golden.png) | ![A battle in Macclesfield Forest](docs/screens/r59-battle.png) |
+| ![Six of the two hundred, repainted for 5.8](docs/screens/w59/creatures-after.png) | ![Everyone you meet, redrawn for 5.8](docs/screens/w59/people-after.png) |
 
 ## Get it
 
@@ -48,7 +48,8 @@ update; they always have.
   creatures new moves, and the neighbours will tell you what the Keeper keeps, if you ask.
 - **Play what the locals play.** Darts leagues, crown green bowls, curling, the caber, hurling and shinty, sea
   shanties, conkers, crabbing, cheese rolling, bog snorkelling, sheepdog trials, coracle racing, road bowling,
-  gurning, Poohsticks, a seaside arcade and a pub quiz. All at the places they really happen, all explained by
+  gurning, Poohsticks, a seaside arcade and a pub quiz. Or go detecting on a ploughed field, split
+  nodules for ammonites at Charmouth before the tide comes in, and bag the hills, trig point by trig point. All at the places they really happen, all explained by
   someone who's been doing it for years, and every one teaches your creatures a move if you win a rosette.
 - **Learn things by accident.** Over nine hundred heritage plaques, festivals on their real dates, the local
   language where it's spoken, optional short lessons in Welsh, Gaelic, Irish and Scots, and plain-words pages on how

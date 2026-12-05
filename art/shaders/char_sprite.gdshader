@@ -8,6 +8,8 @@ render_mode cull_disabled, specular_disabled, depth_draw_opaque;
 // pixel of its edge, so rows don't come out uneven and crawl as the camera glides at a non-integer scale.
 uniform sampler2D tex : source_color, filter_linear;
 uniform float lift = 0.22;
+// w59: raised by SkyAndLight when the sun is low (long shadows at golden hour, dusk, dawn) and at night
+global uniform float char_lift;
 uniform vec3 rim_colour : source_color = vec3(0.75, 0.85, 1.0);
 uniform float rim = 0.12;
 
@@ -43,6 +45,6 @@ void fragment() {
 	vec2 px = 1.0 / ts;
 	float open = 1.0 - min(min(texture(tex, UV + vec2(px.x, 0.0)).a, texture(tex, UV - vec2(px.x, 0.0)).a),
 		min(texture(tex, UV + vec2(0.0, px.y)).a, texture(tex, UV - vec2(0.0, px.y)).a));
-	EMISSION = c.rgb * lift + rim_colour * rim * open;
+	EMISSION = c.rgb * max(lift, char_lift) + rim_colour * rim * open;
 	ROUGHNESS = 1.0;
 }

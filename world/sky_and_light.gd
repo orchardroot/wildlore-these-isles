@@ -340,6 +340,15 @@ static func sprite_tint(ph: String, is_interior: bool) -> Color:
 static func shadow_size_for(q: String) -> int:
 	return 4096 if q == "high" else 2048
 
+## Medium and High: how far characters are lifted out of shadow (char_sprite.gdshader). A high sun casts short
+## shadows (the old 0.22); a low one lays the long shadows of buildings across the square at golden hour, so
+## people are lifted more and never turn into silhouettes; a little more again by night.
+static func char_lift_for(pitch: float, sun_e: float, interior: bool) -> float:
+	if interior:
+		return 0.22
+	var high := clampf((absf(pitch) - 18.0) / (52.0 - 18.0), 0.0, 1.0)
+	return lerpf(0.42, 0.22, high) + (0.08 if sun_e < 0.4 else 0.0)
+
 ## Medium and High: the MSAA for a quality (Low has none; the low-poly edges are cheap to smooth).
 static func msaa_for(q: String) -> Viewport.MSAA:
 	return {"high": Viewport.MSAA_4X, "medium": Viewport.MSAA_2X}.get(q, Viewport.MSAA_DISABLED)
@@ -460,6 +469,7 @@ func apply_time(minutes: int) -> void:
 	sun.light_color = sun_col
 	sun.light_energy = sun_e
 	sun.rotation_degrees.x = p[2]
+	RenderingServer.global_shader_parameter_set("char_lift", char_lift_for(p[2], sun_e, interior))
 	sun.rotation_degrees.y = -35.0 if _low or interior else sun_yaw(minutes)
 	var grade: Array = DEFAULT_GRADE if interior else PHASE_GRADE.get(ph, DEFAULT_GRADE)
 	if not _low and not interior:

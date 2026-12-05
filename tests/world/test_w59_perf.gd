@@ -54,3 +54,9 @@ func test_ground_noise_table() -> void:
 	var tex := Meshes.noise_texture()
 	assert_eq(tex.get_width(), 256)
 	assert_true(Meshes.ground.get_shader_parameter("noise_tex") == tex, "the ground shader has its table")
+
+func test_char_lift_follows_the_sun() -> void:
+	assert_near(SkyAndLight.char_lift_for(-52.0, 0.62, false), 0.22, 0.001, "midday as before")
+	assert_true(SkyAndLight.char_lift_for(-18.0, 0.7, false) > 0.4, "golden hour: people lifted out of the long shadows")
+	assert_true(SkyAndLight.char_lift_for(-40.0, 0.25, false) > SkyAndLight.char_lift_for(-40.0, 0.62, false), "a touch more at night")
+	assert_near(SkyAndLight.char_lift_for(-18.0, 0.5, true), 0.22, 0.001, "indoors unchanged")
