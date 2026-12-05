@@ -90,12 +90,12 @@
     {
      "do": "say",
      "who": "Fossil Hunter",
-     "text": "{greeting} Off to Lyme Regis on the first bus tomorrow, hammer in the bag. Low tide after a storm is best: the cliffs come down and the sea does your digging for you."
+     "text": "{greeting} Off to Charmouth and Lyme Regis on the first bus, hammer in the bag. Come along if you like. Low tide after a storm is best: the cliffs come down and the sea does your digging for you."
     },
     {
      "do": "say",
      "who": "Fossil Hunter",
-     "text": "Mary Anning worked that beach two hundred years ago. In 1811 her brother Joseph found a skull in the cliff, and the next year Mary, aged twelve, dug out the rest: the first complete ichthyosaur anyone had seen. In 1823 she found the first complete plesiosaur, and in 1828 the first flying reptile found outside Germany."
+     "text": "Mary Anning worked that beach two hundred years ago. In 1811 her brother Joseph found a skull in the cliff, and the next year Mary, aged twelve, dug out the rest: an ichthyosaur, and the talk of the scientists in London. In 1823 she found the first complete plesiosaur, and in 1828 the first flying reptile found outside Germany."
     },
     {
      "do": "say",

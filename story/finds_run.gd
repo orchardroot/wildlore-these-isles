@@ -146,7 +146,7 @@ func _hoard_news(who: String, h: Dictionary) -> void:
 	await host.sfx("item")
 	await host.say("", "%s. %s" % [str(piece.name), str(piece.fact)])
 	if int(h.got) == 1:
-		await host.say(who, "Hang on. Gold doesn't just lie about on its own. Stop digging round it, bag it, and note exactly where it came from. If there's more, it'll be near.")
+		await host.say(who, "Hang on. Nobody drops a thing like that on its own. Stop digging round it, bag it, and note exactly where it came from. If there's more, it'll be near.")
 	elif int(h.got) < int(h.of):
 		await host.say(who, "That's %d pieces from the same spot. The plough's been spreading it about for years. There's more down there, I'd put money on it." % int(h.got))
 	else:
@@ -198,7 +198,7 @@ func _report(who: String, item: Dictionary) -> void:
 	if out.is_empty():
 		return
 	await host.say(who, "Right. I'll record it and write to the coroner today.")
-	await host.say("", "Weeks pass. At the inquest the coroner declares %s to be Treasure. The Treasure Valuation Committee puts it at %s, and the Potteries Museum raises the money to buy it." % [str(out.name), Wallet.fmt(int(out.valuation))])
+	await host.say("", "Months pass. At the inquest the coroner declares %s to be Treasure. The Treasure Valuation Committee puts it at %s, and the Potteries Museum raises the money to buy it." % [str(out.name), Wallet.fmt(int(out.valuation))])
 	if int(out.damaged) > 0:
 		await host.say(who, "The valuation's a bit down for the spade marks. %d of the pieces got a nick. It happens to everyone once." % int(out.damaged))
 	var paid := Wallet.earn_here(data, int(out.share), host.zone_id())
@@ -206,7 +206,7 @@ func _report(who: String, item: Dictionary) -> void:
 	if str(out.law) == "scot":
 		await host.say("", "Under Scots law the reward is the finder's: %s for you." % Wallet.fmt(int(paid.amount), str(paid.cur)))
 	else:
-		await host.say("", "The reward is split with the landowner, as the law says: %s for you, the same for the farm." % Wallet.fmt(int(paid.amount), str(paid.cur)))
+		await host.say("", "The reward is split with the landowner, half each, as is usual: %s for you, the same for the farm." % Wallet.fmt(int(paid.amount), str(paid.cur)))
 	if str(item.kind) == "hoard":
 		await host.say(who, str(Finds.hoard(str(item.id)).story))
 		await host.say(who, "It'll go on show in the galleries. Your name goes on the label as the finder. Get used to that.")

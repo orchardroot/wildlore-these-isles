@@ -332,7 +332,7 @@
     {
      "do": "say",
      "who": "Detectorist",
-     "text": "Ring pulls, mostly, today. And a tractor bolt. It's the hope that keeps you going."
+     "text": "Ring-pulls, mostly, today. And a tractor bolt. It's the hope that keeps you going. The club's got a stubble field up the top end this week: ask them for a go with the spare."
     }
    ],
    "else": [
@@ -374,7 +374,7 @@
       {
        "do": "say",
        "who": "Detectorist",
-       "text": "If you ever find anything old, you report it to the finds officer. That's how history gets into museums instead of attics."
+       "text": "If you ever find anything old, you report it to the finds officer at the Potteries Museum. That's how history gets into museums instead of attics. The club up the top end will lend you a detector."
       }
      ]
     }

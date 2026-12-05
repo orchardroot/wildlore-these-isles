@@ -200,7 +200,7 @@ g.sign(29, 59, "GOYT VALLEY. Pay and display. The honesty box is not an honesty 
 g.sign(26, 54, "ERRWOOD RESERVOIR, built 1967 to quench Stockport. The old road under the water is still down there.")
 g.sign(32, 36, "ERRWOOD HALL. Once grand, now rhododendrons. They always win in the end.")
 g.sign(35, 22, "NORTH: Manchester, 20 miles. Rain: 20 miles of it.")
-g.sign(35, 11, "SHINING TOR, 559 metres. Highest point in Cheshire. Say it loudly, they will only half believe you.")
+g.sign(35, 11, "SHINING TOR, 559 metres. Highest point in Cheshire. Say it loudly, they will only half believe you. Touch the trig pillar on top and the hill is bagged.")
 g.sign(28, 31, "THE SPANISH SHRINE. A family built it for their governess. Best staff benefits in the Peak.")
 g.sign(43, 17, "FERNILEE RESERVOIR, 1938. Dam, dignity and a lot of heron.")
 # NPCs (chatty)
