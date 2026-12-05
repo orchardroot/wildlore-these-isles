@@ -11,7 +11,7 @@ import re
 
 # zone -> (site id or "museum", x, y, sprite, name)
 LOCALS = [
-    ("the_roaches", "roaches", 27, 3, "hiker", "Detectorist"),
+    ("the_roaches", "roaches", 27, 3, "hiker", "Club Detectorist"),
     ("the_fens", "fens", 39, 56, "farmer", "Detectorist"),
     ("yorkshire_wolds", "wolds", 4, 26, "villager_3", "Detectorist"),
     ("south_downs", "downs", 28, 3, "hillwalker", "Detectorist"),

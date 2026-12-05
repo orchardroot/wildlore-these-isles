@@ -21,7 +21,7 @@
   {"id": "modern", "name": "Things in Fields", "blurb": "Victorian pennies, toy cars and the ring-pull, the detectorist's constant companion."}
  ],
  "sites": {
-  "roaches": {"kind": "detect", "zone": "the_roaches", "ground": "plough", "law": "ew", "who": "Detectorist", "place": "a ploughed field in Leekfrith, below the Roaches", "hoard": "roaches_torcs",
+  "roaches": {"kind": "detect", "zone": "the_roaches", "ground": "plough", "law": "ew", "who": "Club Detectorist", "place": "a ploughed field in Leekfrith, below the Roaches", "hoard": "roaches_torcs",
    "intro": "Farmer's given the club the stubble field down the lane. Two of our lot found four gold torcs in a field round here in 2016, and every one of us has dreamed about it since."},
   "fens": {"kind": "detect", "zone": "the_fens", "ground": "plough", "law": "ew", "who": "Detectorist", "place": "a ploughed field on the fen edge", "hoard": "fen_silver",
    "intro": "Black fen soil, ploughed last week. The Romans farmed this edge, and the Mildenhall Treasure came out of a field on the Suffolk side of it in 1942."},

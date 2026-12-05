@@ -168,7 +168,7 @@
    "move": "still",
    "script": "finds_roaches",
    "script_file": "finds",
-   "name": "Detectorist"
+   "name": "Club Detectorist"
   },
   {
    "id": "potteries_watcher",
