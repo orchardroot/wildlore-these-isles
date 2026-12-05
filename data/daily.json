@@ -49,6 +49,10 @@
     ],
     "bounty_done": "Today's weather bounty has been claimed. Lovely work, that.",
     "bounty_paid": "Ooh, and I hear you caught one in the {weather}. Here's {reward}, as promised.",
+    "notices": [
+      {"until": "finds", "text": "Club notices: the detectorists are out on a stubble field below the Roaches, with a spare machine for anyone who asks nicely. And Poole's fossil hunter has room on the Charmouth bus."},
+      {"until": "summits", "text": "For the hill baggers: Morag at the Nevis Inn in Fort William keeps the book. Touch the trig pillar on top and the hill counts. Shining Tor, above the Goyt Valley, is a kind first one."}
+    ],
     "close": [
       "That's Today's Walk. Tomorrow's will be different, and if you miss it, well, the hills aren't going anywhere.",
       "That's Today's Walk. No rush, no register. Just a nice day out if you fancy one."

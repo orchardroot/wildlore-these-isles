@@ -36,6 +36,7 @@ const TEXT := {
 	"plaque": "A plaque tells you what happened here. Read one and it goes in the Gazetteer, and enough of them earn a prize.",
 	"coracle": "That is a coracle under you. It crosses any river or lake. Look out for things floating on the water.",
 	"sea": "The Tide Stone takes the coracle onto the sea, but only within a few tiles of land. Further out, it is not for you.",
+	"summit": "A trig pillar or cairn marks the top of a real hill. Face it and press confirm to bag it, and the Almanac keeps the list.",
 	"visitors_book": "Every room you walk into goes in the Visitor's Book. See every room in a town and the tourist board sends a thank-you.",
 }
 ## Menu name (as the Router knows it) to the card it shows.
@@ -60,6 +61,21 @@ static func take(d: GameStateData, id: String, enabled: bool) -> String:
 ## The card for the first time the player paddles onto `tile` (water: the coracle; sea: the Tide Stone), or "".
 static func boat_card(d: GameStateData, tile: String, enabled: bool) -> String:
 	return take(d, "sea" if tile == "sea" else "coracle", enabled) if tile == "water" or tile == "sea" else ""
+
+const SUMMIT_RANGE := 4  # tiles: a summit marker this close is in reach
+
+## The card for the first time a summit marker (Summits) is within a few tiles of `p` in `zone_id`, or "".
+static func summit_card(d: GameStateData, zone_id: String, p: Vector2i, enabled: bool) -> String:
+	if not enabled or d.flag(FLAG + "summit") == true or not summit_in_reach(zone_id, p):
+		return ""
+	return take(d, "summit", enabled)
+
+static func summit_in_reach(zone_id: String, p: Vector2i) -> bool:
+	for h in Summits.for_zone(zone_id):
+		var t := Summits.tile(h)
+		if maxi(absi(t.x - p.x), absi(t.y - p.y)) <= SUMMIT_RANGE:
+			return true
+	return false
 
 static func for_menu(d: GameStateData, menu: String, enabled: bool) -> String:
 	return take(d, str(MENUS[menu]), enabled) if MENUS.has(menu) else ""
