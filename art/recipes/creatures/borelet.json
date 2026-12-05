@@ -1,4 +1,4 @@
-{"id": "borelet",
+{"id": "borelet", "finish": {"coat": "water", "types": ["storm"], "mood": "gentle"},
  "palette": {"w": "#7a6a48", "w2": "#5a4c34", "w3": "#9a8a62", "foam": "#eef2ea", "foam2": "#c8d2c4", "ink": "#1e1810", "eye": "#eaf6ff", "spark": "#ffe86a", "spark2": "#ffffff", "mud": "#4e4232", "blush": "#c88a70"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [84, 10], "colour": "mud", "rim": false, "shade": false},

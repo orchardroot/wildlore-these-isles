@@ -1,4 +1,4 @@
-{"id": "eaglet",
+{"id": "eaglet", "finish": {"coat": "feather", "types": ["gale", "stone"], "mood": "gentle"},
  "palette": {"br": "#8a6a48", "br2": "#5e4630", "fl": "#f4e8cc", "gold": "#d8a850", "bill": "#f0c040", "bill2": "#c89828", "ink": "#1c1410", "blush": "#f0a890", "foot": "#e8b838"},
  "layers": [
   {"shape": "ellipse", "at": [38, 91], "size": [16, 8], "colour": "foot", "mirror": true},

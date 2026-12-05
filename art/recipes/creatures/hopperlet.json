@@ -1,5 +1,5 @@
 {
- "id": "hopperlet",
+ "id": "hopperlet", "finish": {"coat": "feather", "types": ["frost", "brawn"], "mood": "gentle"},
  "palette": {
   "black": "#2c3040",
   "black2": "#464c62",

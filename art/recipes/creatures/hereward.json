@@ -1,4 +1,4 @@
-{"id": "hereward",
+{"id": "hereward", "finish": {"coat": "metal", "types": ["bog", "iron"], "mood": "fierce"},
  "palette": {"mail": "#8a9098", "mail2": "#5a6068", "helm": "#a8b0b8", "helm2": "#6a7078", "mud": "#4a3420", "mud2": "#2e2014", "tunic": "#3a5a3a", "tunic2": "#24402a", "skin": "#c89878", "beard": "#8a5a2a", "haft": "#6a4a2a", "blade": "#d0d8e0", "reed": "#b0a050", "ink": "#140c08", "eye": "#f8e8a0", "shield": "#a8322a", "boss": "#c9a441"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [92, 11], "colour": "mud2", "rim": false},

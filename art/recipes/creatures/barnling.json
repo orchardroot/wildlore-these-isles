@@ -1,4 +1,4 @@
-{"id": "barnling",
+{"id": "barnling", "finish": {"coat": "feather", "types": ["night", "gale"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [40, 91], "size": [13, 6], "colour": "#e8c8a8", "mirror": true, "rim": false},
   {"shape": "ellipse", "at": [48, 66], "size": [52, 46], "colour": "#f4ece0"},

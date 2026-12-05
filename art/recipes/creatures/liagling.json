@@ -1,4 +1,4 @@
-{"id": "liagling",
+{"id": "liagling", "finish": {"coat": "stone", "types": ["stone"], "mood": "gentle"},
  "palette": {"q": "#c9bfb8", "q2": "#a8988f", "q3": "#e8e0d8", "pink": "#e88aa8", "pink2": "#f8c0d0", "stem": "#5a8a3a", "lichen": "#d8b840", "spark": "#9ad8ff", "shadow": "#6a6a66", "ink": "#2a2226", "blush": "#e898a0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [64, 10], "colour": "shadow", "rim": false, "shade": false},

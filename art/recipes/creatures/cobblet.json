@@ -1,5 +1,5 @@
 {
- "id": "cobblet",
+ "id": "cobblet", "finish": {"coat": "stone", "types": ["stone", "fae"], "mood": "gentle"},
  "palette": {
   "skin": "#8d9b78",
   "skin2": "#6f7e5e",

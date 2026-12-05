@@ -1,4 +1,4 @@
-{"id": "stagmajor",
+{"id": "stagmajor", "finish": {"coat": "shell", "types": ["hedgerow", "iron"], "mood": "fierce"},
  "palette": {"b": "#4a2418", "b2": "#2a1410", "b3": "#7a4a30", "jaw": "#3a1c12", "jaw2": "#8a4a2c", "ink": "#140a0a", "shine": "#e8b890", "gold": "#f0c050", "leaf": "#6a9a48", "leaf2": "#4a7a34", "eye": "#f0c030"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [90, 10], "colour": "leaf2", "rim": false},

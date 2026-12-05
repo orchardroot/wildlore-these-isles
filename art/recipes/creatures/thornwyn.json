@@ -1,4 +1,4 @@
-{"id": "thornwyn",
+{"id": "thornwyn", "finish": {"coat": "plant", "types": ["hedgerow", "fae"], "mood": "bold"},
  "layers": [
   {"shape": "line", "points": [[38, 60], [26, 44], [14, 28]], "width": 3, "colour": "#6a4a34", "mirror": true},
   {"shape": "line", "points": [[42, 56], [36, 36], [28, 16]], "width": 3, "colour": "#6a4a34", "mirror": true},

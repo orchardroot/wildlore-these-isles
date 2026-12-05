@@ -1,4 +1,4 @@
-{"id": "hexhorn",
+{"id": "hexhorn", "finish": {"coat": "fur", "types": ["kin", "stone"], "mood": "bold"},
  "palette": {"wool": "#643f29", "wool2": "#402719", "face": "#301f18", "horn": "#dac99c", "horn2": "#907f55", "hoof": "#140e0c", "nose": "#805f4e", "ink": "#0a0705", "stone": "#808086", "stone2": "#53535c", "moss": "#5c862c", "eye": "#dea219"},
  "layers": [
   {"shape": "ellipse", "at": [48, 52.8], "size": [48, 38], "colour": "#7a5a42", "rim": true, "pattern": "speckle", "pcolour": "#473426", "density": 8},

@@ -1,4 +1,4 @@
-{"id": "dockling",
+{"id": "dockling", "finish": {"coat": "stone", "types": ["brawn", "tide"], "mood": "gentle"},
  "palette": {"sea": "#4a6a7a", "sea2": "#2e4a58", "belly": "#a8bcc4", "barn": "#e8e4d8", "hat": "#c83a30", "hat2": "#8a2420", "rope": "#c8a46a", "rope2": "#8a6a3a", "skin": "#7a94a0", "ink": "#101820", "eye": "#f0f4f8"},
  "layers": [
   {"shape": "ellipse", "at": [36, 88], "size": [16, 8], "colour": "sea2", "mirror": true},

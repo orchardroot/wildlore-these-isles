@@ -81,7 +81,7 @@ func test_info_for_a_plain_town_and_a_port() -> void:
 	var m := MapLogic.info(d, "macclesfield")
 	assert_true(m.keeper.is_empty(), "no Keeper in Macclesfield")
 	assert_true(m.sanctuary and m.shop, "the short macc_ file names are found")
-	assert_false(m.station, "no station flag yet")
+	assert_true(m.station, "Macclesfield's station (w59) counts as known once the town is visited")
 	assert_eq(MapLogic.info(d, "liverpool").ferries, ["Douglas"])
 	assert_eq(MapLogic.info(d, "holyhead").ferries, ["Dublin"])
 

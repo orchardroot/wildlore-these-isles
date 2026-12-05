@@ -1,4 +1,4 @@
-{"id": "quayhulk",
+{"id": "quayhulk", "finish": {"coat": "stone", "types": ["brawn", "tide"], "mood": "fierce"},
  "palette": {"sea": "#466676", "sea2": "#2a4452", "belly": "#a4b8c0", "mussel": "#2a2a44", "mussel2": "#4a4a70", "barn": "#e8e4d8", "hat": "#c83a30", "hat2": "#8a2420", "crate": "#b88a50", "crate2": "#7a5a30", "skin": "#7890a0", "ink": "#0e161e", "eye": "#f0f4f8"},
  "layers": [
   {"shape": "ellipse", "at": [34, 88], "size": [20, 10], "colour": "sea2", "mirror": true},

@@ -1,4 +1,4 @@
-{"id": "barnagoose",
+{"id": "barnagoose", "finish": {"coat": "feather", "types": ["tide", "kin"], "mood": "bold"},
  "palette": {"plate": "#ece8f6", "plate2": "#b4a8d8", "wood": "#9a7c5a", "wood2": "#6e5438", "black": "#1c1c26", "white": "#f6f6f2", "grey": "#9ca6b6", "grey2": "#6a7486", "beak": "#2a2a2a", "foot": "#3a3a44"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [92, 10], "colour": "wood", "pattern": "stripes", "pcolour": "wood2", "period": 5, "pangle": 8},

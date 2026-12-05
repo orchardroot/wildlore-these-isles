@@ -57,13 +57,15 @@ func _look(ow: Node, p: Vector2i) -> void:
 		await ow.get_tree().create_timer(1.2).timeout
 		ow.say([intro])
 
-## The introduction card for something just met, or "": a plaque within a few tiles, or the third room of the
-## Visitor's Book. Cards already taken are skipped without work.
+## The introduction card for something just met, or "": a plaque within a few tiles, a summit marker in reach, or
+## the third room of the Visitor's Book. Cards already taken are skipped without work.
 func _meeting(zone: ZoneData, p: Vector2i) -> String:
 	if Game.data.flag(Intros.FLAG + "plaque") != true:
 		for s in zone.signs:
 			if str(s.get("plaque", "")) != "" and maxi(absi(int(s.x) - p.x), absi(int(s.y) - p.y)) <= PLAQUE_RANGE:
 				return "plaque"
+	if Game.data.flag(Intros.FLAG + "summit") != true and Intros.summit_in_reach(zone.id, p):
+		return "summit"  # w59: a summit marker within reach
 	if zone.kind == "interior" and Game.data.flag(Intros.FLAG + "visitors_book") != true and VisitorsBook.rooms_seen(Game.data) >= ROOMS_FIRST:
 		return "visitors_book"
 	return ""

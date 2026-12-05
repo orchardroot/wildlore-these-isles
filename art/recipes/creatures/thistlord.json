@@ -1,4 +1,4 @@
-{"id": "thistlord",
+{"id": "thistlord", "finish": {"coat": "plant", "types": ["hedgerow", "brawn"], "mood": "fierce"},
  "palette": {"arm": "#8aa890", "arm2": "#5e7c68", "arm3": "#c4d8c8", "pur": "#a050c8", "pur2": "#6e2a98", "pink": "#e48ae0", "g": "#4e8a44", "g2": "#2e5e30", "cape": "#6a2e90", "gold": "#e8c050", "ink": "#1c1424", "glow": "#ffe86a", "blade": "#dce4ec"},
  "layers": [
   {"shape": "line", "points": [[80, 86], [80, 26]], "width": 3, "colour": "arm2"},

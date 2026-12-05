@@ -1,4 +1,4 @@
-{"id": "halitor",
+{"id": "halitor", "finish": {"coat": "stone", "types": ["stone", "brook"], "mood": "bold"},
  "palette": {"salt": "#eadcdc", "salt2": "#c8a4a8", "pink": "#d89898", "grey": "#9c9098", "grey2": "#7a6e78", "lamp": "#ffe070", "band": "#3a3a40", "brine": "#8ac8e8", "brine2": "#c8ecf8", "ink": "#22161a", "eye": "#30222a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [82, 8], "colour": "brine", "rim": false, "shade": false, "pattern": "speckle", "pcolour": "brine2", "density": 20},

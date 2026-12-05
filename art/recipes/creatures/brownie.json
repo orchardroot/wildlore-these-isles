@@ -1,4 +1,4 @@
-{"id": "brownie",
+{"id": "brownie", "finish": {"coat": "fur", "types": ["fae", "kin"], "mood": "gentle"},
  "palette": {"sk": "#d8a878", "sk2": "#a87a50", "br": "#7a5232", "br2": "#58381e", "hair": "#6a4426", "hair2": "#4a2e18", "straw": "#e8c860", "straw2": "#b89830", "rope": "#a88050", "blush": "#e8908a", "ink": "#2a1810", "patch": "#b8884a"},
  "layers": [
   {"shape": "line", "points": [[78, 90], [74, 30]], "width": 3, "colour": "br2"},

@@ -1,4 +1,4 @@
-{"id": "kidgruff",
+{"id": "kidgruff", "finish": {"coat": "fur", "types": ["stone", "brawn"], "mood": "gentle"},
  "palette": {"fur": "#e8e0d0", "fur2": "#b8aa94", "brown": "#8a6a48", "horn": "#d8c8a0", "hoof": "#3a3030", "nose": "#d8a8a0", "ink": "#2a2024", "blush": "#f0a8a0", "beard": "#f4eee2"},
  "layers": [
   {"shape": "ellipse", "at": [36, 91], "size": [14, 7], "colour": "hoof", "mirror": true, "rim": false},

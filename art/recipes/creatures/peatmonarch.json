@@ -1,4 +1,4 @@
-{"id": "peatmonarch",
+{"id": "peatmonarch", "finish": {"coat": "plant", "types": ["bog", "hedgerow"], "mood": "bold"},
  "palette": {"moss": "#5f9034", "moss2": "#a0cc58", "red": "#b84c34", "peat": "#5a4030", "peat2": "#352418", "gold": "#e8b830", "gold2": "#a67c1c", "cotton": "#fbfaf2", "glow": "#f6e060", "water": "#6a5a3a", "water2": "#8a7a50", "ink": "#1c200e"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [92, 10], "colour": "water2", "rim": false, "shade": false},

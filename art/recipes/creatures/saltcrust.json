@@ -1,5 +1,5 @@
 {
- "id": "saltcrust",
+ "id": "saltcrust", "finish": {"coat": "stone", "types": ["stone", "bog"], "mood": "bold"},
  "palette": {
   "w": "#f2f2ee",
   "w2": "#d4dad8",

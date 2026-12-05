@@ -1,4 +1,4 @@
-{"id": "shuttlecog",
+{"id": "shuttlecog", "finish": {"coat": "metal", "types": ["iron"], "mood": "bold"},
  "palette": {"iron": "#6a7482", "iron2": "#4a5260", "brass": "#c8a040", "brass2": "#8e6e28", "rust": "#a85a30", "thread": "#d8484e", "glow": "#ffc040", "steam": "#e8eef4", "dark": "#2a2e38", "wood": "#a8784a"},
  "layers": [
   {"shape": "circle", "at": [30, 12], "r": 5, "colour": "steam", "shade": false, "rim": false, "mirror": true},

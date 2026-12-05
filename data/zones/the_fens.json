@@ -325,6 +325,17 @@
  },
  "npcs": [
   {
+   "id": "finds_fens",
+   "sprite": "farmer",
+   "x": 39,
+   "y": 56,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_fens",
+   "script_file": "finds",
+   "name": "Detectorist"
+  },
+  {
    "id": "fen_ivo",
    "sprite": "warden_grunt",
    "x": 11,

@@ -1,4 +1,4 @@
-{"id": "darwing",
+{"id": "darwing", "finish": {"coat": "shell", "types": ["bog", "storm"], "mood": "bold"},
  "palette": {"shell": "#2a4a6a", "shell2": "#4a2a6a", "sheen": "#7ae0d0", "edge": "#f4e050", "wing": "#d8e8f0", "wing2": "#a8c0d0", "body": "#1c2a34", "leg": "#141c22", "ink": "#0c1014", "bolt": "#fff27a", "moss": "#5a8a40", "moss2": "#86b050"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [70, 9], "colour": "moss", "rim": false, "pattern": "speckle", "pcolour": "moss2", "density": 40},

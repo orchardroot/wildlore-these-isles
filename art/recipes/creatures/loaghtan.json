@@ -1,4 +1,4 @@
-{"id": "loaghtan",
+{"id": "loaghtan", "finish": {"coat": "fur", "types": ["kin", "stone"], "mood": "gentle"},
  "palette": {"wool": "#6e4a34", "wool2": "#4a3022", "face": "#3a2820", "horn": "#e4d4aa", "horn2": "#9a8a62", "hoof": "#1e1614", "nose": "#8a6a5a", "ink": "#140e0c", "stone": "#8a8a90", "stone2": "#5c5c66", "moss": "#68903a", "eye": "#e8b030"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [90, 9], "colour": "stone", "pattern": "speckle", "pcolour": "stone2", "density": 14},

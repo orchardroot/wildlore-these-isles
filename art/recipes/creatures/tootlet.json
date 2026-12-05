@@ -1,4 +1,4 @@
-{"id": "tootlet",
+{"id": "tootlet", "finish": {"coat": "metal", "types": ["iron"], "mood": "gentle"},
  "palette": {"brass": "#dba234", "brass2": "#8e5f16", "shine": "#fff4c8", "bellin": "#4a2c0a", "pearl": "#f8f2e4", "pearl2": "#b8a888", "cap": "#283a6a", "cap2": "#1a2648", "band": "#c8303a", "gold": "#f4d058", "ink": "#2a1a0c", "blush": "#f09878", "grass": "#5e9038", "grass2": "#94bc58"},
  "back_auto": false,
  "layers": [

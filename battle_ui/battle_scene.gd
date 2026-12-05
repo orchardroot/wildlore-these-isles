@@ -66,6 +66,7 @@ func _ready() -> void:
 	tilt.material = mat
 	tilt.visible = Settings.quality != "low"
 	post.add_child(tilt)
+	sky.post = mat  # w59: the time-of-day grade tones battles as it does the overworld
 	var ui := CanvasLayer.new()
 	ui.layer = 2
 	add_child(ui)
@@ -121,6 +122,7 @@ func setup(foe_party: Array, p_opts: Dictionary) -> void:
 		hud.set_double(true)
 	dio.build(_dev_stage if _dev_stage != "" else str(opts.get("stage", "grass")))
 	sky.set_weather(str(opts.get("weather", "clear")), dio.is_interior())
+	dio.set_weather(str(opts.get("weather", "clear")))
 	hud.set_weather(str(opts.get("weather", "clear")), 0)
 	sky.follow = dio
 	dio.camera.environment = sky.env
@@ -175,11 +177,11 @@ func intro(f: BattleFlow) -> void:
 			a.show_creature(c, side == Battle.PLAYER)
 			hud.set_creature(side, c, pos)
 			_mark_caught(f, side, c, pos)
-			a.pop_in()
+			fx.send_out(side, pos, side == Battle.FOE and f.is_wild())  # out of a thrown snare; a wild one bounds in
 			Audio.cry(c.species)
 			if c.variant != "":
 				Audio.sfx("harp_gliss")  # an uncommon coat glints as it appears
-		await _wait(0.7 if side == Battle.FOE else 0.9)
+		await _wait(0.8 if side == Battle.FOE else 1.0)
 	_intro_done = true
 	if _dev_stages:
 		var me := f.battle.current(Battle.PLAYER)
@@ -433,13 +435,13 @@ func evolve_anim(c: Creature, to_sp: Dictionary) -> bool:
 	var cancelled := false
 	var delay := 0.32
 	var gentle := Settings.reduce_flashing  # a few slow, soft swaps instead of a speeding-up strobe
-	var glow := Color(1.4, 1.4, 1.5) if gentle else Color(3.2, 3.2, 3.6)
+	var glow := Color(1.0, 1.0, 1.0, 0.4 if gentle else 0.9)
 	if gentle:
 		delay = 0.6
 	for i in (6 if gentle else 14):
 		a.sprite.texture = new_tex if i % 2 == 0 else old_tex
 		a.fit_sheet()
-		a.sprite.modulate = glow if i % 2 == 0 else Color(1.12, 1.12, 1.12)
+		a.flash = glow if i % 2 == 0 else Color(1, 1, 1, 0)
 		fx.burst(a.global_position + Vector3(0, 1.1, 0), Color("fff6c0"), 6, 2.0, 0.12, 0.5, 0.5)
 		await _wait(delay)
 		delay = delay if gentle else maxf(0.07, delay * 0.82)
@@ -452,9 +454,9 @@ func evolve_anim(c: Creature, to_sp: Dictionary) -> bool:
 		return false
 	a.sprite.texture = new_tex
 	a.fit_sheet()
-	a.sprite.modulate = glow
+	a.flash = glow
 	fx.burst(a.global_position + Vector3(0, 1.1, 0), Color("ffe9a0"), 40, 5.0, 0.2, 1.0, -2.0)
-	create_tween().tween_property(a.sprite, "modulate", Color(1.12, 1.12, 1.12), 0.5)
+	create_tween().tween_property(a, "flash:a", 0.0, 0.5)
 	await _wait(0.6)
 	if c != active:
 		a.show_creature(active, true)

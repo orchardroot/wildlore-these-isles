@@ -1,4 +1,4 @@
-{"id": "workhive",
+{"id": "workhive", "finish": {"coat": "fur", "types": ["urban", "hedgerow"], "mood": "bold"},
  "palette": {"gold": "#f0b428", "gold2": "#c8861c", "black": "#2a2226", "wing": "#d8ecf4", "wing2": "#a8c8dc", "brick": "#a8462c", "brick2": "#d8c8b0", "slate": "#4a4e5c", "ink": "#1a1418", "eye": "#2a2226", "smoke": "#a8a4a0"},
  "anim": "shift",
  "bob": 2,

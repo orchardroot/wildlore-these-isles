@@ -1,4 +1,4 @@
-{"id": "grizzlet",
+{"id": "grizzlet", "finish": {"coat": "fur", "types": ["kin", "urban"], "mood": "gentle"},
  "palette": {"fur": "#8a8d94", "fur2": "#6a6d76", "cream": "#e9e4da", "tan": "#b08a64", "nose": "#2a2024", "acorn": "#b8803c", "cap": "#6a4a2a", "blush": "#ee9a9c", "whisk": "#f4f0e8"},
  "layers": [
   {"shape": "ellipse", "at": [72, 58], "size": [36, 60], "colour": "fur", "angle": 14, "pattern": "stripes", "pcolour": "fur2", "period": 6, "pangle": 0, "front_only": true},

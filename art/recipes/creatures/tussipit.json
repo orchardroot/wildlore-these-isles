@@ -1,4 +1,4 @@
-{"id": "tussipit",
+{"id": "tussipit", "finish": {"coat": "feather", "types": ["frost", "hedgerow"], "mood": "bold"},
  "palette": {"brown": "#8a6f4c", "brown2": "#b49868", "streak": "#4a3a2a", "belly": "#e4d8bc", "bill": "#6a5440", "foot": "#b88a6a", "grass": "#7f9a52", "grass2": "#b6c878", "eye": "#14101a", "snow": "#f2f6fa"},
  "layers": [
   {"shape": "spikes", "at": [48, 92], "size": [70, 20], "count": 16, "len": 12, "from": 190, "to": 350, "colour": "grass", "rim": false},

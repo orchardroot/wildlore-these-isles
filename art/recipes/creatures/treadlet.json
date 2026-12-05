@@ -1,4 +1,4 @@
-{"id": "treadlet",
+{"id": "treadlet", "finish": {"coat": "metal", "types": ["iron"], "mood": "gentle"},
  "palette": {"k": "#7a7a4e", "k2": "#5c5c38", "k3": "#9a9a66", "tr": "#3a3630", "tr2": "#24221e", "link": "#6e665a", "rivet": "#c8c49a", "ink": "#1a1810", "eye": "#f6e27a", "blush": "#d89070", "smoke": "#8a8a90", "smoke2": "#b4b4ba", "mud": "#6a5236"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [78, 9], "colour": "mud", "rim": false, "shade": false},

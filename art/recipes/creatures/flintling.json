@@ -1,4 +1,4 @@
-{"id": "flintling",
+{"id": "flintling", "finish": {"coat": "stone", "types": ["stone", "storm"], "mood": "gentle"},
  "palette": {"f": "#3a3e4a", "f2": "#22252e", "f3": "#6a7488", "chalk": "#f0ece0", "chalk2": "#cfc8b6", "spark": "#ffe060", "spark2": "#fff6c0", "ink": "#f6f2e8", "pupil": "#101218", "shingle": "#a8a296", "shingle2": "#86806e"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [80, 10], "colour": "shingle", "rim": false, "pattern": "speckle", "pcolour": "shingle2", "density": 30},

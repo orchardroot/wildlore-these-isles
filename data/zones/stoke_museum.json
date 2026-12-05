@@ -85,6 +85,17 @@
  "edges": {},
  "npcs": [
   {
+   "id": "finds_museum",
+   "sprite": "villager_5",
+   "x": 8,
+   "y": 4,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_museum",
+   "script_file": "finds",
+   "name": "Finds Liaison Officer"
+  },
+  {
    "id": "museum_curator",
    "sprite": "tour_guide",
    "x": 6,

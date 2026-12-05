@@ -1,4 +1,4 @@
-{"id": "cassiterix",
+{"id": "cassiterix", "finish": {"coat": "metal", "types": ["iron", "stone"], "mood": "bold"},
  "layers": [
   {"shape": "line", "points": [[84, 30], [78, 90]], "width": 3.5, "colour": "#6a4a2a"},
   {"shape": "poly", "points": [[70, 26], [96, 22], [90, 34], [76, 32]], "colour": "#6a707a"},

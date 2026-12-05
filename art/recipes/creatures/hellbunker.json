@@ -1,4 +1,4 @@
-{"id": "hellbunker",
+{"id": "hellbunker", "finish": {"coat": "stone", "types": ["storm", "stone"], "mood": "fierce"},
  "palette": {"turf": "#5e8a34", "turf2": "#3e6222", "soil": "#7a5a34", "sand": "#e4d098", "sand2": "#c8b070", "pit": "#6a5636", "cloud": "#6a7380", "cloud2": "#8a94a2", "bolt": "#ffe24a", "ball": "#f6f6f0", "ink": "#1e1a12", "eye": "#f4e36a", "rake": "#a87a44"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [88, 10], "colour": "turf2", "rim": false},

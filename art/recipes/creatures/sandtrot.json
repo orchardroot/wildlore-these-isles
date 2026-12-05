@@ -1,4 +1,4 @@
-{"id": "sandtrot",
+{"id": "sandtrot", "finish": {"coat": "fur", "types": ["kin", "hearth"], "mood": "bold"},
  "palette": {"coat": "#847a6a", "coat2": "#62584a", "pale": "#d5ccb9", "dark": "#322921", "pink": "#d08f87", "red": "#c0271f", "gold": "#e0b62f", "hoof": "#241f1a", "sand": "#d0c085"},
  "layers": [
   {"shape": "ellipse", "at": [19.9, 34.0], "size": [48, 38], "colour": "#3a3028", "rim": true, "pattern": "speckle", "pcolour": "#070605", "density": 8},

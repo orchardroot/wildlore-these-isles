@@ -22,5 +22,12 @@
    "who": "Hill Walker",
    "text": "Allow most of a day for the summit path. Carry a map, a hat, a torch and more snacks than you think. Then add a flask."
   }
+ ],
+ "summit_regular": [
+  {
+   "do": "say",
+   "who": "Morag",
+   "text": "Morag. I keep the book. Every hill anyone in here has bagged, in pencil, because people lie about the last fifty metres."
+  }
  ]
 }

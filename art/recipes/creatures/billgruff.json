@@ -1,4 +1,4 @@
-{"id": "billgruff",
+{"id": "billgruff", "finish": {"coat": "fur", "types": ["stone", "brawn"], "mood": "bold"},
  "palette": {"fur": "#6a6258", "fur2": "#443e38", "cream": "#d8d0c0", "horn": "#e0d0a4", "horn2": "#9a8a62", "hoof": "#2a2424", "nose": "#6a5050", "ink": "#1c1618", "beard": "#ece4d4", "rock": "#8a8a90"},
  "layers": [
   {"shape": "rect", "at": [34, 86], "size": [16, 18], "round": 3, "colour": "fur2", "mirror": true},

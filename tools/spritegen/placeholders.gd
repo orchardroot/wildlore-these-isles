@@ -54,11 +54,12 @@ static func creature_icon() -> Image:
 	_stamp(cv, 16, 16, 13, 2, Color("#dcd6ea"), Color("#5b4f7a"))
 	return cv.img
 
+## The same 7-column layout as a character sheet (see character.gd COLS): only the stand frame differs in height.
 static func char_sheet() -> Image:
-	var out := Image.create(96, 192, false, Image.FORMAT_RGBA8)
+	var out := Image.create(32 * 7, 192, false, Image.FORMAT_RGBA8)
 	out.fill(Color(0, 0, 0, 0))
 	for row in 4:
-		for col in 3:
+		for col in 7:
 			var cv = Canvas.new(32, 48)
 			_stamp(cv, 16, 26 + (1 if col != 1 else 0), 14, 2, Color("#dcd6ea"), Color("#5b4f7a"))
 			out.blit_rect(cv.img, Rect2i(0, 0, 32, 48), Vector2i(col * 32, row * 48))

@@ -1,4 +1,4 @@
-{"id": "greenteeth",
+{"id": "greenteeth", "finish": {"coat": "plant", "types": ["bog", "spirit"], "mood": "bold"},
  "palette": {"weed": "#6aa236", "weed2": "#a8d44c", "skin": "#6c9c5c", "skin2": "#4a7244", "robe": "#3c6638", "robe2": "#2c4e2a", "hair": "#2a5220", "hair2": "#4a7c30", "ink": "#16220e", "tooth": "#c6d85a", "eye": "#f2ff6a", "nail": "#24321a", "water": "#3e6a5a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [94, 12], "colour": "water", "rim": false, "shade": false},

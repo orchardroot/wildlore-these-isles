@@ -1,4 +1,4 @@
-{"id": "gaugelet",
+{"id": "gaugelet", "finish": {"coat": "metal", "types": ["iron"], "mood": "gentle"},
  "palette": {"iron": "#7e8a9c", "iron2": "#566172", "iron3": "#b4c0d0", "brass": "#d8a83a", "brass2": "#a87a22", "hat": "#2a2630", "hat2": "#4a4452", "band": "#8a3a32", "ink": "#1d1822", "pencil": "#e8c040", "lead": "#3a3238", "blush": "#e89a8a", "shadow": "#3e4450"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [56, 7], "colour": "shadow", "rim": false, "shade": false},

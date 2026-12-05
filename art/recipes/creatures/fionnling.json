@@ -1,4 +1,4 @@
-{"id": "fionnling",
+{"id": "fionnling", "finish": {"coat": "skin", "types": ["brawn", "stone"], "mood": "gentle"},
  "palette": {"skin": "#f2c4a0", "skin2": "#d89c78", "hair": "#d8b45a", "hair2": "#9a7a3a", "cloak": "#46688c", "cloak2": "#2e4a66", "fur": "#d8c8a8", "stone": "#8a8c94", "blush": "#ee8e88", "ink": "#2a1a18", "gold": "#e8c04a"},
  "layers": [
   {"shape": "ellipse", "at": [38, 91], "size": [16, 8], "colour": "skin2", "mirror": true},

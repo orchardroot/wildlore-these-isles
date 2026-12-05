@@ -1,4 +1,4 @@
-{"id": "bottlekiln",
+{"id": "bottlekiln", "finish": {"coat": "stone", "types": ["hearth", "stone"], "mood": "bold"},
  "palette": {"brick": "#a8573e", "brick2": "#7e3c2a", "band": "#3c4048", "band2": "#5e646e", "mouth": "#2a1410", "ember": "#f08a2c", "glow": "#ffd060", "cap": "#6a3424", "smoke": "#9c958e", "smoke2": "#c8c2ba", "coal": "#2c2624", "coal2": "#4a423e", "ink": "#1a0c08", "arm": "#94482f"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [92, 9], "colour": "coal", "rim": false, "pattern": "speckle", "pcolour": "coal2", "density": 40},

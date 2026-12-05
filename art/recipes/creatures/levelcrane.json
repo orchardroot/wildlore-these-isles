@@ -1,4 +1,4 @@
-{"id": "levelcrane",
+{"id": "levelcrane", "finish": {"coat": "feather", "types": ["brook", "gale"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[32, 58], [48, 54], [64, 58], [68, 88], [48, 80], [28, 88]], "colour": "#8a8e98", "pattern": "stripes", "pcolour": "#6a6e78", "period": 5, "pangle": 80},
   {"shape": "poly", "points": [[36, 50], [10, 30], [3, 50], [6, 68], [20, 76], [36, 70]], "colour": "#aaaeb8", "mirror": true},

@@ -730,6 +730,17 @@
  },
  "npcs": [
   {
+   "id": "finds_whitby",
+   "sprite": "explorer",
+   "x": 8,
+   "y": 8,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_whitby",
+   "script_file": "finds",
+   "name": "Fossil Hunter"
+  },
+  {
    "id": "shuck_spot",
    "sprite": "creature:shuck",
    "x": 53,

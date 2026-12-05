@@ -1,4 +1,4 @@
-{"id": "spectrumite",
+{"id": "spectrumite", "finish": {"coat": "shell", "types": ["fae", "hedgerow"], "mood": "bold"},
  "palette": {"green": "#17cea6", "blue": "#091aea", "purple": "#d22ee2", "gold": "#e4fa04", "copper": "#ea9d09", "dome": "#0e9494", "head": "#141b84", "leg": "#453664", "spark": "#f5ffb8", "pink": "#ff9fbf", "ink": "#120b32"},
  "layers": [
   {"shape": "line", "points": [[27.8, 62.6], [7.7, 58.2], [3.2, 69.4]], "width": 2.24, "colour": "leg", "shade": false, "mirror": true},

@@ -1,4 +1,4 @@
-{"id": "stoatlet",
+{"id": "stoatlet", "finish": {"coat": "fur", "types": ["kin", "frost"], "mood": "gentle"},
  "palette": {"br": "#b07840", "br2": "#7a4e28", "cream": "#f6ead0", "pink": "#f0a8a0", "blk": "#2a2222", "blush": "#f2a090", "ink": "#2a1a18"},
  "layers": [
   {"shape": "line", "points": [[62, 86], [84, 88], [92, 72], [84, 56]], "width": 9, "colour": "br"},

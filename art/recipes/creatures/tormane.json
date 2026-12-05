@@ -1,4 +1,4 @@
-{"id": "tormane",
+{"id": "tormane", "finish": {"coat": "fur", "types": ["kin", "stone"], "mood": "bold"},
  "layers": [
   {"shape": "rect", "at": [35, 80], "size": [12, 24], "colour": "#6a4224", "mirror": true},
   {"shape": "ellipse", "at": [35, 90], "size": [17, 9], "colour": "#d8c8b0", "mirror": true, "rim": false},

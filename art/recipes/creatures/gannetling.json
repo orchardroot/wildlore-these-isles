@@ -1,4 +1,4 @@
-{"id": "gannetling",
+{"id": "gannetling", "finish": {"coat": "feather", "types": ["tide", "gale"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [38, 92], "size": [17, 7], "colour": "#6a8aa0", "mirror": true, "rim": false},
   {"shape": "ellipse", "at": [48, 66], "size": [60, 50], "colour": "#fbfbfc"},

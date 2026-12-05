@@ -1,4 +1,4 @@
-{"id": "slipknot",
+{"id": "slipknot", "finish": {"coat": "skin", "types": ["tide", "bog"], "mood": "gentle"},
  "palette": {"rope": "#dca2b8", "rope2": "#b8708e", "slime": "#b4e8c4", "barb": "#f6d8e2"},
  "layers": [
   {"shape": "poly", "points": [[78, 74], [92, 66], [90, 80], [94, 88], [78, 82]], "colour": "rope2"},

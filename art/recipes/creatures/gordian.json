@@ -1,4 +1,4 @@
-{"id": "gordian",
+{"id": "gordian", "finish": {"coat": "skin", "types": ["tide", "bog"], "mood": "bold"},
  "palette": {"rope": "#a8708e", "rope2": "#7a4a6a", "slime": "#9ae8c0", "barb": "#f6d8e2", "knot": "#c890b0"},
  "layers": [
   {"shape": "poly", "points": [[78, 80], [94, 72], [92, 86], [96, 94], [78, 90]], "colour": "rope2"},

@@ -1,4 +1,4 @@
-{"id": "raftlet",
+{"id": "raftlet", "finish": {"coat": "shell", "types": ["bog", "brook"], "mood": "gentle"},
  "palette": {"body": "#6a5a2c", "body2": "#4a3e1c", "stripe": "#f2e4ac", "pad": "#3e8a3e", "pad2": "#2e6a30", "water": "#7cc8d8", "leg": "#4a3e1c", "log": "#7a5a38"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [94, 10], "colour": "water", "shade": false},

@@ -1,5 +1,5 @@
 {
- "id": "bountyflame",
+ "id": "bountyflame", "finish": {"coat": "wood", "types": ["hearth", "spirit"], "mood": "bold"},
  "palette": {},
  "layers": [
   {

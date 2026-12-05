@@ -1,4 +1,4 @@
-{"id": "scuttlet",
+{"id": "scuttlet", "finish": {"coat": "fur", "types": ["kin"], "mood": "gentle"},
  "palette": {"fur": "#b0905e", "fur2": "#80633e", "cream": "#f5ead4", "pink": "#eaa9a2", "nose": "#d9808a", "dark": "#2a1d22"},
  "layers": [
   {"shape": "circle", "at": [48, 84], "r": 8, "colour": "cream", "back_only": true},

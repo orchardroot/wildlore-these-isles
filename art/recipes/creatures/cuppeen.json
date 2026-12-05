@@ -1,4 +1,4 @@
-{"id": "cuppeen",
+{"id": "cuppeen", "finish": {"coat": "ceramic", "types": ["hearth"], "mood": "gentle"},
  "palette": {"glass": "#d8e8ec", "glass2": "#b4ccd4", "coffee": "#4a2a1c", "coffee2": "#6a3c24", "cream": "#f6ecd2", "cream2": "#e4d2a8", "steam": "#eef2f4", "ink": "#f6ecd2", "blush": "#d08060", "shadow": "#8a7a68", "wood": "#a87c50"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [58, 8], "colour": "shadow", "rim": false, "shade": false},

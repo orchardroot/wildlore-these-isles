@@ -1,4 +1,4 @@
-{"id": "beachmaster",
+{"id": "beachmaster", "finish": {"coat": "skin", "types": ["frost", "brawn"], "mood": "fierce"},
  "palette": {"hide": "#7c7a86", "hide2": "#a09eac", "scar": "#bfa9a4", "belly": "#cfcabc", "nose": "#4a3e46", "eye": "#0e0c12", "snow": "#eef4fa"},
  "layers": [
   {"shape": "ellipse", "at": [48, 76], "size": [92, 38], "colour": "hide", "pattern": "speckle", "pcolour": "hide2", "density": 12},

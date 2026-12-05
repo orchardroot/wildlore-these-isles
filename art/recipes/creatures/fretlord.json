@@ -1,4 +1,4 @@
-{"id": "fretlord",
+{"id": "fretlord", "finish": {"coat": "ghost", "types": ["frost", "spirit"], "mood": "bold"},
  "anim": "shift",
  "bob": 3,
  "palette": {"c": "#eef4fa", "c2": "#c9d6e2", "c3": "#a8b6c6", "w": "#fafdff", "ice": "#c7eaff", "blush": "#fec9d4", "ink": "#353f52", "drop": "#bae1fa"},

@@ -1,4 +1,4 @@
-{"id": "tapknock",
+{"id": "tapknock", "finish": {"coat": "stone", "types": ["spirit", "stone"], "mood": "gentle"},
  "palette": {"cloak": "#5a6a82", "cloak2": "#3e4a62", "skin": "#c8d8e0", "skin2": "#9ab0c0", "lamp": "#ffd860", "lamp2": "#fff4b0", "iron": "#8a8e98", "wood": "#8a5e3a", "glow": "#9ff4ff", "ink": "#1c2430", "metal": "#4a4e58"},
  "layers": [
   {"shape": "circle", "at": [20, 72], "r": 15, "colour": "lamp2", "shade": false, "rim": false, "front_only": true},

@@ -1,4 +1,4 @@
-{"id": "brownbetty",
+{"id": "brownbetty", "finish": {"coat": "ceramic", "types": ["hearth", "stone"], "mood": "bold"},
  "palette": {"glaze": "#9a4a22", "glaze2": "#6a3014", "cosy": "#2c9088", "cosy2": "#f0e4b8", "pom": "#d8403a", "steam": "#e8f0f4"},
  "layers": [
   {"shape": "ellipse", "at": [30, 92], "size": [20, 9], "colour": "glaze2", "mirror": true, "rim": false},

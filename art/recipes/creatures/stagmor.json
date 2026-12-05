@@ -1,4 +1,4 @@
-{"id": "stagmor",
+{"id": "stagmor", "finish": {"coat": "fur", "types": ["kin", "brawn"], "mood": "bold"},
  "layers": [
   {"shape": "line", "points": [[40, 26], [32, 16], [24, 10], [14, 4]], "width": 3.5, "colour": "#c8a870", "mirror": true, "rim": false},
   {"shape": "line", "points": [[32, 16], [30, 4]], "width": 2.5, "colour": "#c8a870", "mirror": true, "rim": false},

@@ -1,4 +1,4 @@
-{"id": "glimmerjaw",
+{"id": "glimmerjaw", "finish": {"coat": "skin", "types": ["tide", "spirit"], "mood": "gentle"},
  "palette": {"b": "#2a2a4a", "b2": "#18182e", "b3": "#44446a", "belly": "#5a4a6a", "fin": "#3a3a62", "tooth": "#eef0e6", "gum": "#5a1830", "lure": "#9af0ff", "lure2": "#eaffff", "stalk": "#4a4a72", "ink": "#08080e", "eye": "#f4f0a0", "dot": "#7ad8ff", "sea": "#16304a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [74, 9], "colour": "sea", "rim": false, "shade": false},

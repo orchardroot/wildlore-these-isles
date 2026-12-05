@@ -1,4 +1,4 @@
-{"id": "sulisa",
+{"id": "sulisa", "finish": {"coat": "water", "types": ["brook", "fae"], "mood": "bold"},
  "layers": [
   {"shape": "circle", "at": [12, 74], "r": 6, "colour": "#f2fbff", "mirror": true, "shade": false, "rim": false},
   {"shape": "circle", "at": [8, 62], "r": 4.5, "colour": "#e4f6fa", "mirror": true, "shade": false, "rim": false},

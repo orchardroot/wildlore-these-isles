@@ -1,4 +1,4 @@
-{"id": "barnaclet",
+{"id": "barnaclet", "finish": {"coat": "shell", "types": ["tide", "kin"], "mood": "gentle"},
  "palette": {"plate": "#ece8f6", "plate2": "#b4a8d8", "stalk": "#cc8a7c", "stalk2": "#a86a5e", "wood": "#9a7c5a", "wood2": "#6e5438", "cirri": "#f4ecd8"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [92, 12], "colour": "wood", "pattern": "stripes", "pcolour": "wood2", "period": 5, "pangle": 8},

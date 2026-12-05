@@ -1,4 +1,4 @@
-{"id": "oakling",
+{"id": "oakling", "finish": {"coat": "feather", "types": ["frost", "tide"], "mood": "gentle"},
  "palette": {"down": "#7a5a3c", "down2": "#9a7a54", "face": "#ece0c8", "bill": "#2c2830", "billo": "#e08a3a", "foot": "#2a2228", "eye": "#14101a", "blush": "#d89a7a", "tuft": "#a88860"},
  "layers": [
   {"shape": "ellipse", "at": [37, 91], "size": [16, 6], "colour": "foot", "mirror": true, "rim": false},

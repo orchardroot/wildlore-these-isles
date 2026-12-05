@@ -593,9 +593,9 @@ func _build_ferry() -> void:
 	var tex := _char_tex()
 	if tex:
 		_deck.texture = tex
-		_deck.hframes = 3
+		_deck.hframes = maxi(3, tex.get_width() / 32)  # 32 px a frame (7 columns since wave 59)
 		_deck.vframes = 4
-		_deck.frame = 2 * 3  # facing right, along the deck
+		_deck.frame = 2 * _deck.hframes  # facing right, along the deck
 		_deck.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_boat.add_child(_deck)
 	_deck.position = Vector2(-150, 0)  # feet on the aft deck
@@ -840,9 +840,9 @@ func _build_fly() -> void:
 	var tex := _char_tex()
 	if tex:
 		_rider.texture = tex
-		_rider.hframes = 3
+		_rider.hframes = maxi(3, tex.get_width() / 32)
 		_rider.vframes = 4
-		_rider.frame = 3 * 3  # from behind, like the Raven
+		_rider.frame = 3 * _rider.hframes  # from behind, like the Raven
 		_rider.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_rider.position = Vector2(0, -16)
 	_rider.scale = Vector2(0.6, 0.6)

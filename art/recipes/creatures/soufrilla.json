@@ -1,5 +1,5 @@
 {
- "id": "soufrilla",
+ "id": "soufrilla", "finish": {"coat": "stone", "types": ["hearth", "stone"], "mood": "bold"},
  "palette": {
   "a": "#5a4c46",
   "a2": "#7e6e66",

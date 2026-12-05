@@ -1,4 +1,4 @@
-{"id": "roachroo",
+{"id": "roachroo", "finish": {"coat": "fur", "types": ["kin", "brawn"], "mood": "gentle"},
  "palette": {"fur": "#8f7b62", "fur2": "#5e4c3c", "belly": "#dccdb0", "dark": "#33281f", "pink": "#d6a090", "nose": "#2a2024", "scarf": "#b83a3a"},
  "layers": [
   {"shape": "ellipse", "at": [72, 86], "size": [34, 11], "colour": "fur", "angle": 8, "front_only": true},

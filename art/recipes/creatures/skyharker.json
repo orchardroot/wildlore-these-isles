@@ -1,4 +1,4 @@
-{"id": "skyharker",
+{"id": "skyharker", "finish": {"coat": "metal", "types": ["storm", "iron"], "mood": "bold"},
  "palette": {"dish": "#f2f4f6", "dish2": "#b4bcc8", "steel": "#6c7686", "steel2": "#464e5e", "rail": "#3a3e48", "feed": "#30343e", "bolt": "#ffe040", "bolt2": "#fff8b0", "grass": "#5a7e38", "ink": "#16181e", "eye": "#3a6ad0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [90, 8], "colour": "grass", "rim": false},

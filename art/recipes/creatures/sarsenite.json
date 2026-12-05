@@ -1,4 +1,4 @@
-{"id": "sarsenite",
+{"id": "sarsenite", "finish": {"coat": "stone", "types": ["stone", "spirit"], "mood": "bold"},
  "palette": {"r": "#8e8a82", "r2": "#5e5a54", "r3": "#b4b0a6", "lichen": "#b8c050", "lichen2": "#e0d868", "moss": "#6a9a48", "moss2": "#4a7a34", "ink": "#1a1816", "grass": "#78a850", "grass2": "#58883c", "blush": "#c8a090", "mouth": "#3a2a28"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [92, 12], "colour": "grass2", "rim": false},

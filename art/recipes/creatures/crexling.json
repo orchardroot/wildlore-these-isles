@@ -1,4 +1,4 @@
-{"id": "crexling",
+{"id": "crexling", "finish": {"coat": "feather", "types": ["hedgerow", "gale"], "mood": "gentle"},
  "layers": [
   {"shape": "line", "points": [[14, 90], [12, 40]], "width": 2, "colour": "#d8b048"},
   {"shape": "line", "points": [[22, 90], [24, 50]], "width": 2, "colour": "#c8a038"},

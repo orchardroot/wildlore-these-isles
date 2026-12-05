@@ -1,4 +1,4 @@
-{"id": "tchian",
+{"id": "tchian", "finish": {"coat": "fur", "types": ["spirit", "night"], "mood": "bold"},
  "palette": {"k": "#1a1e2e", "k2": "#0a0c16", "k3": "#363d58", "k4": "#5a6488", "mist": "#6c8c9c", "mist2": "#9cbccc", "amber": "#ffb42a", "amber2": "#ff7a18", "fang": "#ece6dc", "gum": "#6a2030", "ink": "#05060a", "claw": "#c0b8a8", "sand": "#4a5a58"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [92, 18], "colour": "mist", "rim": false, "shade": false},

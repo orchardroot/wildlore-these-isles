@@ -1,5 +1,5 @@
 {
- "id": "seaventure",
+ "id": "seaventure", "finish": {"coat": "wood", "types": ["tide", "spirit"], "mood": "bold"},
  "palette": {
   "wd": "#8a5a3a",
   "wd2": "#5e3a24",

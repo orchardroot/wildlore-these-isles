@@ -1,4 +1,4 @@
-{"id": "sphagnet",
+{"id": "sphagnet", "finish": {"coat": "plant", "types": ["bog", "hedgerow"], "mood": "gentle"},
  "palette": {"moss": "#78a43e", "moss2": "#b0d060", "red": "#c0583a", "peat": "#5a4030", "peat2": "#3a281e", "water": "#6a5a3a", "water2": "#8a7a50", "ink": "#2a3018", "blush": "#f0a090", "cotton": "#fbfaf2"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [84, 14], "colour": "water2", "rim": false, "shade": false},

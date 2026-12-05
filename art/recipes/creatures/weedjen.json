@@ -1,4 +1,4 @@
-{"id": "weedjen",
+{"id": "weedjen", "finish": {"coat": "plant", "types": ["bog"], "mood": "gentle"},
  "palette": {"weed": "#6aa236", "weed2": "#a8d44c", "pad": "#4e8a30", "skin": "#5f8f58", "skin2": "#4a7244", "hair": "#2f5a26", "hair2": "#4f8236", "ink": "#16220e", "tooth": "#c6d85a", "eye": "#eaf24a", "water": "#3e6a5a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 86], "size": [94, 18], "colour": "water", "rim": false, "shade": false},

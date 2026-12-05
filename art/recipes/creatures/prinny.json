@@ -1,4 +1,4 @@
-{"id": "prinny",
+{"id": "prinny", "finish": {"coat": "stone", "types": ["fae", "iron"], "mood": "bold"},
  "palette": {"d": "#f2e6c8", "d2": "#d4c49c", "d3": "#fff8e6", "gold": "#e8c050", "gold2": "#b08a2a", "iron": "#4a5260", "iron2": "#2e343e", "wing": "#f4c8e0", "wing2": "#d898c0", "coat": "#2e4a8a", "coat2": "#1e3466", "cravat": "#ffffff", "ink": "#2a1a2a", "blush": "#f4a8b0", "curl": "#8a5a2a", "lawn": "#6a9a40", "lawn2": "#4e7a2e"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [80, 9], "colour": "lawn", "rim": false, "pattern": "speckle", "pcolour": "lawn2", "density": 20},

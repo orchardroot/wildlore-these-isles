@@ -1,4 +1,4 @@
-{"id": "catherwheel",
+{"id": "catherwheel", "finish": {"coat": "wood", "types": ["hearth", "storm"], "mood": "bold"},
  "palette": {"red": "#d8342c", "red2": "#a01c1c", "gold": "#ffd040", "spark": "#fff4b0", "flame": "#f08a2c", "post": "#7a5a3a", "post2": "#5a4028", "pin": "#8a8a94", "ink": "#2a0e08", "eye": "#2a0e08", "smoke": "#a8a4a0"},
  "layers": [
   {"shape": "rect", "at": [48, 78], "size": [12, 30], "colour": "post", "round": 2, "pattern": "stripes", "pcolour": "post2", "period": 4, "pangle": 0},

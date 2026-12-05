@@ -1,4 +1,4 @@
-{"id": "downlet",
+{"id": "downlet", "finish": {"coat": "feather", "types": ["frost", "hearth"], "mood": "gentle"},
  "palette": {"down": "#a4a8b0", "down2": "#c6cad2", "mask": "#2a2a34", "bill": "#2a2630", "pink": "#e6a0a8", "foot": "#2a2228", "eye": "#14101a", "glow": "#f6c870"},
  "layers": [
   {"shape": "ellipse", "at": [37, 91], "size": [16, 6], "colour": "foot", "mirror": true, "rim": false},

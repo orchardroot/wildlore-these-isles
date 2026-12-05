@@ -1,4 +1,4 @@
-{"id": "holtling",
+{"id": "holtling", "finish": {"coat": "fur", "types": ["brook"], "mood": "gentle"},
  "palette": {"fur": "#94623e", "fur2": "#704628", "cream": "#f3e0c4", "nose": "#2a2024", "whisk": "#fff4e0", "blush": "#ec9a8a"},
  "layers": [
   {"shape": "ellipse", "at": [27, 30], "size": [12, 12], "colour": "fur", "mirror": true},

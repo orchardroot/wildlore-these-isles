@@ -316,6 +316,17 @@
  },
  "npcs": [
   {
+   "id": "finds_galloway",
+   "sprite": "ghillie",
+   "x": 30,
+   "y": 48,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_galloway",
+   "script_file": "finds",
+   "name": "Detectorist"
+  },
+  {
    "id": "gal_ranger",
    "sprite": "villager_2",
    "x": 20,

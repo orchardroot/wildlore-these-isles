@@ -1,5 +1,5 @@
 {
- "id": "cocoshell",
+ "id": "cocoshell", "finish": {"coat": "shell", "types": ["iron", "tide"], "mood": "gentle"},
  "palette": {},
  "layers": [
   {

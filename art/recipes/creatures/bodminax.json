@@ -1,4 +1,4 @@
-{"id": "bodminax",
+{"id": "bodminax", "finish": {"coat": "fur", "types": ["night", "brawn"], "mood": "bold"},
  "layers": [
   {"shape": "line", "points": [[68, 88], [86, 84], [92, 66], [84, 50], [76, 46]], "width": 6, "colour": "#16141e"},
   {"shape": "ellipse", "at": [26, 76], "size": [26, 34], "colour": "#1e1c28", "mirror": true},

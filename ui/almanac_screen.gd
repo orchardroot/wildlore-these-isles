@@ -92,6 +92,10 @@ func _show_ledger(kind: String) -> void:
 		_tab = LeagueTab.new(self)
 		_tab.build(col)
 		return
+	if kind == "summits":  # w59: the hills, bagged or not, with the summit card beside it (ui/summits_tab.gd)
+		_tab = SummitsTab.new(self)
+		_tab.build(col)
+		return
 	if kind == "papers":  # a list with the paper beside it (ui/papers_tab.gd)
 		_tab = PapersTab.new(self)
 		_tab.build(col)

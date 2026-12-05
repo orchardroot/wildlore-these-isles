@@ -1,4 +1,4 @@
-{"id": "dishfin",
+{"id": "dishfin", "finish": {"coat": "skin", "types": ["tide", "gale"], "mood": "sleepy"},
  "palette": {"body": "#a4bccc", "body2": "#728ea4", "belly": "#dce8f0", "fin": "#7e98b0", "pink": "#e8a0a8"},
  "layers": [
   {"shape": "poly", "points": [[38, 22], [52, 0], [64, 26]], "colour": "fin"},

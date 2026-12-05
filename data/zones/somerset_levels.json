@@ -433,6 +433,28 @@
  },
  "npcs": [
   {
+   "id": "finds_kilve",
+   "sprite": "explorer",
+   "x": 20,
+   "y": 3,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_kilve",
+   "script_file": "finds",
+   "name": "Fossil Hunter"
+  },
+  {
+   "id": "finds_somerset",
+   "sprite": "farmer",
+   "x": 38,
+   "y": 3,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_somerset",
+   "script_file": "finds",
+   "name": "Detectorist"
+  },
+  {
    "id": "crane_cranelet_5",
    "sprite": "creature:cranelet",
    "x": 5,

@@ -1,4 +1,4 @@
-{"id": "hushwing",
+{"id": "hushwing", "finish": {"coat": "feather", "types": ["night", "spirit"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[40, 78], [48, 96], [56, 78]], "colour": "#c4ccee"},
   {"shape": "poly", "points": [[36, 50], [4, 26], [2, 52], [8, 66], [14, 62], [20, 76], [28, 70], [36, 84]], "colour": "#d6dcf6", "mirror": true, "pattern": "stripes", "pcolour": "#bcc4ee", "period": 6, "pangle": 70},

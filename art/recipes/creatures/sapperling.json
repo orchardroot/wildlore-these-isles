@@ -1,5 +1,5 @@
 {
- "id": "sapperling",
+ "id": "sapperling", "finish": {"coat": "stone", "types": ["iron", "urban"], "mood": "bold"},
  "palette": {
   "coat": "#6b7480",
   "coat2": "#868f9b",

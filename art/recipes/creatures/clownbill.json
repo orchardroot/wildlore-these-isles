@@ -1,4 +1,4 @@
-{"id": "clownbill",
+{"id": "clownbill", "finish": {"coat": "feather", "types": ["tide", "gale"], "mood": "bold"},
  "palette": {"black": "#22223a", "black2": "#3a3a56", "white": "#f8f6f2", "grey": "#c0c6d2", "orange": "#f27a2a", "yellow": "#f4c83a", "blue": "#6a9ac4", "red": "#e03a2a", "foot": "#f27a28", "eye": "#14101a", "wave": "#6ab8d8", "wave2": "#b4e4f2"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [92, 8], "colour": "wave2", "rim": false, "shade": false},

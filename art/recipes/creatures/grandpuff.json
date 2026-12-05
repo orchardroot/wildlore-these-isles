@@ -1,4 +1,4 @@
-{"id": "grandpuff",
+{"id": "grandpuff", "finish": {"coat": "plant", "types": ["hedgerow", "brawn"], "mood": "bold"},
  "palette": {"puff": "#f4eedc", "puff2": "#dcd0b0", "crack": "#c4a878", "crack2": "#a08458", "ink": "#2e2418", "blush": "#f0a898", "grass": "#5a8c38", "grass2": "#94bc58", "seed": "#e8e0c0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [92, 12], "colour": "grass", "rim": false, "pattern": "speckle", "pcolour": "grass2", "density": 40},

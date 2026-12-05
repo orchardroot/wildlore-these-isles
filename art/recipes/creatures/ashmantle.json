@@ -1,5 +1,5 @@
 {
- "id": "ashmantle",
+ "id": "ashmantle", "finish": {"coat": "shell", "types": ["tide", "hearth"], "mood": "bold"},
  "palette": {
   "shell": "#3a3836",
   "shell2": "#5a5652",

@@ -1,4 +1,4 @@
-{"id": "hobthrust",
+{"id": "hobthrust", "finish": {"coat": "fur", "types": ["spirit", "bog"], "mood": "bold"},
  "palette": {"fur": "#4e3a2c", "fur2": "#2e2018", "skin": "#7a6450", "skin2": "#58463a", "moss": "#7a9a3a", "moss2": "#a8c058", "inner": "#9a6a5a", "eye": "#c8e048", "ink": "#140c08", "tooth": "#efe6c8", "nail": "#d8ccb0", "peat": "#3a2a1e", "peat2": "#5a4430", "cotton": "#fbf8f0", "stalk": "#8a9a50"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [88, 10], "colour": "peat", "rim": false, "pattern": "speckle", "pcolour": "peat2", "density": 45},

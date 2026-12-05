@@ -1,4 +1,4 @@
-{"id": "wishtling",
+{"id": "wishtling", "finish": {"coat": "wood", "types": ["spirit"], "mood": "gentle"},
  "palette": {"granite": "#9a968c", "granite2": "#7a766e", "nut": "#9a7440", "nut2": "#7a5a30", "cap": "#5e7a34", "cap2": "#8aa64a", "moss": "#4e7030", "lichen": "#c8d4a0", "wisp": "#d4e8de", "wisp2": "#b4d0c4", "stalk": "#5a4428", "ink": "#2a2018", "eye": "#e8fff0", "blush": "#c89878"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [58, 12], "colour": "granite", "rim": false, "pattern": "speckle", "pcolour": "granite2", "density": 45},

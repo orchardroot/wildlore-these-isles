@@ -233,8 +233,26 @@ static func radio_lines(data: GameStateData, dex, items, ix := {}) -> Array:
 		if bool(paid.ok):
 			lines.append(_fill(str(r.get("bounty_paid", "")), w, dex, items))
 	lines.append_array(Tournament.radio_lines(data))  # today's County Show
+	var notice := notice_line(data, key)  # w59: a word about detecting or hill bagging, until you've had a go
+	if notice != "":
+		lines.append(notice)
 	lines.append(_one(r.get("close", []), key + "c"))
 	return lines
+
+## One of the wireless's notices (data/daily.json radio.notices) that still has something to tell you, picked by
+## the day, or "". A notice stops once you have done what it is about: "finds" after a first sweep or fossil trip,
+## "summits" after a first hill.
+static func notice_line(data: GameStateData, key: String) -> String:
+	var open: Array = config().get("radio", {}).get("notices", []).filter(func(n): return not _notice_done(data, str(n.get("until", ""))))
+	return str(open[absi(hash(key + "n")) % open.size()].text) if not open.is_empty() else ""
+
+static func _notice_done(data: GameStateData, until: String) -> bool:
+	match until:
+		"finds":
+			return data.flag(Finds.FLAG_HOWTO) == true or data.flag(Finds.FLAG_HOWTO_FOSSIL) == true
+		"summits":
+			return Summits.bagged_count(data) > 0
+	return false
 
 ## The nurse's line when she pays a waiting bounty ("" when there's nothing to pay). Changes `data`.
 static func nurse_pays(data: GameStateData, items) -> String:

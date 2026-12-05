@@ -62,3 +62,12 @@ func test_the_first_contract_notice_read_brings_one_card() -> void:
 	off.choices = [0, 2]
 	await Commands.new(off).run([{"do": "contract", "as": "board", "town": str(c.town)}])
 	assert_eq(off.said.filter(func(l): return str(l[1]) == Intros.TEXT["contract"]).size(), 0, "Hints off: nothing")
+
+func test_the_first_summit_marker_in_reach_brings_one_card() -> void:
+	var d := GameStateData.new()
+	var h := Summits.get_hill("shining_tor")
+	var at := Summits.tile(h)
+	assert_eq(Intros.summit_card(d, str(h.zone), at + Vector2i(20, 0), true), "", "too far off")
+	assert_eq(Intros.summit_card(d, str(h.zone), at + Vector2i(2, 1), false), "", "Hints off: nothing")
+	assert_eq(Intros.summit_card(d, str(h.zone), at + Vector2i(2, 1), true), Intros.TEXT["summit"])
+	assert_eq(Intros.summit_card(d, str(h.zone), at, true), "", "never again")

@@ -1,4 +1,4 @@
-{"id": "stalklet",
+{"id": "stalklet", "finish": {"coat": "feather", "types": ["brook", "gale"], "mood": "gentle"},
  "layers": [
   {"shape": "line", "points": [[40, 74], [38, 90]], "width": 2, "colour": "#8a8470", "mirror": true},
   {"shape": "ellipse", "at": [35, 93], "size": [15, 4], "colour": "#8a8470", "mirror": true, "rim": false},

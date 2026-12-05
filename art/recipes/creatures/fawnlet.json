@@ -1,4 +1,4 @@
-{"id": "fawnlet",
+{"id": "fawnlet", "finish": {"coat": "fur", "types": ["kin", "brawn"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [38, 86], "size": [8, 22], "colour": "#a85a30", "mirror": true},
   {"shape": "ellipse", "at": [38, 95], "size": [9, 4], "colour": "#2a2020", "mirror": true, "rim": false},

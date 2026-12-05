@@ -1,4 +1,4 @@
-{"id": "rafterweb",
+{"id": "rafterweb", "finish": {"coat": "shell", "types": ["bog", "brook"], "mood": "fierce"},
  "palette": {"body": "#5a4a22", "body2": "#3e3218", "stripe": "#f6e8b0", "pad": "#3e8a3e", "pad2": "#2e6a30", "water": "#7cc8d8", "leg": "#3a2e14", "log": "#8a6a40", "web": "#f0f6f8"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [94, 10], "colour": "water", "shade": false},

@@ -1,4 +1,4 @@
-{"id": "crockling",
+{"id": "crockling", "finish": {"coat": "ceramic", "types": ["hearth"], "mood": "gentle"},
  "palette": {"glaze": "#9a5a2c", "glaze2": "#b87a3c", "dark": "#5a3018", "lid": "#7a4220", "bean": "#e8dcc0", "bean2": "#c8b890", "steam": "#f0ece4", "ink": "#2a1408", "blush": "#ff9a70", "cloth": "#b8b0c8", "floor": "#8a7a60", "floor2": "#a8987a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 89], "size": [60, 9], "colour": "floor", "rim": false, "pattern": "speckle", "pcolour": "floor2", "density": 40},

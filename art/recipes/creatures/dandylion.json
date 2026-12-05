@@ -1,4 +1,4 @@
-{"id": "dandylion",
+{"id": "dandylion", "finish": {"coat": "plant", "types": ["hedgerow", "gale"], "mood": "bold"},
  "palette": {"mane": "#fbd630", "mane2": "#e8a014", "face": "#f3b030", "leaf": "#58a634", "leaf2": "#3a7a22", "nose": "#a84a1c", "tooth": "#fff8e0"},
  "layers": [
   {"shape": "poly", "points": [[72, 84], [90, 70], [96, 52], [92, 74], [84, 90]], "colour": "leaf", "rim": true},

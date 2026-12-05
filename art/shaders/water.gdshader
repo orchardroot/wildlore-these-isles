@@ -3,7 +3,8 @@ render_mode specular_schlick_ggx, cull_back;
 // Stylised water: two-tone ripples with a sparkle, slightly see-through at the edges.
 // Medium and High graphics add `detail` (0 on Low, which looks as it always has): foam lapping at the shore
 // (vertex COLOR.r, 1 where a corner touches land, from ZoneBuilder), the sky's colour in the water at a glancing
-// angle (`sky`, set by SkyAndLight from the time of day) and a moving glitter of sunlight.
+// angle (`sky`, set by SkyAndLight from the time of day), a moving glitter of sunlight, swells that roll the surface
+// normal so the sun and lamps break into glints, and lighter shallows by the bank.
 uniform vec3 deep : source_color = vec3(0.13, 0.32, 0.42);
 uniform vec3 shallow : source_color = vec3(0.36, 0.62, 0.66);
 uniform vec3 foam : source_color = vec3(0.85, 0.93, 0.95);
@@ -37,6 +38,16 @@ void fragment() {
 	col = mix(col, foam, smoothstep(0.985, 1.0, r2 * r) * 0.25);
 	float alpha = 0.88;
 	if (detail > 0.0) {
+		// the surface rolls in three crossing swells, so the sun and lamps break up into moving glints
+		vec2 q = world_pos.xz;
+		vec2 swell = vec2(0.9, 0.3) * cos(dot(q, vec2(0.9, 0.3)) * 3.0 + TIME * 1.4);
+		swell += vec2(-0.4, 0.8) * cos(dot(q, vec2(-0.4, 0.8)) * 4.3 + TIME * 1.9);
+		swell += vec2(0.6, -0.7) * cos(dot(q, vec2(0.6, -0.7)) * 7.1 + TIME * 2.6) * 0.5;
+		vec3 nw = normalize(vec3(-swell.x * 0.1, 1.0, -swell.y * 0.1));
+		NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);
+		// lighter and greener over the shallows by the bank, deeper out in the middle
+		col = mix(col, shallow * 1.08, shore * 0.3 * detail);
+		col = mix(col, deep * 0.85, (1.0 - shore) * 0.15 * detail);
 		// the sky in the water, strongest at a glancing angle (towards the top of the screen)
 		float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 		col = mix(col, sky, clamp(fres * 1.2 + 0.04, 0.0, 0.35) * detail);

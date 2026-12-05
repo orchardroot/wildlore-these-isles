@@ -2,6 +2,42 @@
 
 Newest first. The README is the front page; this is the long memory.
 
+## 5.8.0: Fresh Paint
+
+- **Everything looks better.** Every creature is repainted: fur that looks like fur, feathers, scales, stone, bark
+  and metal, light that comes from somewhere, a bit of temper in the eyes, and a Hearth creature that glows. Every
+  person is redrawn too, with real faces and clothes that say who they are, and they walk properly now (four
+  steps, not two) and blink and breathe while they wait.
+- **The light changes through the day.** A blue hour, a rose sunrise, a golden hour that glows, a coral afterglow
+  and a night with blue shadows and warm lamps. Grey days look grey, frost looks cold, and the far distance hazes
+  over. Medium and High only; Low looks as it always has.
+- **The ground is ground.** The chessboard grass is gone. Grass blends into grass and paths into paths, with tufts,
+  worn edges, puddles in the rain and damp by the water. Water moves and catches the light. Five kinds of oak and
+  four of conifer, hedges that look like hawthorn, dry-stone walls with their coping on, roofs with moss and
+  chimney pots, flowers in drifts. Butterflies in summer, swallows, and geese going over in winter.
+- **Battles with a bit of life in them.** Creatures come out of a thrown snare, or bound in from the undergrowth if
+  they're wild. They lunge, rear up, flinch, and faint properly. Every type leaves its mark on a hit (embers, spray,
+  wind, a fork of lightning), and a critical hit feels like one. Distant hills, tors, crags and rooftops behind the
+  fight, in the weather of wherever you are.
+- **A proper title, proper fonts.** Source Sans for reading, Libre Baskerville for headings, and a wordmark on the
+  title screen.
+- **Metal detecting.** Detectorists at a dozen real places, from the Roaches to the Gower beaches, lend you a
+  machine. Sweep, listen to the tone, dig carefully or nick it with the spade. Four hoards come up a piece at a time
+  over many visits, and treasure goes to the coroner the way it really does (or to the Treasure Trove Unit, in
+  Scotland).
+- **Fossil hunting.** Split nodules at Charmouth, Whitby, Hunstanton, Compton Bay, Kilve and the Glamorgan coast
+  before the tide comes in and while the cliff behaves, and photograph the dinosaur prints on Skye. Poole's fossil
+  hunter tells Mary Anning's story properly.
+- **A museum that fills up.** The Finds Liaison Officer at the Potteries Museum in Stoke takes what you give her:
+  seven rooms, fifty-one cases, a card with one good fact for each.
+- **Hill bagging.** Twenty-one real tops with a trig pillar or a cairn to touch: Yr Wyddfa, Scafell Pike, Ben
+  Nevis, Slieve Donard, Carrauntoohil, Pen y Fan, Arthur's Seat and more. A summit card with the height and the
+  view (on a clear day), titles at 3, 8, 14 and 21, and Morag in the Nevis Inn keeping count.
+- **Macclesfield has a station.** By Waters Green, as it should. If you've been home before, it's already on your
+  rail pass.
+- It still runs as fast as 5.7 did on a 2013 iMac: props are drawn in squares now, so trees round the back of town
+  aren't drawn for nothing.
+
 ## 5.7.2: the way out of the type chart
 
 - Back now closes the type chart. Since 5.7.0 the screen read Left and Right to scroll and ignored everything

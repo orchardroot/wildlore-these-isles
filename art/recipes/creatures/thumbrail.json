@@ -1,5 +1,5 @@
 {
- "id": "thumbrail",
+ "id": "thumbrail", "finish": {"coat": "feather", "types": ["bog", "spirit"], "mood": "bold"},
  "palette": {
   "body": "#4e4036",
   "body2": "#6e5c4a",

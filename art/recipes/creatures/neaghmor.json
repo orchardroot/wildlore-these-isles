@@ -1,4 +1,4 @@
-{"id": "neaghmor",
+{"id": "neaghmor", "finish": {"coat": "skin", "types": ["bog", "storm"], "mood": "bold"},
  "anim": "squash", "bob": 2,
  "palette": {"back": "#3a4450", "back2": "#232a32", "silver": "#d6dee6", "silver2": "#a8b6c4", "fin": "#4e5a66", "ink": "#0e1216", "eye": "#e8eef4", "water": "#2e4a5c", "water2": "#7a98aa", "bolt": "#ffe65a", "bolt2": "#fffbc8", "cloud": "#5a6270", "cloud2": "#7c8492"},
  "layers": [

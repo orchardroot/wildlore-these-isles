@@ -1,4 +1,4 @@
-{"id": "divotling",
+{"id": "divotling", "finish": {"coat": "plant", "types": ["storm"], "mood": "gentle"},
  "palette": {"soil": "#8a6a3e", "soil2": "#6a4e2c", "sand": "#d8c48a", "grass": "#6aa83c", "grass2": "#9ccc5a", "ball": "#f6f6f0", "dimple": "#d2d2c8", "tee": "#e8c040", "wind": "#c8e4f4", "wind2": "#8ac0e0", "ink": "#2a1e14", "blush": "#e89a7a", "shadow": "#8a9a7a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [34, 5], "colour": "shadow", "rim": false},

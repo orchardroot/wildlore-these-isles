@@ -1,4 +1,4 @@
-{"id": "brinelet",
+{"id": "brinelet", "finish": {"coat": "stone", "types": ["stone", "brook"], "mood": "gentle"},
  "palette": {"salt": "#f2e6e4", "salt2": "#d8b8b8", "pink": "#e0a8a8", "grey": "#a89ca4", "brine": "#8ac8e8", "brine2": "#c8ecf8", "ink": "#2a1c20", "eye": "#3a2a30"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [56, 6], "colour": "brine", "rim": false, "shade": false},

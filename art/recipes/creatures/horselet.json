@@ -1,4 +1,4 @@
-{"id": "horselet",
+{"id": "horselet", "finish": {"coat": "fur", "types": ["night", "stone"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [40, 92], "size": [12, 6], "colour": "#3a3252", "mirror": true, "rim": false},
   {"shape": "ellipse", "at": [48, 68], "size": [46, 44], "colour": "#52486e"},

@@ -1,4 +1,4 @@
-{"id": "mawkin",
+{"id": "mawkin", "finish": {"coat": "cloth", "types": ["hedgerow", "kin"], "mood": "bold"},
  "palette": {"coat": "#3a3e5c", "coat2": "#24283c", "patch": "#a83a4a", "straw": "#d8b038", "turnip": "#e07a1c", "pole": "#4a3220", "hat": "#2a2230", "glow": "#fff070"},
  "layers": [
   {"shape": "rect", "at": [48, 70], "size": [6, 56], "colour": "pole"},

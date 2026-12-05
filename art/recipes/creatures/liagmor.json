@@ -1,4 +1,4 @@
-{"id": "liagmor",
+{"id": "liagmor", "finish": {"coat": "stone", "types": ["stone", "storm"], "mood": "fierce"},
  "palette": {"q": "#b8aca4", "q2": "#8c7e76", "q3": "#ddd3ca", "dark": "#5e5450", "pink": "#e88aa8", "pink2": "#f8c0d0", "stem": "#5a8a3a", "lichen": "#d8b840", "cloud": "#5a6274", "cloud2": "#8a92a6", "bolt": "#ffe470", "glow": "#bfe8ff", "shadow": "#4a4a48", "ink": "#1a1418", "sea": "#4a7a9a", "foam": "#eef6f8"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [92, 12], "colour": "sea", "rim": false, "shade": false},

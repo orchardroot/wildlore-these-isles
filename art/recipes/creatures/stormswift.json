@@ -1,4 +1,4 @@
-{"id": "stormswift",
+{"id": "stormswift", "finish": {"coat": "feather", "types": ["storm", "gale"], "mood": "bold"},
  "anim": "shift", "bob": 2,
  "palette": {"dark": "#2c2c52", "dark2": "#1a1a38", "indigo": "#4a4a9a", "pale": "#e0dcec", "hi": "#6a6ac0", "beak": "#1c1828", "bolt": "#ffe040", "bolt2": "#fff8b0", "wind": "#d0e0f4", "eye": "#ffe040"},
  "layers": [

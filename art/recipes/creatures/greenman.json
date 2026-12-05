@@ -1,4 +1,4 @@
-{"id": "greenman",
+{"id": "greenman", "finish": {"coat": "plant", "types": ["hedgerow", "fae"], "mood": "fierce"},
  "layers": [
   {"shape": "line", "points": [[36, 28], [26, 18], [14, 12], [6, 4]], "width": 4, "colour": "#6a4a30", "mirror": true},
   {"shape": "line", "points": [[26, 18], [22, 6]], "width": 3, "colour": "#6a4a30", "mirror": true},

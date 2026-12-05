@@ -1,4 +1,4 @@
-{"id": "midgie",
+{"id": "midgie", "finish": {"coat": "shell", "types": ["bog", "gale"], "mood": "gentle"},
  "palette": {"b": "#5e4a42", "b2": "#3a2c28", "bl": "#8a6c5c", "wing": "#e4f2fa", "wing2": "#9cc0dc", "leg": "#3a2e2a", "eye": "#c82a2a", "ink": "#1c1410", "blush": "#e8908a", "plume": "#a89484"},
  "layers": [
   {"shape": "line", "points": [[32, 68], [22, 76], [18, 86]], "width": 2, "colour": "leg", "mirror": true, "shade": false},

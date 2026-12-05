@@ -1,4 +1,4 @@
-{"id": "flowmoor",
+{"id": "flowmoor", "finish": {"coat": "plant", "types": ["bog", "brook"], "mood": "bold"},
  "palette": {"red": "#a83a2a", "orange": "#c8703a", "gold": "#c8a43c", "moss": "#5e7e30", "moss2": "#88a848", "pool": "#120e16", "pool2": "#262838", "sky": "#9ab4c8", "cotton": "#fbfaf2", "stem": "#8a7a4a", "peat": "#3e2c1e", "peat2": "#5a4030", "ink": "#1a1210", "eye": "#f0d060", "heather": "#8a5a7a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [94, 14], "colour": "peat", "rim": false},

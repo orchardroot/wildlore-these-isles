@@ -1,4 +1,4 @@
-{"id": "grinalkin",
+{"id": "grinalkin", "finish": {"coat": "fur", "types": ["spirit"], "mood": "sly"},
  "palette": {"fur": "#9a7ab0", "fur2": "#5e3c7a", "fade": "#cfc2dc", "fade2": "#e4dcea", "pink": "#f0a0c0", "teeth": "#fffaf0", "gum": "#5a1c34", "branch": "#6a4a30", "branch2": "#4a3220", "eye": "#c8e040", "ink": "#1c1024"},
  "layers": [
   {"shape": "rect", "at": [48, 90], "size": [92, 7], "colour": "branch", "round": 3, "pattern": "stripes", "pcolour": "branch2", "period": 5, "pangle": 10},

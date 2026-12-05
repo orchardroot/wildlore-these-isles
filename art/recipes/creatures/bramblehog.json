@@ -1,4 +1,4 @@
-{"id": "bramblehog",
+{"id": "bramblehog", "finish": {"coat": "fur", "types": ["hedgerow", "brawn"], "mood": "bold"},
  "palette": {"spine": "#6e4a30", "spine2": "#a07048", "cream": "#ecd2a8", "pad": "#bb8c62", "nose": "#2a2024", "blush": "#e58f82", "leaf": "#4f8a3a", "leaf2": "#79b04a", "berry": "#7b2a6e", "berry2": "#c23a4a"},
  "layers": [
   {"shape": "ellipse", "at": [30, 86], "size": [20, 10], "colour": "pad", "mirror": true},

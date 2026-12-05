@@ -169,6 +169,20 @@ func test_radio_reads_todays_walk() -> void:
 	print("OUT menu: " + TodaysWalk.summary(d, Fixtures.dex()))
 	Calendar.set_override("")
 
+func test_radio_notices_point_at_detecting_and_hills_until_you_have_a_go() -> void:
+	var d := _data()
+	var seen := {}
+	for day in 40:
+		var line := TodaysWalk.notice_line(d, "2026-11-%02d" % (day % 28 + 1) + str(day))
+		assert_true(line.length() <= 200 and not line.contains("—"), line)
+		seen[line] = true
+	assert_true(seen.keys().any(func(l): return str(l).contains("detectorists")), "a word about the detectorists")
+	assert_true(seen.keys().any(func(l): return str(l).contains("trig pillar")), "a word about hill bagging")
+	d.set_flag(Finds.FLAG_HOWTO, true)
+	assert_true(TodaysWalk.notice_line(d, "k").contains("trig pillar"), "detecting done: only the hills left")
+	Summits.bag(d, "shining_tor", "2026-11-01")
+	assert_eq(TodaysWalk.notice_line(d, "k"), "", "both done: the wireless stops nagging")
+
 func test_radio_pays_a_waiting_bounty() -> void:
 	Calendar.set_override("2026-10-17")
 	var d := _data()

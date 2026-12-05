@@ -1,4 +1,4 @@
-{"id": "signalclaw",
+{"id": "signalclaw", "finish": {"coat": "shell", "types": ["brook", "iron"], "mood": "bold"},
  "layers": [
   {"shape": "line", "points": [[32.6, 72.0], [17.2, 85.2]], "width": 2.2, "colour": "#900804", "mirror": true},
   {"shape": "line", "points": [[37.0, 76.4], [26.0, 91.8]], "width": 2.2, "colour": "#900804", "mirror": true},

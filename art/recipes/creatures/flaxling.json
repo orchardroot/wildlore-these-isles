@@ -1,4 +1,4 @@
-{"id": "flaxling",
+{"id": "flaxling", "finish": {"coat": "plant", "types": ["hedgerow", "fae"], "mood": "gentle"},
  "palette": {"cream": "#ecdfba", "cream2": "#d2c08c", "blue": "#6a9ae0", "blue2": "#8cb4f0", "gold": "#f4d24a", "leaf": "#6cae5c", "leaf2": "#4a8a44", "blush": "#f2a8a8", "ink": "#3a2a3a"},
  "layers": [
   {"shape": "ellipse", "at": [40, 91], "size": [14, 7], "colour": "leaf", "mirror": true},

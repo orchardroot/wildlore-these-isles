@@ -1,4 +1,4 @@
-{"id": "baskling",
+{"id": "baskling", "finish": {"coat": "scale", "types": ["tide"], "mood": "sleepy"},
  "layers": [
   {"shape": "poly", "points": [[24, 72], [4, 88], [28, 84]], "colour": "#6a7e92", "mirror": true},
   {"shape": "poly", "points": [[40, 34], [48, 8], [58, 36]], "colour": "#5a6e84"},

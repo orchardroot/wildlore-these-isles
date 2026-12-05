@@ -1,4 +1,4 @@
-{"id": "hairyhands",
+{"id": "hairyhands", "finish": {"coat": "fur", "types": ["spirit", "brawn"], "mood": "fierce"},
  "palette": {"skin": "#c8ae96", "skin2": "#9a8270", "hair": "#3a3028", "hair2": "#5a4a3e", "nail": "#e0d4c4", "road": "#4c4e54", "road2": "#5e6066", "line": "#e8e0a0", "wisp": "#d8e2e8", "wisp2": "#b8c6d0", "ink": "#1a1410", "eye": "#f4f0d0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 89], "size": [90, 10], "colour": "road", "rim": false, "pattern": "speckle", "pcolour": "road2", "density": 40},

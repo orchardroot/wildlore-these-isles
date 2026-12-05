@@ -961,6 +961,17 @@
  },
  "npcs": [
   {
+   "id": "finds_cotswolds",
+   "sprite": "villager_4",
+   "x": 3,
+   "y": 29,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_cotswolds",
+   "script_file": "finds",
+   "name": "Detectorist"
+  },
+  {
    "id": "cw_master",
    "sprite": "tour_guide",
    "x": 15,

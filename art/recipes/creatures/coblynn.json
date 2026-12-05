@@ -1,4 +1,4 @@
-{"id": "coblynn",
+{"id": "coblynn", "finish": {"coat": "stone", "types": ["spirit", "stone"], "mood": "bold"},
  "palette": {"rock": "#7a766e", "rock2": "#524e48", "skin": "#a89888", "skin2": "#7a6a5c", "hat": "#e8b830", "hat2": "#b88a18", "lamp": "#fff0a0", "beard": "#c8c0b0", "beard2": "#908a7c", "iron": "#8a8e98", "wood": "#7a5030", "glow": "#9ff4ff", "ink": "#1c1814", "vest": "#4a5a6a"},
  "layers": [
   {"shape": "line", "points": [[82, 22], [78, 86]], "width": 3, "colour": "wood", "shade": false},

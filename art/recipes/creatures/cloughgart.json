@@ -1,4 +1,4 @@
-{"id": "cloughgart",
+{"id": "cloughgart", "finish": {"coat": "ghost", "types": ["spirit", "hearth"], "mood": "bold"},
  "palette": {"soot": "#3a2e34", "soot2": "#56464a", "moss": "#4e6a34", "moss2": "#7a9448", "ember": "#f07a28", "glow": "#ffd060", "clog": "#8a5a30", "clog2": "#5e3c1e", "ink": "#140c0e", "smoke": "#8c8288"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [80, 8], "colour": "moss", "rim": false, "pattern": "speckle", "pcolour": "moss2", "density": 30},

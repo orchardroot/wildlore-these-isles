@@ -1,4 +1,4 @@
-{"id": "boomern",
+{"id": "boomern", "finish": {"coat": "feather", "types": ["bog", "gale"], "mood": "bold"},
  "palette": {"f": "#c49a58", "f2": "#6a4a28", "f3": "#e8d098", "cream": "#f0e2b8", "beak": "#d8b848", "beak2": "#8a6a1c", "reed": "#8aa448", "reed2": "#5a7a30", "reedt": "#7a4a2c", "wave": "#4a8a8c", "ink": "#1a140e", "eye": "#f0d050", "cap": "#3a2a1c", "leg": "#a8b050"},
  "layers": [
   {"shape": "ellipse", "at": [48, 93], "size": [96, 10], "colour": "wave", "rim": false},

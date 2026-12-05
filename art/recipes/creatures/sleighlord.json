@@ -1,4 +1,4 @@
-{"id": "sleighlord",
+{"id": "sleighlord", "finish": {"coat": "fur", "types": ["frost", "brawn"], "mood": "fierce"},
  "palette": {"br": "#7a614b", "br2": "#523e2c", "w": "#f4f0ea", "w2": "#d0c8be", "vel": "#d0b58d", "vel2": "#a88d60", "nose": "#2e231e", "ink": "#1c130f", "ice": "#cfeafa", "hoof": "#2e231e"},
  "layers": [
   {"shape": "ellipse", "at": [33.2, 91.9], "size": [19.1, 7.4], "colour": "hoof", "mirror": true},

@@ -1,0 +1,11 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://art/fonts/source_sans_3/SourceSans3.ttf" id="1_61xwp"]
+
+[resource]
+base_font = ExtResource("1_61xwp")
+variation_opentype = {
+2003265652: 500
+}
+spacing_top = -1
+spacing_bottom = -1

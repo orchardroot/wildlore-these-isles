@@ -1,4 +1,4 @@
-{"id": "tickhopper",
+{"id": "tickhopper", "finish": {"coat": "metal", "types": ["iron", "spirit"], "mood": "gentle"},
  "palette": {"gold": "#d8a82c", "gold2": "#a8781c", "shine": "#f6dc78", "blue": "#3aa8e8", "blue2": "#1a5aa8", "ink": "#2a1a0c", "eye": "#f4f0e0", "leaf": "#6a9a48"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [70, 9], "colour": "leaf", "rim": false},

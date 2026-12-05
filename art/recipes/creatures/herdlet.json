@@ -1,4 +1,4 @@
-{"id": "herdlet",
+{"id": "herdlet", "finish": {"coat": "fur", "types": ["kin", "stone"], "mood": "gentle"},
  "palette": {"w": "#a8a49a", "w2": "#74706a", "w3": "#cac6bc", "face": "#4a4640", "face2": "#2e2a28", "ear": "#6a5a52", "grass": "#78a850", "grass2": "#58883c", "pink": "#e8a0a0", "ink": "#16120e"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [80, 10], "colour": "grass2", "rim": false},

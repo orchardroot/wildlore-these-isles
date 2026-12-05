@@ -1,4 +1,4 @@
-{"id": "cuprion",
+{"id": "cuprion", "finish": {"coat": "metal", "types": ["iron", "storm"], "mood": "bold"},
  "palette": {"cu": "#c8743a", "cu2": "#e8a060", "cu3": "#9a5228", "verd": "#4aa08a", "verd2": "#7ac8b0", "dark": "#3a2a24", "spark": "#fff6a0", "spark2": "#8ad8ff", "ink": "#1a100c"},
  "layers": [
   {"shape": "ellipse", "at": [48, 93], "size": [70, 6], "colour": "#00000040", "rim": false, "shade": false},

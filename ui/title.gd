@@ -7,6 +7,7 @@ func _ready() -> void:
 	theme = load("res://ui/theme.tres")
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_backdrop())
+	add_child(_post)
 	var shade := TextureRect.new()
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.texture = _shade_gradient()
@@ -20,19 +21,11 @@ func _ready() -> void:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 24)
 	centre.add_child(col)
-	var logo := Label.new()
-	logo.text = "WILDLORE"
-	logo.add_theme_font_size_override("font_size", 120)
-	logo.add_theme_constant_override("shadow_offset_x", 6)
-	logo.add_theme_constant_override("shadow_offset_y", 6)
-	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(logo)
-	var isles := Label.new()
-	isles.text = "These Isles"
-	isles.add_theme_font_size_override("font_size", 48)
-	isles.add_theme_color_override("font_color", UIKit.GOLD)
-	isles.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(isles)
+	var mark := VBoxContainer.new()
+	mark.add_theme_constant_override("separation", 2)
+	col.add_child(mark)
+	mark.add_child(_wordmark("WILDLORE", 116, 14, UIKit.CREAM, 14))
+	mark.add_child(_rule(_wordmark("These Isles", 44, 5, UIKit.GOLD, 6)))
 	var sub := Label.new()
 	sub.text = _subtitle()
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -60,6 +53,48 @@ func _add(text: String, cb: Callable) -> void:
 	b.pressed.connect(cb)
 	b.focus_entered.connect(func(): Audio.sfx("cursor"))
 	_menu.add_child(b)
+
+## A line of the wordmark: Libre Baskerville (the face on the world's signs), spaced out, with a soft dark halo.
+func _wordmark(text: String, size: int, spacing: int, colour: Color, halo: int) -> Label:
+	var l := Label.new()
+	l.text = text
+	var fv := FontVariation.new()
+	fv.base_font = load(HEADING_FONT) if ResourceLoader.exists(HEADING_FONT) else ThemeDB.fallback_font
+	fv.spacing_glyph = spacing
+	l.add_theme_font_override("font", fv)
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", colour)
+	l.add_theme_color_override("font_shadow_color", Color(0.04, 0.05, 0.09, 0.55))
+	l.add_theme_constant_override("shadow_outline_size", halo)
+	l.add_theme_constant_override("shadow_offset_x", 0)
+	l.add_theme_constant_override("shadow_offset_y", maxi(2, size / 24))
+	l.add_theme_color_override("font_outline_color", Color(0.1, 0.09, 0.12, 0.85))
+	l.add_theme_constant_override("outline_size", maxi(2, size / 30))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return l
+
+## "These Isles" between two fine gold rules, each ending in a small diamond.
+func _rule(words: Label) -> Control:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 18)
+	for side in 2:
+		var line := Control.new()
+		line.custom_minimum_size = Vector2(150, 44)
+		line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.draw.connect(func():
+			var y := line.size.y * 0.55
+			var gold := Color(UIKit.GOLD, 0.85)
+			var out := 1.0 if side == 0 else -1.0  # from the outer end inwards
+			var outer := 0.0 if side == 0 else line.size.x
+			var inner := line.size.x if side == 0 else 0.0
+			line.draw_line(Vector2(outer + 10.0 * out, y), Vector2(inner, y), gold, 2.0, true)
+			var d := Vector2(outer + 5.0 * out, y)
+			line.draw_colored_polygon(PackedVector2Array([d + Vector2(0, -5), d + Vector2(5, 0), d + Vector2(0, 5), d + Vector2(-5, 0)]), gold))
+		row.add_child(line)
+		if side == 0:
+			row.add_child(words)
+	return row
 
 func _subtitle() -> String:
 	if Game.chart.types.is_empty() or Game.dex.ids().is_empty() or Game.moves.ids().is_empty():
@@ -138,7 +173,9 @@ func _on_settings() -> void:
 
 const BACKDROPS := [["macclesfield", 14.0, 16.0], ["liverpool", 30.0, 14.0], ["llanberis", 32.0, 20.0]]
 
+const HEADING_FONT := "res://ui/heading_font.tres"
 var _cam: Camera3D
+var _post: ColorRect  # the overworld's full-screen pass over the backdrop: soft focus, the grade, haze
 var _focus := Vector2(14.0, 16.0)
 var _t := 0.0
 
@@ -166,6 +203,15 @@ func _backdrop() -> Control:
 	world.add_child(ZoneBuilder.build(zone))
 	var sky := SkyAndLight.new()
 	world.add_child(sky)
+	_post = ColorRect.new()
+	_post.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_post.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pm := ShaderMaterial.new()
+	pm.shader = load("res://art/shaders/tilt_shift.gdshader")
+	pm.set_shader_parameter("centre", 0.62)
+	_post.material = pm
+	_post.visible = Settings.quality != "low"
+	sky.post = pm
 	Game.data.clock_minutes = 18 * 60 + 30
 	sky.call_deferred("set_weather", "clear", false)
 	_cam = Camera3D.new()

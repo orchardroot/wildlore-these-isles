@@ -57,7 +57,7 @@ func test_readable_font_stays_on_the_shared_theme() -> void:
 	assert_eq((load("res://ui/theme.tres") as Theme).default_font, UIKit.font(), "and a later load of the theme still has it")
 	Settings.readable_font = was
 	Settings.apply_access()
-	assert_true(UIKit.font() == ThemeDB.fallback_font, "back to the default font")
+	assert_eq(UIKit.font().resource_path, Access.UI_FONT_PATH, "back to the usual font")
 
 func test_small_text_is_floored() -> void:
 	var l := UIKit.label("x", 12)

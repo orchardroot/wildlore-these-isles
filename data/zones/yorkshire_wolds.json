@@ -398,6 +398,17 @@
  },
  "npcs": [
   {
+   "id": "finds_wolds",
+   "sprite": "villager_3",
+   "x": 4,
+   "y": 26,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_wolds",
+   "script_file": "finds",
+   "name": "Detectorist"
+  },
+  {
    "id": "wld_farmer",
    "sprite": "farmer",
    "x": 9,

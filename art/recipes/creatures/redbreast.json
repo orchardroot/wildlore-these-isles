@@ -1,4 +1,4 @@
-{"id": "redbreast",
+{"id": "redbreast", "finish": {"coat": "feather", "types": ["kin", "gale"], "mood": "bold"},
  "palette": {"back": "#7c6a48", "back2": "#5a4a34", "breast": "#ec5a26", "breast2": "#f58a3a", "belly": "#f4ecda", "beak": "#2c2420", "leg": "#6a4a3a", "wing": "#6a5a3c"},
  "layers": [
   {"shape": "poly", "points": [[40, 78], [56, 78], [64, 92], [48, 95], [32, 92]], "colour": "back2", "back_only": true},

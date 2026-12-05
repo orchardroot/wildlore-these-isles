@@ -1,5 +1,5 @@
 {
- "id": "skaldling",
+ "id": "skaldling", "finish": {"coat": "skin", "types": ["storm"], "mood": "gentle"},
  "palette": {
   "sea": "#2c63b0",
   "sea2": "#1e4682",

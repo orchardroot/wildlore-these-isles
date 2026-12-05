@@ -1,4 +1,4 @@
-{"id": "horseshoe",
+{"id": "horseshoe", "finish": {"coat": "fur", "types": ["night", "stone"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[40, 52], [4, 20], [0, 44], [10, 58], [8, 74], [20, 66], [28, 84], [36, 70]], "colour": "#463e66", "mirror": true, "pattern": "stripes", "pcolour": "#36304e", "period": 7, "pangle": 60},
   {"shape": "line", "points": [[40, 52], [14, 44]], "width": 1.5, "colour": "#2a2640", "mirror": true, "rim": false},

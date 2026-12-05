@@ -1,4 +1,4 @@
-{"id": "buntling",
+{"id": "buntling", "finish": {"coat": "feather", "types": ["frost", "kin"], "mood": "gentle"},
  "palette": {"w": "#faf8f4", "w2": "#d8d4cc", "br": "#b8844a", "br2": "#8a5e30", "blk": "#2e2c30", "bill": "#f0b840", "ink": "#1c1410", "blush": "#f2a898", "ft": "#4a3a34", "ice": "#c8e4f6"},
  "layers": [
   {"shape": "ellipse", "at": [40, 91], "size": [7, 6], "colour": "ft", "rim": false, "mirror": true},

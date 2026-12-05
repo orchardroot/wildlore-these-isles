@@ -1,4 +1,4 @@
-{"id": "baskarr",
+{"id": "baskarr", "finish": {"coat": "scale", "types": ["tide"], "mood": "sleepy"},
  "layers": [
   {"shape": "poly", "points": [[22, 60], [0, 84], [26, 84]], "colour": "#566a82", "mirror": true},
   {"shape": "poly", "points": [[36, 30], [48, 2], [62, 34]], "colour": "#4a5e76"},

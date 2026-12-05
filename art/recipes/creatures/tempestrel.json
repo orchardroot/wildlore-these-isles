@@ -1,4 +1,4 @@
-{"id": "tempestrel",
+{"id": "tempestrel", "finish": {"coat": "feather", "types": ["storm", "tide"], "mood": "bold"},
  "anim": "shift",
  "bob": 2,
  "palette": {"sooty": "#2d395b", "sooty2": "#17213b", "hi": "#6680b3", "white": "#e9e9eb", "beak": "#100e13", "leg": "#1e1b23", "bolt": "#f2d022", "wave": "#2568a3", "wave2": "#8dc1db", "foam": "#e8eff2", "cloud": "#5c5c75", "blush": "#e3959e"},

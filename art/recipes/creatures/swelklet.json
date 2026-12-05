@@ -1,4 +1,4 @@
-{"id": "swelklet",
+{"id": "swelklet", "finish": {"coat": "water", "types": ["tide"], "mood": "gentle"},
  "palette": {"sea": "#3a6a7c", "sea2": "#5a92a2", "sea3": "#24485a", "foam": "#e8f4f2", "stone": "#9a948a", "stone2": "#6e6a62", "hole": "#2a2622", "ink": "#10202a", "eye": "#f4fbff"},
  "layers": [
   {"shape": "ellipse", "at": [48, 86], "size": [80, 16], "colour": "sea3", "rim": false},

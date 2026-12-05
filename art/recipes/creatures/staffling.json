@@ -1,5 +1,5 @@
 {
- "id": "staffling",
+ "id": "staffling", "finish": {"coat": "stone", "types": ["stone", "storm"], "mood": "gentle"},
  "palette": {
   "bas": "#4a4e58",
   "bas2": "#33363e",

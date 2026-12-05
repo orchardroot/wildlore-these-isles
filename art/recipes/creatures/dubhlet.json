@@ -1,4 +1,4 @@
-{"id": "dubhlet",
+{"id": "dubhlet", "finish": {"coat": "plant", "types": ["bog"], "mood": "gentle"},
  "palette": {"red": "#b8402e", "orange": "#d8783a", "gold": "#d8b040", "moss": "#6a8a34", "pool": "#141018", "pool2": "#2a2a3c", "sky": "#9ab4c8", "cotton": "#fbfaf2", "stem": "#8a7a4a", "peat": "#4a3424", "ink": "#1a1210", "eye": "#f0d060", "dew": "#e0405a"},
  "layers": [
   {"shape": "ellipse", "at": [48, 89], "size": [76, 12], "colour": "peat", "rim": false},

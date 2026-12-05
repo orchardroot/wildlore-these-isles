@@ -1,4 +1,4 @@
-{"id": "cranelet",
+{"id": "cranelet", "finish": {"coat": "feather", "types": ["brook", "gale"], "mood": "gentle"},
  "layers": [
   {"shape": "line", "points": [[41, 72], [41, 91]], "width": 2.5, "colour": "#585e6c", "mirror": true},
   {"shape": "ellipse", "at": [37, 92], "size": [11, 4], "colour": "#585e6c", "mirror": true, "rim": false},

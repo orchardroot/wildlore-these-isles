@@ -1,4 +1,4 @@
-{"id": "clawcastle",
+{"id": "clawcastle", "finish": {"coat": "shell", "types": ["tide", "stone"], "mood": "bold"},
  "palette": {"shell": "#8a8a7a", "shell2": "#5e5e52", "light": "#b8b8a4", "claw": "#a86a48", "claw2": "#7a4630", "tip": "#e8e0c8", "leg": "#6a4a38", "ink": "#1a1a14", "win": "#2a2a24", "alga": "#5a8a3c", "sand": "#d8caa0", "eye": "#e8c030"},
  "layers": [
   {"shape": "ellipse", "at": [48, 93], "size": [92, 7], "colour": "sand", "rim": false, "shade": false},

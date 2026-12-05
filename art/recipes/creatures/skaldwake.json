@@ -1,4 +1,4 @@
-{"id": "skaldwake",
+{"id": "skaldwake", "finish": {"coat": "skin", "types": ["storm", "spirit"], "mood": "bold"},
  "palette": {"sea": "#2a5ca8", "sea2": "#1b3f78", "deep": "#112a52", "foam": "#f2f8fc", "foam2": "#b4d4ea", "cloud": "#5c6878", "cloud2": "#7c8898", "bolt": "#ffe24a", "ink": "#0e1630", "eye": "#e8fbff", "ghost": "#8ee0f0", "shadow": "#4a6a88", "scroll": "#e8d8a8"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [86, 7], "colour": "shadow", "rim": false},

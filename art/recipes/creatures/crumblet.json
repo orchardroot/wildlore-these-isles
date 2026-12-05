@@ -1,4 +1,4 @@
-{"id": "crumblet",
+{"id": "crumblet", "finish": {"coat": "stone", "types": ["stone"], "mood": "gentle"},
  "palette": {"shale": "#7a6e64", "shale2": "#5a5048", "sand": "#a89478", "grass": "#6a8a3c", "grass2": "#8aa850", "ink": "#1e1814", "eye": "#f0e0b0", "pebble": "#8c8074"},
  "layers": [
   {"shape": "ellipse", "at": [48, 90], "size": [60, 7], "colour": "shale2", "rim": false},

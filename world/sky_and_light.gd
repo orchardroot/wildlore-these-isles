@@ -65,6 +65,8 @@ var _flash: ColorRect           # a gentle lift of the whole picture as lightnin
 var _flash_t := -1.0            # seconds since the strike; < 0 when none
 var _strike_in := -1.0          # seconds to the next strike of thunder; < 0 when the weather has none
 var _dice := RandomNumberGenerator.new()  # its own dice: the game's rng stays deterministic
+## Medium and High: the colour grade now (ColourGrade.at under the weather), or empty on Low and indoors.
+var grade_now: Array = []
 const FLASH_PEAK := 0.09
 
 func _ready() -> void:
@@ -327,6 +329,30 @@ func apply_touches() -> void:
 	if Meshes.foliage:
 		Meshes.foliage.set_shader_parameter("gust", 0.0 if _low else lerpf(0.6, 1.0, fx[FX_SLANT]))
 
+## Low: the colour a plain (unshaded) character sprite is drawn in at a time of day, so it sits in the scene.
+static func sprite_tint(ph: String, is_interior: bool) -> Color:
+	if is_interior:
+		return Color(0.97, 0.93, 0.88) if ph != "night" else Color(0.86, 0.82, 0.8)
+	return {"dawn": Color(0.95, 0.88, 0.86), "day": Color.WHITE, "dusk": Color(0.97, 0.86, 0.78),
+		"night": Color(0.62, 0.68, 0.86)}.get(ph, Color.WHITE)
+
+## The directional shadow map's size: High 4096 (the engine default), otherwise 2048 (Low has no shadows).
+static func shadow_size_for(q: String) -> int:
+	return 4096 if q == "high" else 2048
+
+## Medium and High: how far characters are lifted out of shadow (char_sprite.gdshader). A high sun casts short
+## shadows (the old 0.22); a low one lays the long shadows of buildings across the square at golden hour, so
+## people are lifted more and never turn into silhouettes; a little more again by night.
+static func char_lift_for(pitch: float, sun_e: float, interior: bool) -> float:
+	if interior:
+		return 0.22
+	var high := clampf((absf(pitch) - 18.0) / (52.0 - 18.0), 0.0, 1.0)
+	return lerpf(0.42, 0.22, high) + (0.08 if sun_e < 0.4 else 0.0)
+
+## Medium and High: the MSAA for a quality (Low has none; the low-poly edges are cheap to smooth).
+static func msaa_for(q: String) -> Viewport.MSAA:
+	return {"high": Viewport.MSAA_4X, "medium": Viewport.MSAA_2X}.get(q, Viewport.MSAA_DISABLED)
+
 ## How far into the night it is, for windows going out: 0 until 22:00, 1 by 02:00, back to 0 at 05:00.
 static func lateness(minutes: int) -> float:
 	var m := GameClock.wrap(minutes)
@@ -443,6 +469,7 @@ func apply_time(minutes: int) -> void:
 	sun.light_color = sun_col
 	sun.light_energy = sun_e
 	sun.rotation_degrees.x = p[2]
+	RenderingServer.global_shader_parameter_set("char_lift", char_lift_for(p[2], sun_e, interior))
 	sun.rotation_degrees.y = -35.0 if _low or interior else sun_yaw(minutes)
 	var grade: Array = DEFAULT_GRADE if interior else PHASE_GRADE.get(ph, DEFAULT_GRADE)
 	if not _low and not interior:
@@ -453,6 +480,21 @@ func apply_time(minutes: int) -> void:
 	env.tonemap_exposure = grade[0]
 	env.adjustment_saturation = grade[1]
 	env.adjustment_contrast = grade[2]
+	grade_now = [] if _low or interior else ColourGrade.between(minutes, _from, weather, _blend * _blend * (3.0 - 2.0 * _blend))
+	var g: Array = grade_now
+	if not g.is_empty():
+		env.tonemap_exposure = g[ColourGrade.EXPOSURE]
+		env.adjustment_saturation = g[ColourGrade.SATURATION]
+		env.adjustment_contrast = g[ColourGrade.CONTRAST]
+		env.glow_intensity = g[ColourGrade.GLOW]
+		env.glow_hdr_threshold = g[ColourGrade.GLOW_THRESHOLD]
+		sun.light_color = sun_col * (g[ColourGrade.SUN] as Color)
+		fog_d = maxf(fog_d, g[ColourGrade.FOG])  # depth: the far side of the screen sits in a little air
+	else:
+		env.glow_intensity = 0.35
+		env.glow_hdr_threshold = 0.95
+	if _low:
+		CharSprite.tint_all(get_tree() if is_inside_tree() else null, sprite_tint(ph, interior))
 	env.ambient_light_color = amb
 	# Medium/High indoors: no glow pass, which lifts a room's black surround to a murky blue in the Compatibility
 	# renderer (the hearth and lamps light the room for real instead, see InteriorLight). Battles (no zone) keep theirs.
@@ -460,6 +502,8 @@ func apply_time(minutes: int) -> void:
 	env.ambient_light_energy = amb_e
 	env.background_color = bg
 	env.fog_light_color = bg.lerp(amb, 0.5).darkened(0.25)
+	if not g.is_empty():  # aerial perspective: the distance takes the colour of the air (warm at golden hour)
+		env.fog_light_color = bg.lerp(amb, 0.5).lerp(g[ColourGrade.HAZE_COLOUR], 0.65)
 	env.fog_density = fog_d
 	env.fog_enabled = fog_d > 0.0
 	if Meshes.glow:
@@ -524,9 +568,20 @@ func _apply_detail(ph: String, bg: Color, amb: Color) -> void:
 		var haze: float = 0.0 if _low or interior else {"day": 0.22, "dawn": 0.3, "dusk": 0.3, "night": 0.18}.get(ph, 0.2)
 		if weather == "fog" or weather == "downpour":
 			haze += 0.15
+		var haze_col := env.fog_light_color.lerp(bg, 0.6).lightened(0.15)
+		if not grade_now.is_empty():
+			haze = grade_now[ColourGrade.HAZE]
+			haze_col = haze_col.lerp(grade_now[ColourGrade.HAZE_COLOUR], 0.6)
 		post.set_shader_parameter("haze", haze)
-		post.set_shader_parameter("haze_colour", env.fog_light_color.lerp(bg, 0.6).lightened(0.15))
+		post.set_shader_parameter("haze_colour", haze_col)
 		post.set_shader_parameter("vignette", 0.0 if _low else (0.32 if interior else 0.22))
+		var ig := ColourGrade.indoors(ph) if interior and not _low else []
+		var gg: Array = grade_now if not grade_now.is_empty() else ig
+		post.set_shader_parameter("tone", 0.0 if gg.is_empty() else float(gg[ColourGrade.TONE]))
+		if not gg.is_empty():
+			post.set_shader_parameter("shadow_tint", gg[ColourGrade.SHADOWS])
+			post.set_shader_parameter("highlight_tint", gg[ColourGrade.HIGHLIGHTS])
+			post.set_shader_parameter("lift", gg[ColourGrade.LIFT])
 
 func _process(delta: float) -> void:
 	_tick_thunder(delta)
@@ -552,10 +607,15 @@ func _process(delta: float) -> void:
 ## in the water, haze and a vignette. High: 4-split shadows, softer still. Safe to call live.
 func apply_quality(q: String) -> void:
 	sun.shadow_enabled = q != "low"
+	# Medium: a 2048 shadow map (the default 4096 cost about 4 fps at 2560x1440 on the 2013 iMac, for edges that
+	# the soft filter blurs anyway). High keeps 4096.
+	RenderingServer.directional_shadow_atlas_set_size(shadow_size_for(q), true)
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if q == "high" else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.shadow_blur = 1.5 if q == "low" else (2.6 if q == "high" else 2.0)
 	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM if q == "high" else RenderingServer.SHADOW_QUALITY_SOFT_LOW)
 	env.glow_enabled = q != "low" and not (interior and _zone != null)
+	if is_inside_tree():
+		get_viewport().msaa_3d = msaa_for(q)
 	var was_low := _low
 	_low = q == "low"
 	if _low != was_low and _rain != null:

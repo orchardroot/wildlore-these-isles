@@ -1,4 +1,4 @@
-{"id": "morrigan",
+{"id": "morrigan", "finish": {"coat": "feather", "types": ["night", "spirit"], "mood": "fierce"},
  "layers": [
   {"shape": "poly", "points": [[42, 80], [30, 98], [44, 92], [48, 98], [52, 92], [66, 98], [54, 80]], "colour": "#14121e"},
   {"shape": "poly", "points": [[38, 46], [2, 12], [0, 40], [4, 62], [12, 78], [20, 68], [26, 86], [36, 74]], "colour": "#1e1c30", "mirror": true, "pattern": "stripes", "pcolour": "#34304e", "period": 5, "pangle": 70},

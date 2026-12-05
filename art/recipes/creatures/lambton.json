@@ -1,4 +1,4 @@
-{"id": "lambton",
+{"id": "lambton", "finish": {"coat": "scale", "types": ["bog", "brawn"], "mood": "fierce"},
  "palette": {"s": "#4a7a3a", "s2": "#2a5028", "s3": "#7aa850", "belly": "#d8cc88", "belly2": "#a89c58", "hill": "#78a850", "hill2": "#58883c", "hill3": "#9aca68", "horn": "#e8dcb8", "horn2": "#a89870", "red": "#ff3a2a", "ink": "#12180e", "fang": "#f6f0e0", "gum": "#8a2a34", "fire": "#ffa030", "stone": "#9a9690", "mist": "#c8dcc8"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [96, 10], "colour": "hill2", "rim": false},

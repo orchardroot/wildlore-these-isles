@@ -1,4 +1,4 @@
-{"id": "aegir",
+{"id": "aegir", "finish": {"coat": "water", "types": ["storm", "tide"], "mood": "bold"},
  "palette": {"w": "#6e5e40", "w2": "#4e422c", "w3": "#8e7e56", "w4": "#a89a72", "foam": "#f2f6ee", "foam2": "#c4d0c2", "ink": "#140f08", "eye": "#dff4ff", "spark": "#ffe45a", "spark2": "#ffffff", "mud": "#3e3426", "cloud": "#4a4e5e", "cloud2": "#6a6e80"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [96, 10], "colour": "mud", "rim": false, "shade": false},

@@ -1,4 +1,4 @@
-{"id": "eildonmare",
+{"id": "eildonmare", "finish": {"coat": "fur", "types": ["fae", "spirit"], "mood": "bold"},
  "palette": {"coat": "#eef0f4", "coat2": "#c6cddc", "mane": "#6fc8b8", "mane2": "#3f9a94", "hoof": "#9aa6c8", "bell": "#f2c838", "ink": "#2a2a44", "glow": "#cfe9ff", "blush": "#f0b4c4"},
  "layers": [
   {"shape": "ellipse", "at": [48, 88], "size": [60, 9], "colour": "glow", "rim": false, "pattern": "speckle", "pcolour": "coat", "density": 30},

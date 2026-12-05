@@ -1,4 +1,4 @@
-{"id": "stoorworm",
+{"id": "stoorworm", "finish": {"coat": "scale", "types": ["tide", "bog"], "mood": "bold"},
  "palette": {"g": "#4e6a5a", "g2": "#344a40", "g3": "#7a9a7a", "belly": "#c8c69a", "wave": "#2a5a6c", "wave2": "#4a8a98", "foam": "#e0f0ee", "tooth": "#f4efd8", "mouth": "#5a1a22", "smoke": "#9aa08a", "eye": "#f0e050", "ink": "#101814"},
  "layers": [
   {"shape": "ellipse", "at": [48, 86], "size": [96, 18], "colour": "wave", "rim": false},

@@ -1,4 +1,4 @@
-{"id": "montgolfire",
+{"id": "montgolfire", "finish": {"coat": "cloth", "types": ["hearth", "gale"], "mood": "bold"},
  "palette": {"red": "#e0443a", "red2": "#b02a24", "yel": "#f6c838", "yel2": "#d89a20", "blue": "#3a6ad0", "blue2": "#2a4c9a", "wick": "#d4a056", "wick2": "#9c6a30", "rope": "#c8b48a", "flame": "#ff8a24", "flame2": "#ffd050", "ink": "#2a1418", "blush": "#ff9a8a", "shadow": "#4a4a5a", "shine": "#fff2e0"},
  "layers": [
   {"shape": "ellipse", "at": [48, 94], "size": [30, 4], "colour": "shadow", "rim": false, "shade": false},

@@ -254,6 +254,17 @@
  },
  "npcs": [
   {
+   "id": "finds_downs",
+   "sprite": "hillwalker",
+   "x": 28,
+   "y": 3,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_downs",
+   "script_file": "finds",
+   "name": "Detectorist"
+  },
+  {
    "id": "sd_skylark_man",
    "sprite": "birdwatcher",
    "x": 26,

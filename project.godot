@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="Wildlore"
-config/version="5.7.2"
+config/version="5.8.0"
 run/main_scene="res://ui/title.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
@@ -18,10 +18,20 @@ Router="*res://core/scene_router.gd"
 
 [display]
 
+mouse_cursor/custom_image="res://art/ui/cursor.png"
+mouse_cursor/custom_image_hotspot=Vector2(1, 1)
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[importer_defaults]
+
+texture={
+"compress/mode": 0,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": false
+}
 
 [rendering]
 
@@ -29,3 +39,10 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_etc2_astc=true
+
+[shader_globals]
+
+char_lift={
+"type": "float",
+"value": 0.22
+}

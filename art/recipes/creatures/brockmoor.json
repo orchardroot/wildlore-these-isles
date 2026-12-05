@@ -1,4 +1,4 @@
-{"id": "brockmoor",
+{"id": "brockmoor", "finish": {"coat": "fur", "types": ["stone", "brawn"], "mood": "bold"},
  "palette": {"fur": "#7a7c84", "fur2": "#50525c", "black": "#1a181e", "white": "#f4f2ee", "belly": "#34323a", "nose": "#14101a", "claw": "#e6dec8", "rock": "#8c8a84", "rock2": "#5a5850", "moss": "#68903a", "moss2": "#9cc455"},
  "layers": [
   {"shape": "ellipse", "at": [48, 86], "size": [50, 14], "colour": "fur2", "back_only": true},

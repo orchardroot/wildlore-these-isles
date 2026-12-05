@@ -110,6 +110,15 @@
    "facing": "down",
    "move": "still",
    "script": "nevisinn_walker"
+  },
+  {
+   "id": "summit_regular",
+   "sprite": "hillwalker",
+   "x": 10,
+   "y": 4,
+   "facing": "left",
+   "move": "still",
+   "script": "summit_regular"
   }
  ],
  "encounters": {},

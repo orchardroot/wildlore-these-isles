@@ -91,3 +91,15 @@ func test_fly_lists_the_last_town_when_you_are_elsewhere() -> void:
 	assert_true("london" in Travel.fly_destinations(d, ""), "standing in Mum's house (no town_id), London is listed")
 	assert_false("london" in Travel.fly_destinations(d, "london"), "but not when you are in it")
 	assert_eq(ZoneData.load_id("macc_home").town_id, "", "Mum's house is not in a town")
+
+func test_macclesfield_station_old_save() -> void:
+	var z := ZoneData.load_id("macclesfield")
+	assert_true(z.station != Vector2i(-1, -1), "Macclesfield has a station")
+	assert_true(z.walkable(z.station), "its platform tile is walkable")
+	var d := GameStateData.new()
+	d.set_flag(Travel.station_flag("stoke"))
+	assert_false("macclesfield" in Travel.rail_destinations(d, "stoke"), "never been: no train there")
+	d.set_flag("visited_macclesfield")  # a save from before the station: home counts as known
+	assert_true("macclesfield" in Travel.rail_destinations(d, "stoke"), "visited before the station existed")
+	assert_true(Travel.station_known(d, "macclesfield"))
+	assert_false(Travel.station_known(d, "buxton") and not d.flag("station_buxton"), "only late stations are caught up")

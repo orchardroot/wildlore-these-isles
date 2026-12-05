@@ -1,5 +1,5 @@
 {
- "id": "hellbendlet",
+ "id": "hellbendlet", "finish": {"coat": "skin", "types": ["bog", "brook"], "mood": "gentle"},
  "anim": "squash",
  "bob": 2,
  "palette": {

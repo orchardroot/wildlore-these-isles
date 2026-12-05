@@ -1,4 +1,4 @@
-{"id": "ironwatch",
+{"id": "ironwatch", "finish": {"coat": "metal", "types": ["iron", "spirit"], "mood": "fierce"},
  "palette": {"iron": "#6e4a38", "iron2": "#4a3226", "rust": "#a85a2e", "tide": "#4a5a3c", "barn": "#ddd8c6", "weed": "#3e7a3a", "weed2": "#6aa24a", "sand": "#d8c890", "water": "#7aa8bc", "glow": "#c4f8ff"},
  "layers": [
   {"shape": "ellipse", "at": [48, 92], "size": [80, 8], "colour": "sand", "rim": false, "shade": false},

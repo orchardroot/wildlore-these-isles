@@ -1,4 +1,4 @@
-{"id": "bertilak",
+{"id": "bertilak", "finish": {"coat": "plant", "types": ["spirit", "hedgerow"], "mood": "fierce"},
  "anim": "shift", "bob": 1.5,
  "palette": {"green": "#3e8a3a", "green2": "#2a6428", "pale": "#7cbc5c", "mail": "#5a7a50", "mail2": "#3c5a36", "gold": "#d8a838", "holly": "#2e5a2a", "berry": "#d8302a", "axe": "#a8b0b4", "axe2": "#6e767c", "haft": "#5a3c24", "beard": "#4a9a40", "skin": "#8ccc6c", "ink": "#122a10", "moss": "#4a7a30", "moss2": "#7aa850", "stump": "#2a4a24"},
  "layers": [

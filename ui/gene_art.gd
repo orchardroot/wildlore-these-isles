@@ -8,7 +8,7 @@ extends RefCounted
 ## hatch rather than per frame. A creature whose showing is the stock look gets the stock texture, no rendering at all.
 ##
 ## GeneArt.texture(c, kind) -> Texture2D, kind "front" (two square frames side by side, 384x192 as rendered here),
-## "back" (the same) or "icon" (32x32). Consumers take the frame size from the sheet's height.
+## "back" (the same) or "icon" (64x64, see Creature.ICON). Consumers take the frame size from the sheet's height.
 
 const Creature = preload("res://tools/spritegen/creature.gd")
 const Blend = preload("res://tools/spritegen/blend.gd")
@@ -111,7 +111,7 @@ static func _build(c: Creature, look: Dictionary) -> Dictionary:
 	else:
 		var sheets: Dictionary = Creature.render(r)
 		for k in KINDS:
-			out[k] = ImageTexture.create_from_image(_finish(sheets[k], k, look))
+			out[k] = ImageTexture.create_from_image(_mipped(_finish(sheets[k], k, look)))
 		return out
 	# no recipe (a creature with only a PNG): the stock art still gets its coat and size
 	for k in KINDS:
@@ -135,22 +135,30 @@ static func _finish(img: Image, kind: String, look: Dictionary) -> Image:
 		out = _scaled(out, s, kind)
 	return out
 
-## Each square frame (or the 32 px icon) scaled about the feet and clipped to its own box, so it can never bleed.
-## A fine sheet is resampled smoothly; the icon and old 96 px art stay crisp.
+## Each square frame (or the icon) scaled about the feet and clipped to its own box, so it can never bleed.
+## A fine sheet or 64 px icon is resampled smoothly; old 96 px sheets and 32 px icons stay crisp.
 static func _scaled(img: Image, s: float, kind: String) -> Image:
-	var fw := 32 if kind == "icon" else img.get_height()
+	var fw := img.get_height()
+	var smooth := fw > (32 if kind == "icon" else Creature.SIZE)
 	var out := Image.create(img.get_width(), img.get_height(), false, Image.FORMAT_RGBA8)
 	var frames := img.get_width() / fw
 	var nw := maxi(1, int(round(fw * s)))
 	var nh := maxi(1, int(round(img.get_height() * s)))
 	for f in frames:
 		var part := img.get_region(Rect2i(f * fw, 0, fw, img.get_height()))
-		part.resize(nw, nh, Image.INTERPOLATE_BILINEAR if fw > Creature.SIZE else Image.INTERPOLATE_NEAREST)
+		part.resize(nw, nh, Image.INTERPOLATE_BILINEAR if smooth else Image.INTERPOLATE_NEAREST)
 		var dx := (fw - nw) / 2
 		var dy := img.get_height() - nh
 		var src := Rect2i(maxi(0, -dx), maxi(0, -dy), mini(nw, fw), mini(nh, img.get_height()))
 		out.blit_rect(part, src, Vector2i(f * fw + maxi(0, dx), maxi(0, dy)))
 	return out
+
+## Mipmaps, so a painted sheet drawn small in battle (filtered with mipmaps, see CreatureActor.fit_sheet) or a
+## 64 px icon on the overworld stays smooth like the imported art.
+static func _mipped(img: Image) -> Image:
+	if img.get_height() > 32 and not img.has_mipmaps():
+		img.generate_mipmaps()
+	return img
 
 static func _stock(c: Creature, kind: String) -> Texture2D:
 	if kind == "icon":

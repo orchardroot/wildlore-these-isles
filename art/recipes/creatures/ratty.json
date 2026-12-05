@@ -1,4 +1,4 @@
-{"id": "ratty",
+{"id": "ratty", "finish": {"coat": "fur", "types": ["brook", "kin"], "mood": "bold"},
  "palette": {"f": "#a8683a", "f2": "#7a4624", "f3": "#cc8c58", "cream": "#ecdcb8", "pink": "#e8a0a0", "nose": "#2a1a18", "scarf": "#d83a3a", "scarf2": "#a02424", "wave": "#3a8aa0", "wave2": "#6ab8c4", "foam": "#e8f6f2", "reed": "#7a9a4a", "wood": "#b88a4a", "wood2": "#7a5a2c", "straw": "#e8cc78"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [96, 11], "colour": "wave", "rim": false},

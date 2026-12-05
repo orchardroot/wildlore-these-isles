@@ -1,5 +1,5 @@
 {
- "id": "fingalith",
+ "id": "fingalith", "finish": {"coat": "stone", "types": ["stone", "storm"], "mood": "fierce"},
  "palette": {
   "bas": "#454952",
   "bas2": "#2e3138",

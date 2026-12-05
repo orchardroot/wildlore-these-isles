@@ -1,4 +1,4 @@
-{"id": "oastcowl",
+{"id": "oastcowl", "finish": {"coat": "wood", "types": ["hearth", "hedgerow"], "mood": "bold"},
  "palette": {"b": "#b0503a", "b2": "#8a3a2a", "b3": "#cc6a4a", "roof": "#6a3a2e", "roof2": "#4e2a22", "cowl": "#f4f0e6", "cowl2": "#c8c2b2", "vane": "#2a2a30", "fire": "#ffb040", "fire2": "#f0702a", "hop": "#b8d468", "hop2": "#8aae40", "bine": "#4e7a2a", "ink": "#1e1410", "grass": "#5e8a38", "grass2": "#46702a", "smoke": "#c8c4bc"},
  "layers": [
   {"shape": "ellipse", "at": [48, 91], "size": [92, 10], "colour": "grass", "rim": false, "pattern": "speckle", "pcolour": "grass2", "density": 20},

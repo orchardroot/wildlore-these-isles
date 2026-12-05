@@ -1,4 +1,4 @@
-{"id": "moonbell",
+{"id": "moonbell", "finish": {"coat": "jelly", "types": ["tide", "night"], "mood": "gentle"},
  "palette": {"bell": "#c8d8f8", "bell2": "#e8f0ff", "ring": "#c874dc", "tent": "#aebfec"},
  "layers": [
   {"shape": "line", "points": [[22.0, 60.0], [24.1, 65.0], [23.6, 70.0], [20.5, 75.0], [17.4, 80.0], [16.9, 85.0], [19.0, 90.0]], "width": 1.8, "colour": "tent", "shade": false, "rim": false},

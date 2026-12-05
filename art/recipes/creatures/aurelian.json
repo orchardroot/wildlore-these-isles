@@ -1,4 +1,4 @@
-{"id": "aurelian",
+{"id": "aurelian", "finish": {"coat": "jelly", "types": ["tide", "night"], "mood": "bold"},
  "palette": {"bell": "#9ab0f0", "bell2": "#d4e0ff", "ring": "#e060c8", "tent": "#7a90e0", "arm": "#c8a0f0"},
  "layers": [
   {"shape": "line", "points": [[12.0, 52.0], [13.6, 57.0], [14.0, 62.0], [12.6, 67.0], [10.0, 72.0], [7.4, 77.0], [6.0, 82.0], [6.4, 87.0], [8.0, 92.0]], "width": 1.6, "colour": "tent", "shade": false, "rim": false},

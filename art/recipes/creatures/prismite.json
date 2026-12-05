@@ -1,4 +1,4 @@
-{"id": "prismite",
+{"id": "prismite", "finish": {"coat": "shell", "types": ["fae", "hedgerow"], "mood": "gentle"},
  "palette": {"green": "#3ec47a", "blue": "#3a7ee0", "purple": "#a054d8", "gold": "#f0c43a", "copper": "#e0703a", "dome": "#2a8a6a", "head": "#2a4a7a", "leg": "#3a3a5a", "spark": "#fff4c8", "pink": "#f8b0e0", "ink": "#101428"},
  "layers": [
   {"shape": "line", "points": [[30, 66], [12, 62], [8, 72]], "width": 2, "colour": "leg", "shade": false, "mirror": true},

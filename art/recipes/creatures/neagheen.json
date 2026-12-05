@@ -1,4 +1,4 @@
-{"id": "neagheen",
+{"id": "neagheen", "finish": {"coat": "skin", "types": ["bog"], "mood": "gentle"},
  "anim": "squash", "bob": 2,
  "palette": {"back": "#5a5a2c", "back2": "#3e3f1e", "belly": "#e8c84a", "belly2": "#c8a030", "fin": "#7a7038", "ink": "#1c1a0e", "blush": "#e89a70", "peat": "#4a3a24", "peat2": "#6e5634", "reed": "#7e8a42", "reed2": "#a6ac5a"},
  "layers": [

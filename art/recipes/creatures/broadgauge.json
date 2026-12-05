@@ -1,4 +1,4 @@
-{"id": "broadgauge",
+{"id": "broadgauge", "finish": {"coat": "metal", "types": ["iron", "storm"], "mood": "fierce"},
  "palette": {"green": "#2f6a44", "green2": "#1f4a30", "green3": "#4e9064", "smoke": "#2a2c32", "smoke2": "#464a54", "brass": "#e0b040", "brass2": "#a8781e", "copper": "#c8683a", "red": "#b8382c", "red2": "#7e2620", "wheel": "#3a3e48", "wheel2": "#6a7080", "spark": "#ffe46a", "bolt": "#fff6b0", "eye": "#ffd23a", "ink": "#16141a", "shadow": "#30343c", "chain": "#8a94a4"},
  "layers": [
   {"shape": "ellipse", "at": [48, 93], "size": [92, 8], "colour": "shadow", "rim": false, "shade": false},

@@ -1,4 +1,4 @@
-{"id": "catsith",
+{"id": "catsith", "finish": {"coat": "fur", "types": ["fae", "night"], "mood": "sly"},
  "palette": {"blk": "#26252f", "blk2": "#17161f", "pink": "#c98494", "inner": "#5c3c4c", "eye": "#9cf06c", "ink": "#0e0e16", "wh": "#f4f2fa", "soot": "#3e3c52", "mist": "#7fc88c", "mote": "#b4f0c0"},
  "layers": [
   {"shape": "line", "points": [[66, 84], [88, 84], [92, 64], [80, 46]], "width": 12, "colour": "blk", "pattern": "stripes", "pcolour": "blk2", "period": 5, "pangle": 20},

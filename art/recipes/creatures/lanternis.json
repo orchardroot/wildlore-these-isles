@@ -1,4 +1,4 @@
-{"id": "lanternis",
+{"id": "lanternis", "finish": {"coat": "shell", "types": ["fae", "night"], "mood": "bold"},
  "layers": [
   {"shape": "poly", "points": [[40, 50], [8, 26], [2, 56], [16, 76], [38, 68]], "colour": "#5a5688", "mirror": true, "pattern": "stripes", "pcolour": "#46427a", "period": 6, "pangle": 60},
   {"shape": "poly", "points": [[40, 50], [8, 26], [2, 56]], "colour": "#7a76b0", "mirror": true, "rim": false, "shade": false},

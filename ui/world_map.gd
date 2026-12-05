@@ -51,7 +51,10 @@ func setup(arg: String) -> void:
 			fly.focus_mode = Control.FOCUS_NONE  # the cursor owns the arrows, not button focus
 			fly.position = Vector2(20, 14)
 			content.add_child(fly)
+			_fly_button = fly
 	view.queue_redraw()
+
+var _fly_button: Button  # champions only: the panel keeps clear of it at any text size
 
 func _build_panel() -> void:
 	_panel = UIKit.panel(Color("1d2230"), 14)
@@ -129,7 +132,7 @@ func _place_panel() -> void:
 	view.inset = Rect2()
 	var sp := view.screen_pos(Vector2(float(t.x), float(t.y)))
 	var left := sp.x > view.size.x * 0.5
-	var top := 14.0 + (60.0 if _can_fly else 0.0)  # clear of the Fly button
+	var top := 14.0 + (maxf(60.0, _fly_button.get_combined_minimum_size().y + 8.0) if _fly_button else 0.0)  # clear of the Fly button
 	var bottom: float = _panel.get_parent().size.y - 12.0
 	if _objective_panel != null and _panel.get_parent() == _objective_panel.get_parent():
 		var strip := _objective_panel.get_combined_minimum_size().y

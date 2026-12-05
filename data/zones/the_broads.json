@@ -249,6 +249,17 @@
  },
  "npcs": [
   {
+   "id": "finds_broads",
+   "sprite": "villager_6",
+   "x": 3,
+   "y": 33,
+   "facing": "down",
+   "move": "still",
+   "script": "finds_broads",
+   "script_file": "finds",
+   "name": "Detectorist"
+  },
+  {
    "id": "crane_d",
    "sprite": "creature:levelcrane",
    "x": 22,

@@ -1,4 +1,4 @@
-{"id": "pixling",
+{"id": "pixling", "finish": {"coat": "plant", "types": ["fae", "hedgerow"], "mood": "gentle"},
  "layers": [
   {"shape": "ellipse", "at": [40, 90], "size": [13, 6], "colour": "#7a5a3a", "mirror": true, "rim": false},
   {"shape": "ellipse", "at": [48, 72], "size": [32, 30], "colour": "#6a9a4a"},
