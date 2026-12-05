@@ -336,6 +336,10 @@ static func sprite_tint(ph: String, is_interior: bool) -> Color:
 	return {"dawn": Color(0.95, 0.88, 0.86), "day": Color.WHITE, "dusk": Color(0.97, 0.86, 0.78),
 		"night": Color(0.62, 0.68, 0.86)}.get(ph, Color.WHITE)
 
+## The directional shadow map's size: High 4096 (the engine default), otherwise 2048 (Low has no shadows).
+static func shadow_size_for(q: String) -> int:
+	return 4096 if q == "high" else 2048
+
 ## Medium and High: the MSAA for a quality (Low has none; the low-poly edges are cheap to smooth).
 static func msaa_for(q: String) -> Viewport.MSAA:
 	return {"high": Viewport.MSAA_4X, "medium": Viewport.MSAA_2X}.get(q, Viewport.MSAA_DISABLED)
@@ -593,6 +597,9 @@ func _process(delta: float) -> void:
 ## in the water, haze and a vignette. High: 4-split shadows, softer still. Safe to call live.
 func apply_quality(q: String) -> void:
 	sun.shadow_enabled = q != "low"
+	# Medium: a 2048 shadow map (the default 4096 cost about 4 fps at 2560x1440 on the 2013 iMac, for edges that
+	# the soft filter blurs anyway). High keeps 4096.
+	RenderingServer.directional_shadow_atlas_set_size(shadow_size_for(q), true)
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if q == "high" else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.shadow_blur = 1.5 if q == "low" else (2.6 if q == "high" else 2.0)
 	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM if q == "high" else RenderingServer.SHADOW_QUALITY_SOFT_LOW)

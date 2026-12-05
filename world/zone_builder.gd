@@ -638,7 +638,7 @@ static func _prop_multimesh(key: String, parts: PackedStringArray, mesh: ArrayMe
 
 ## Tiles a side of the squares heavy prop kinds are split into. A MultiMesh is culled as one box, so a zone-wide
 ## one of trees was drawn whole every frame, and again for every shadow split; in squares, only what is near is.
-const CHUNK := 12
+const CHUNK := 8
 ## A kind with fewer triangles than this in all stays one MultiMesh (one draw call).
 const CHUNK_MIN_TRIS := 3000
 
