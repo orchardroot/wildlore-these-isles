@@ -182,7 +182,7 @@
   },
   {
    "type": "bench",
-   "x": 45,
+   "x": 48,
    "y": 24
   },
   {
@@ -385,7 +385,7 @@
   {
    "type": "building",
    "style": "station",
-   "x": 44,
+   "x": 45,
    "y": 22,
    "w": 4,
    "h": 2,
@@ -810,8 +810,8 @@
   "F:::::::::::::::::::::::::::::::::::::::::::::::::::",
   "F===================================================",
   "F::::::::::::::::::::::::::::::::::::::::::::::::TTT",
-  "TTT.....................##..................BBBB.TTT",
-  "TTT..BBBBB.BBBBB.BBBB...##..BBBB....BBBBBBBBBBDB.TTT",
+  "TTT.....................##...................BBBBTTT",
+  "TTT..BBBBB.BBBBB.BBBB...##..BBBB....BBBBBBBB.BBDBTTT",
   "TTT..BBBBB.BBBBB.BBBB...##..BBBB....BBBBBBBB_____TTT",
   "TTT..BBDBB.BBDBB.BBDB...##..BBDB....BBBBBBBB!!!!!!!!",
   "TTT.##################..##..........BDBBDBBB.....TTT",
@@ -869,7 +869,7 @@
  ],
  "town_id": "macclesfield",
  "station": {
-  "x": 46,
+  "x": 47,
   "y": 24
  }
 }

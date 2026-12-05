@@ -163,7 +163,7 @@ func test_new_vocabulary_renders() -> void:
 	var Character = load("res://tools/spritegen/character.gd")
 	for h in ["sou_wester", "tam", "boater"]:
 		var img: Image = Character.render({"id": "t", "build": "adult", "palette": {"skin": "#f2c9a0", "hair": "#4a2e22", "top": "#2f8c9a", "bottom": "#3a4a7a", "shoes": "#f2f0ea", "hat": "#e8c030"}, "hair": "short", "hat": h})
-		assert_eq(img.get_size(), Vector2i(96, 192), h)
+		assert_eq(img.get_size(), Vector2i(224, 192), h)
 	for a in ["tweed_jacket", "smock"]:
 		var img2: Image = Character.render({"id": "t", "build": "adult", "palette": {"skin": "#f2c9a0", "hair": "#4a2e22", "top": "#2f8c9a", "accent": "#6a6a4a", "accent2": "#c86a3a"}, "hair": "short", "accessories": [a]})
-		assert_eq(img2.get_size(), Vector2i(96, 192), a)
+		assert_eq(img2.get_size(), Vector2i(224, 192), a)

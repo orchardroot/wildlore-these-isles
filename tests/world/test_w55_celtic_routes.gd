@@ -97,7 +97,10 @@ func test_people_have_something_to_say_and_no_dashes() -> void:
 		assert_true(d is Dictionary, id + " has a dialogue file")
 		for n in z.npcs:
 			if n.has("script"):
-				assert_true(d.has(str(n.script)), "%s: %s has its script" % [id, n.id])
+				var dd: Variant = d
+				if n.has("script_file"):  # w59: an NPC can read its script from another dialogue file
+					dd = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/%s.json" % str(n.script_file)))
+				assert_true(dd is Dictionary and (dd as Dictionary).has(str(n.script)), "%s: %s has its script" % [id, n.id])
 		assert_false("—" in JSON.stringify(d) or "–" in JSON.stringify(d), id + " dialogue has a dash")
 		for n in z.npcs:
 			if n.has("trainer"):
