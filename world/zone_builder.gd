@@ -71,8 +71,7 @@ static func build(z: ZoneData) -> Node3D:
 		deep.name = "DeepWater"
 		root.add_child(deep)
 	_props(z, root, rng)
-	var tufts := turf(z)
-	if tufts:
+	for tufts in turf(z):
 		root.add_child(tufts)
 	_buildings(z, root)
 	if z.kind == "interior":
@@ -592,42 +591,73 @@ static func _props(z: ZoneData, root: Node3D, rng: RandomNumberGenerator) -> voi
 	for key in buckets:
 		var parts: PackedStringArray = key.split(":")
 		var mesh: ArrayMesh = _ctor(parts[0], int(parts[1]))
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = mesh
-		var list: Array = buckets[key]
-		mm.instance_count = list.size()
-		for i in list.size():
-			mm.set_instance_transform(i, list[i])
-		var mmi := MultiMeshInstance3D.new()
-		mmi.name = "Props_" + key.replace(":", "_")
-		mmi.multimesh = mm
-		mmi.set_meta("xforms", list)  # SignSight reads where the props stand (a headless MultiMesh can't say)
-		var foliage := parts[0] in ["heather_tuft", "reeds", "bramble", "birch", "bush"]
-		for tname in TILE_PROPS:
-			if TILE_PROPS[tname][0] == parts[0]:
-				foliage = TILE_PROPS[tname][2]
-		if parts[0] == "contact_shadow":
-			mmi.material_override = _contact_material()
-			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		elif parts[0] == "lamp_bulb":
-			mmi.material_override = Meshes.glow
-			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		elif parts[0] == "lamp_pool":
-			mmi.material_override = Meshes.pool
-			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		elif parts[0] == "fireplace_fire" or parts[0] in Dressing.VENUE_GLOWS.values():
-			mmi.material_override = Meshes.firelight
-			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		elif parts[0] in CLOTH:
-			mmi.material_override = Meshes.flutter
-			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		elif parts[0] in FLOATING:
-			mmi.material_override = Meshes.bobbing_calm if parts[0] == "canal_boat" else Meshes.bobbing
-		else:
-			mmi.material_override = Meshes.foliage if foliage else Meshes.solid
-			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if parts[0] in ["tall_grass_tuft", "flower_patch", "plaque"] else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		root.add_child(mmi)
+		var lists := chunked(buckets[key], mesh)
+		for ci in lists.size():
+			var mmi := _prop_multimesh(key, parts, mesh, lists[ci])
+			if ci > 0:
+				mmi.name = "Props_%sc%d" % [key.replace(":", "_"), ci]  # SignSight still reads the kind before the last "_"
+			root.add_child(mmi)
+
+## A prop kind's MultiMesh: what it is drawn with and whether it casts a shadow.
+static func _prop_multimesh(key: String, parts: PackedStringArray, mesh: ArrayMesh, list: Array) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = list.size()
+	for i in list.size():
+		mm.set_instance_transform(i, list[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "Props_" + key.replace(":", "_")
+	mmi.multimesh = mm
+	mmi.set_meta("xforms", list)  # SignSight reads where the props stand (a headless MultiMesh can't say)
+	var foliage := parts[0] in ["heather_tuft", "reeds", "bramble", "birch", "bush"]
+	for tname in TILE_PROPS:
+		if TILE_PROPS[tname][0] == parts[0]:
+			foliage = TILE_PROPS[tname][2]
+	if parts[0] == "contact_shadow":
+		mmi.material_override = _contact_material()
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	elif parts[0] == "lamp_bulb":
+		mmi.material_override = Meshes.glow
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	elif parts[0] == "lamp_pool":
+		mmi.material_override = Meshes.pool
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	elif parts[0] == "fireplace_fire" or parts[0] in Dressing.VENUE_GLOWS.values():
+		mmi.material_override = Meshes.firelight
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	elif parts[0] in CLOTH:
+		mmi.material_override = Meshes.flutter
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	elif parts[0] in FLOATING:
+		mmi.material_override = Meshes.bobbing_calm if parts[0] == "canal_boat" else Meshes.bobbing
+	else:
+		mmi.material_override = Meshes.foliage if foliage else Meshes.solid
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if parts[0] in ["tall_grass_tuft", "flower_patch", "plaque"] else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	return mmi
+
+## Tiles a side of the squares heavy prop kinds are split into. A MultiMesh is culled as one box, so a zone-wide
+## one of trees was drawn whole every frame, and again for every shadow split; in squares, only what is near is.
+const CHUNK := 12
+## A kind with fewer triangles than this in all stays one MultiMesh (one draw call).
+const CHUNK_MIN_TRIS := 3000
+
+## The transforms split into CHUNK-tile squares (row by row, in first-seen order), or left whole when light.
+static func chunked(list: Array, mesh: Mesh) -> Array:
+	var tris := 0
+	for s in mesh.get_surface_count():
+		tris += mesh.surface_get_array_index_len(s) / 3 if mesh.surface_get_array_index_len(s) > 0 else mesh.surface_get_array_len(s) / 3
+	if tris * list.size() < CHUNK_MIN_TRIS:
+		return [list]
+	var by := {}
+	var order := []
+	for tr: Transform3D in list:
+		var k := Vector2i(floori(tr.origin.x / CHUNK), floori(tr.origin.z / CHUNK))
+		if not by.has(k):
+			by[k] = []
+			order.append(k)
+		by[k].append(tr)
+	return order.map(func(k): return by[k])
 
 ## Props whose variant follows a slow noise across the zone, so neighbouring tiles share a colour or density.
 const DRIFTING := ["flower_patch", "heather_tuft"]
@@ -640,11 +670,11 @@ static func drift(x: int, y: int, count: int) -> int:
 	return posmod(int(floor((n + 1.0) * count)), count)
 
 const TURF_PER_TILE := 2
-## Short tufts scattered over the open grass (plain "grass" tiles with nothing on them), one MultiMesh for the lot.
-## Hidden on Low (Turf); none indoors.
-static func turf(z: ZoneData) -> MultiMeshInstance3D:
+## Short tufts scattered over the open grass (plain "grass" tiles with nothing on them).
+## Hidden on Low (Turf); none indoors. In CHUNK squares in a big zone: "Turf", then "Turf1", "Turf2"...
+static func turf(z: ZoneData) -> Array:
 	if z.kind == "interior":
-		return null
+		return []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(z.id) + 59
 	var list := []
@@ -658,20 +688,25 @@ static func turf(z: ZoneData) -> MultiMeshInstance3D:
 				var s := rng.randf_range(0.75, 1.25)
 				var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(s, s, s))
 				list.append(Transform3D(b, Vector3(x + rng.randf_range(0.12, 0.88), gy, y + rng.randf_range(0.12, 0.88))))
+	var out := []
 	if list.is_empty():
-		return null
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = Meshes.turf_tuft(0)
-	mm.instance_count = list.size()
-	for i in list.size():
-		mm.set_instance_transform(i, list[i])
-	var mmi := Turf.new()
-	mmi.name = "Turf"
-	mmi.multimesh = mm
-	mmi.material_override = Meshes.foliage
-	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return mmi
+		return out
+	var mesh := Meshes.turf_tuft(0)
+	var lists := chunked(list, mesh)
+	for ci in lists.size():
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = mesh
+		mm.instance_count = lists[ci].size()
+		for i in lists[ci].size():
+			mm.set_instance_transform(i, lists[ci][i])
+		var mmi := Turf.new()
+		mmi.name = "Turf" if ci == 0 else "Turf%d" % ci
+		mmi.multimesh = mm
+		mmi.material_override = Meshes.foliage
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		out.append(mmi)
+	return out
 
 const POOL_SIZE := 3.4
 ## The pool of light under the lamp post on tile p, a little above the ground so it never z-fights. The pool is
