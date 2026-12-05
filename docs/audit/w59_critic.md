@@ -144,3 +144,44 @@ Roman of her"). Nothing needs a 16+ rating, and nothing breaks it.
 
 Not checked: anything that needs the game running (the feel of the dig and the chisel, the card layout, how the
 museum cases draw).
+
+## Fixes (branch `w59-critfix`)
+
+1. **Scots law all the way.** `Finds.record(data, found, site_id)` tags a lone Treasure find with its site's law
+   (`fnd_trss_<find>` for Scotland, absent = the old English path, so saves are safe). At Galloway the detectorist
+   says it goes to the Treasure Trove Unit, not a coroner, and reports it on the spot: the Crown claims it, the
+   Scottish Archaeological Finds Allocation Panel gives it to National Museums Scotland, the reward is all the
+   finder's and the landowner has no share. A Scottish copy never lights the Potteries' case. The posy ring and
+   brooch cards no longer say "goes to the coroner" (law-neutral "report it"). The (hypothetical) Scottish hoard line
+   is branched too. Test: `test_a_lone_treasure_find_in_scotland_follows_scots_law`.
+2. **"Club Detectorist"** in `the_roaches.json`, `data/finds.json` `sites.roaches.who`, `data/dialogue/finds.json` and
+   the generator `tools/zones/w59_finds.py`.
+3. **Discovery.** The wireless (Today's Walk, `data/daily.json` `radio.notices`, `TodaysWalk.notice_line`) reads one
+   notice a day: the detectorists' club below the Roaches and Poole's Charmouth bus, or Morag keeping the book in Fort
+   William with Shining Tor as a first hill. Each stops once you have had a sweep or fossil trip / bagged a hill.
+   The legend Rumours and Keeper gossip are creature-specific, so the wireless was the fitting channel. New Intros
+   card `summit` ("A trig pillar or cairn marks the top of a real hill...") the first time a marker is within four
+   tiles (`Intros.summit_card`, called from `SenseCue._meeting` like the plaque card; Hints off or a veteran save: none).
+4. **How-to plays once.** The first sweep (`fnd_howto`) and first fossil trip (`fnd_howto_fossil`) play the two
+   explanation lines before the minigame; the menu items stay.
+5. **Second copy of lone Treasure**: "declares it Treasure, but the Potteries Museum has one already and lets it go.
+   It comes back to you, and a dealer gives £x", then "You split it with the landowner". No "it'll go in the cases".
+   Test: `test_a_second_lone_treasure_find_is_disclaimed_for_a_quarter`.
+6. **Hoards to a museum near the find** (`hoards.<id>.museum`): Roaches torcs the Potteries Museum, Fen Edge silver
+   Ely Museum, Wolds silver the Yorkshire Museum in York, Downs bronze Barbican House Museum in Lewes. The
+   acquisition text names it; for the three away from Stoke the officer says they are lending a few pieces to the
+   galleries here (the Stoke galleries are unchanged).
+7. **Summit facts.** Cut or softened: Pen y Fan's cist sign (cut); Slieve Donard's passage-tomb claim (now "two
+   prehistoric burial cairns, the Great Cairn and a smaller one") and Dublin Bay (now the Mourne Wall); Errigal's
+   2009 vote (cut); Scafell Pike's three-metre cairn ("a great stone cairn") and the Cheviot (cut); Yr Wyddfa's
+   toposcope and Slieve Donard (view now the Wicklow Mountains and the Isle of Man); Ben Nevis "hundreds of millions
+   of years ago" and "five days to get up" (no claim about coming down); Ben Lomond's 1997 opening (cut, 1995 kept);
+   Amy Johnson "a member in the 1930s"; the Roaches view (Tittesworth Reservoir, Leek, the Cheshire Plain; no
+   Snowdon) and wallabies "around the start of the Second World War"; Ditchling's ramparts and area ("its banks
+   still show in the turf").
+9. Kilve and Hunstanton intros open "A day trip to the coast, this" (Kilve: "out past Bridgwater").
+10. Chalk urchin "about 95 million years old": the white chalk at Hunstanton is Cenomanian (about 100.5 to 93.9).
+11. Hoard `story` is now a two-line array (each line 200 characters or fewer, `Finds.hoard_story`; the gallery card
+    joins them), and Anning's last line is split in two. Tested.
+
+Not done: 8 (Marilyns) and the "Smaller" notes, outside this pass. No Godot shots taken.
