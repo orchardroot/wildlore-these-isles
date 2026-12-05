@@ -37,6 +37,7 @@ static func materials() -> void:
 	windows.shader = load("res://art/shaders/windows.gdshader")
 	ground = ShaderMaterial.new()
 	ground.shader = load("res://art/shaders/ground.gdshader")
+	ground.set_shader_parameter("noise_tex", noise_texture())
 	bobbing = ShaderMaterial.new()
 	bobbing.shader = load("res://art/shaders/bobbing.gdshader")
 	bobbing_calm = ShaderMaterial.new()
@@ -48,6 +49,18 @@ static func materials() -> void:
 	pool.shader = load("res://art/shaders/lamp_pool.gdshader")
 	firelight = ShaderMaterial.new()
 	firelight.shader = load("res://art/shaders/firelight.gdshader")
+
+## 256x256 random values for the ground shader's value noise (a table lookup is far cheaper than hashing per pixel).
+static var _noise_tex: ImageTexture
+static func noise_texture() -> ImageTexture:
+	if _noise_tex == null:
+		var rng := _rng(59)
+		var bytes := PackedByteArray()
+		bytes.resize(256 * 256)
+		for i in bytes.size():
+			bytes[i] = rng.randi() % 256
+		_noise_tex = ImageTexture.create_from_image(Image.create_from_data(256, 256, false, Image.FORMAT_L8, bytes))
+	return _noise_tex
 
 # --- primitive helpers -------------------------------------------------------
 

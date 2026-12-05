@@ -28,11 +28,15 @@ float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
+// Value noise from a 256x256 table of random values (Meshes.noise_texture): one bilinear fetch, nudged to the
+// smoothstep curve, gives what four hashes and three mixes did, at a fraction of the cost on the 2013 iMac.
+uniform sampler2D noise_tex : filter_linear, repeat_enable;
+
 float vnoise(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+	return textureLod(noise_tex, (i + f + 0.5) / 256.0, 0.0).r;
 }
 
 // ZoneBuilder.pack_colour: 6 bits a channel, plus one.
