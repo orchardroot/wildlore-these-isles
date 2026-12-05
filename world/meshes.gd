@@ -109,7 +109,7 @@ static func cone(st: SurfaceTool, base: Vector3, r: float, h: float, sides: int,
 	for i in sides:
 		_tri(st, lo[(i + 1) % sides], lo[i], c, col.darkened(0.3))
 
-## A jittered low-poly blob (6 sides x 4 bands), used for canopies, bushes and rocks.
+## A jittered low-poly blob (6 sides x 4 bands, 36 triangles), used for canopies, bushes and rocks.
 static func blob(st: SurfaceTool, c: Vector3, r: Vector3, col: Color, rng: RandomNumberGenerator, jitter := 0.18) -> void:
 	var bands := 4
 	var sides := 6
@@ -130,7 +130,12 @@ static func blob(st: SurfaceTool, c: Vector3, r: Vector3, col: Color, rng: Rando
 			var bb: Vector3 = rings[b][j]
 			var cc: Vector3 = rings[b + 1][j]
 			var d: Vector3 = rings[b + 1][i]
-			_quad(st, a, d, cc, bb, shade.lightened(rng.randf_range(-0.04, 0.04)))
+			var col_q := shade.lightened(rng.randf_range(-0.04, 0.04))
+			# the top and bottom bands meet at a pole, where half of each quad has no area: skip that half
+			if b < bands - 1:
+				_tri(st, a, d, cc, col_q)
+			if b > 0:
+				_tri(st, a, cc, bb, col_q)
 
 static func _finish(st: SurfaceTool) -> ArrayMesh:
 	st.index()
